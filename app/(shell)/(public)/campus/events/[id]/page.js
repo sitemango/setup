@@ -205,7 +205,6 @@ export default async function EventPage({ params, searchParams }) {
             <ExternalLink url={event.registration_url} className="underline">{event.registration_url}</ExternalLink>
           </p>
         ) : null}
-        <p className="text-2xs text-muted">Campus+ is text-first: events have no uploaded artwork or attachments.</p>
       </Card>
 
       {canManageReferrals ? <Link href={`/campus/events/${id}/referrals`} className="text-sm font-semibold underline">Manage referral codes</Link> : null}
