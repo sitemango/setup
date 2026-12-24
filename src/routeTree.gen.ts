@@ -17,11 +17,13 @@ import { Route as RulesRouteImport } from './routes/rules'
 import { Route as TimetableRouteRouteImport } from './routes/timetable/route'
 import { Route as WrappedRouteImport } from './routes/wrapped'
 import { Route as CSlugRouteImport } from './routes/c/$slug'
-import { Route as CampusEventsRouteImport } from './routes/campus/events'
+import { Route as CampusEventsRouteRouteImport } from './routes/campus/events/route'
 import { Route as TimetableIndexRouteImport } from './routes/timetable/index'
 import { Route as TimetableDivisionRouteImport } from './routes/timetable/$division'
 import { Route as CampusClubsIndexRouteImport } from './routes/campus/clubs/index'
 import { Route as CampusClubsIdRouteImport } from './routes/campus/clubs/$id'
+import { Route as CampusEventsIndexRouteImport } from './routes/campus/events/index'
+import { Route as CampusEventsIdRouteImport } from './routes/campus/events/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -63,7 +65,7 @@ const CSlugRoute = CSlugRouteImport.update({
   path: '/c/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CampusEventsRoute = CampusEventsRouteImport.update({
+const CampusEventsRouteRoute = CampusEventsRouteRouteImport.update({
   id: '/campus/events',
   path: '/campus/events',
   getParentRoute: () => rootRouteImport,
@@ -88,6 +90,16 @@ const CampusClubsIdRoute = CampusClubsIdRouteImport.update({
   path: '/campus/clubs/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CampusEventsIndexRoute = CampusEventsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CampusEventsRouteRoute,
+} as any)
+const CampusEventsIdRoute = CampusEventsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => CampusEventsRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -97,12 +109,14 @@ export interface FileRoutesByFullPath {
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
+  '/campus/events': typeof CampusEventsRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
-  '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
+  '/campus/events/$id': typeof CampusEventsIdRoute
   '/campus/clubs/': typeof CampusClubsIndexRoute
+  '/campus/events/': typeof CampusEventsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -112,11 +126,12 @@ export interface FileRoutesByTo {
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
   '/c/$slug': typeof CSlugRoute
-  '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
+  '/campus/events/$id': typeof CampusEventsIdRoute
   '/campus/clubs': typeof CampusClubsIndexRoute
+  '/campus/events': typeof CampusEventsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -127,12 +142,14 @@ export interface FileRoutesById {
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
+  '/campus/events': typeof CampusEventsRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
-  '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
+  '/campus/events/$id': typeof CampusEventsIdRoute
   '/campus/clubs/': typeof CampusClubsIndexRoute
+  '/campus/events/': typeof CampusEventsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -144,12 +161,14 @@ export interface FileRouteTypes {
     | '/legal'
     | '/rules'
     | '/wrapped'
-    | '/c/$slug'
     | '/campus/events'
+    | '/c/$slug'
     | '/timetable/$division'
     | '/timetable/'
     | '/campus/clubs/$id'
+    | '/campus/events/$id'
     | '/campus/clubs/'
+    | '/campus/events/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -159,11 +178,12 @@ export interface FileRouteTypes {
     | '/rules'
     | '/wrapped'
     | '/c/$slug'
-    | '/campus/events'
     | '/timetable/$division'
     | '/timetable'
     | '/campus/clubs/$id'
+    | '/campus/events/$id'
     | '/campus/clubs'
+    | '/campus/events'
   id:
     | '__root__'
     | '/'
@@ -173,12 +193,14 @@ export interface FileRouteTypes {
     | '/legal'
     | '/rules'
     | '/wrapped'
-    | '/c/$slug'
     | '/campus/events'
+    | '/c/$slug'
     | '/timetable/$division'
     | '/timetable/'
     | '/campus/clubs/$id'
+    | '/campus/events/$id'
     | '/campus/clubs/'
+    | '/campus/events/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -189,8 +211,8 @@ export interface RootRouteChildren {
   LegalRoute: typeof LegalRoute
   RulesRoute: typeof RulesRoute
   WrappedRoute: typeof WrappedRoute
+  CampusEventsRouteRoute: typeof CampusEventsRouteRouteWithChildren
   CSlugRoute: typeof CSlugRoute
-  CampusEventsRoute: typeof CampusEventsRoute
   CampusClubsIdRoute: typeof CampusClubsIdRoute
   CampusClubsIndexRoute: typeof CampusClubsIndexRoute
 }
@@ -257,7 +279,7 @@ declare module '@tanstack/react-router' {
       id: '/campus/events'
       path: '/campus/events'
       fullPath: '/campus/events'
-      preLoaderRoute: typeof CampusEventsRouteImport
+      preLoaderRoute: typeof CampusEventsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/timetable/': {
@@ -288,6 +310,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampusClubsIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/campus/events/': {
+      id: '/campus/events/'
+      path: '/'
+      fullPath: '/campus/events/'
+      preLoaderRoute: typeof CampusEventsIndexRouteImport
+      parentRoute: typeof CampusEventsRouteRoute
+    }
+    '/campus/events/$id': {
+      id: '/campus/events/$id'
+      path: '/$id'
+      fullPath: '/campus/events/$id'
+      preLoaderRoute: typeof CampusEventsIdRouteImport
+      parentRoute: typeof CampusEventsRouteRoute
+    }
   }
 }
 
@@ -305,6 +341,19 @@ const TimetableRouteRouteWithChildren = TimetableRouteRoute._addFileChildren(
   TimetableRouteRouteChildren,
 )
 
+interface CampusEventsRouteRouteChildren {
+  CampusEventsIdRoute: typeof CampusEventsIdRoute
+  CampusEventsIndexRoute: typeof CampusEventsIndexRoute
+}
+
+const CampusEventsRouteRouteChildren: CampusEventsRouteRouteChildren = {
+  CampusEventsIdRoute: CampusEventsIdRoute,
+  CampusEventsIndexRoute: CampusEventsIndexRoute,
+}
+
+const CampusEventsRouteRouteWithChildren =
+  CampusEventsRouteRoute._addFileChildren(CampusEventsRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TimetableRouteRoute: TimetableRouteRouteWithChildren,
@@ -313,8 +362,8 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRoute: LegalRoute,
   RulesRoute: RulesRoute,
   WrappedRoute: WrappedRoute,
+  CampusEventsRouteRoute: CampusEventsRouteRouteWithChildren,
   CSlugRoute: CSlugRoute,
-  CampusEventsRoute: CampusEventsRoute,
   CampusClubsIdRoute: CampusClubsIdRoute,
   CampusClubsIndexRoute: CampusClubsIndexRoute,
 }

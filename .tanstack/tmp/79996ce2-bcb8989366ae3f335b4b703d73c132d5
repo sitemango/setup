@@ -26,7 +26,7 @@ import { formatDate, formatTime } from '@/lib/utils';
  * object for serialisation. Search params come from `ctx.location.search`.
  */
 
-export const Route = createFileRoute('/campus/events')({
+export const Route = createFileRoute('/campus/events/')({
   loader: shellLoader({
     data: async ({ search }) => {
       const user = await getCurrentUser();
