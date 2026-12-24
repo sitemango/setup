@@ -14,15 +14,19 @@ import { Route as AccountStatusRouteImport } from './routes/account-status'
 import { Route as ClubsRouteImport } from './routes/clubs'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as LegalRouteImport } from './routes/legal'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as SetupRouteImport } from './routes/setup'
 import { Route as TimetableRouteRouteImport } from './routes/timetable/route'
 import { Route as WrappedRouteImport } from './routes/wrapped'
 import { Route as CSlugRouteImport } from './routes/c/$slug'
 import { Route as CampusEventsRouteRouteImport } from './routes/campus/events/route'
+import { Route as LoginIndexRouteImport } from './routes/login/index'
+import { Route as LoginVerifyRouteImport } from './routes/login/verify'
 import { Route as TimetableIndexRouteImport } from './routes/timetable/index'
 import { Route as TimetableDivisionRouteImport } from './routes/timetable/$division'
+import { Route as TimetableFaIiRouteImport } from './routes/timetable/fa-ii'
+import { Route as TimetableOfflineRouteImport } from './routes/timetable/offline'
+import { Route as TimetableSaRouteImport } from './routes/timetable/sa'
 import { Route as CampusClubsIndexRouteImport } from './routes/campus/clubs/index'
 import { Route as CampusClubsIdRouteImport } from './routes/campus/clubs/$id'
 import { Route as CampusEventsIndexRouteImport } from './routes/campus/events/index'
@@ -51,11 +55,6 @@ const GuideRoute = GuideRouteImport.update({
 const LegalRoute = LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RulesRoute = RulesRouteImport.update({
@@ -88,6 +87,16 @@ const CampusEventsRouteRoute = CampusEventsRouteRouteImport.update({
   path: '/campus/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LoginIndexRoute = LoginIndexRouteImport.update({
+  id: '/login/',
+  path: '/login/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginVerifyRoute = LoginVerifyRouteImport.update({
+  id: '/login/verify',
+  path: '/login/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TimetableIndexRoute = TimetableIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -96,6 +105,21 @@ const TimetableIndexRoute = TimetableIndexRouteImport.update({
 const TimetableDivisionRoute = TimetableDivisionRouteImport.update({
   id: '/$division',
   path: '/$division',
+  getParentRoute: () => TimetableRouteRoute,
+} as any)
+const TimetableFaIiRoute = TimetableFaIiRouteImport.update({
+  id: '/fa-ii',
+  path: '/fa-ii',
+  getParentRoute: () => TimetableRouteRoute,
+} as any)
+const TimetableOfflineRoute = TimetableOfflineRouteImport.update({
+  id: '/offline',
+  path: '/offline',
+  getParentRoute: () => TimetableRouteRoute,
+} as any)
+const TimetableSaRoute = TimetableSaRouteImport.update({
+  id: '/sa',
+  path: '/sa',
   getParentRoute: () => TimetableRouteRoute,
 } as any)
 const CampusClubsIndexRoute = CampusClubsIndexRouteImport.update({
@@ -126,13 +150,17 @@ export interface FileRoutesByFullPath {
   '/clubs': typeof ClubsRoute
   '/guide': typeof GuideRoute
   '/legal': typeof LegalRoute
-  '/login': typeof LoginRoute
   '/rules': typeof RulesRoute
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/campus/events': typeof CampusEventsRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
+  '/login/verify': typeof LoginVerifyRoute
   '/timetable/$division': typeof TimetableDivisionRoute
+  '/timetable/fa-ii': typeof TimetableFaIiRoute
+  '/timetable/offline': typeof TimetableOfflineRoute
+  '/timetable/sa': typeof TimetableSaRoute
+  '/login/': typeof LoginIndexRoute
   '/timetable/': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
   '/campus/events/$id': typeof CampusEventsIdRoute
@@ -145,12 +173,16 @@ export interface FileRoutesByTo {
   '/clubs': typeof ClubsRoute
   '/guide': typeof GuideRoute
   '/legal': typeof LegalRoute
-  '/login': typeof LoginRoute
   '/rules': typeof RulesRoute
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/c/$slug': typeof CSlugRoute
+  '/login/verify': typeof LoginVerifyRoute
   '/timetable/$division': typeof TimetableDivisionRoute
+  '/timetable/fa-ii': typeof TimetableFaIiRoute
+  '/timetable/offline': typeof TimetableOfflineRoute
+  '/timetable/sa': typeof TimetableSaRoute
+  '/login': typeof LoginIndexRoute
   '/timetable': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
   '/campus/events/$id': typeof CampusEventsIdRoute
@@ -165,13 +197,17 @@ export interface FileRoutesById {
   '/clubs': typeof ClubsRoute
   '/guide': typeof GuideRoute
   '/legal': typeof LegalRoute
-  '/login': typeof LoginRoute
   '/rules': typeof RulesRoute
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/campus/events': typeof CampusEventsRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
+  '/login/verify': typeof LoginVerifyRoute
   '/timetable/$division': typeof TimetableDivisionRoute
+  '/timetable/fa-ii': typeof TimetableFaIiRoute
+  '/timetable/offline': typeof TimetableOfflineRoute
+  '/timetable/sa': typeof TimetableSaRoute
+  '/login/': typeof LoginIndexRoute
   '/timetable/': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
   '/campus/events/$id': typeof CampusEventsIdRoute
@@ -187,13 +223,17 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/guide'
     | '/legal'
-    | '/login'
     | '/rules'
     | '/setup'
     | '/wrapped'
     | '/campus/events'
     | '/c/$slug'
+    | '/login/verify'
     | '/timetable/$division'
+    | '/timetable/fa-ii'
+    | '/timetable/offline'
+    | '/timetable/sa'
+    | '/login/'
     | '/timetable/'
     | '/campus/clubs/$id'
     | '/campus/events/$id'
@@ -206,12 +246,16 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/guide'
     | '/legal'
-    | '/login'
     | '/rules'
     | '/setup'
     | '/wrapped'
     | '/c/$slug'
+    | '/login/verify'
     | '/timetable/$division'
+    | '/timetable/fa-ii'
+    | '/timetable/offline'
+    | '/timetable/sa'
+    | '/login'
     | '/timetable'
     | '/campus/clubs/$id'
     | '/campus/events/$id'
@@ -225,13 +269,17 @@ export interface FileRouteTypes {
     | '/clubs'
     | '/guide'
     | '/legal'
-    | '/login'
     | '/rules'
     | '/setup'
     | '/wrapped'
     | '/campus/events'
     | '/c/$slug'
+    | '/login/verify'
     | '/timetable/$division'
+    | '/timetable/fa-ii'
+    | '/timetable/offline'
+    | '/timetable/sa'
+    | '/login/'
     | '/timetable/'
     | '/campus/clubs/$id'
     | '/campus/events/$id'
@@ -246,12 +294,13 @@ export interface RootRouteChildren {
   ClubsRoute: typeof ClubsRoute
   GuideRoute: typeof GuideRoute
   LegalRoute: typeof LegalRoute
-  LoginRoute: typeof LoginRoute
   RulesRoute: typeof RulesRoute
   SetupRoute: typeof SetupRoute
   WrappedRoute: typeof WrappedRoute
   CampusEventsRouteRoute: typeof CampusEventsRouteRouteWithChildren
   CSlugRoute: typeof CSlugRoute
+  LoginVerifyRoute: typeof LoginVerifyRoute
+  LoginIndexRoute: typeof LoginIndexRoute
   CampusClubsIdRoute: typeof CampusClubsIdRoute
   CampusClubsIndexRoute: typeof CampusClubsIndexRoute
 }
@@ -291,13 +340,6 @@ declare module '@tanstack/react-router' {
       path: '/legal'
       fullPath: '/legal'
       preLoaderRoute: typeof LegalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rules': {
@@ -342,6 +384,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampusEventsRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/login/': {
+      id: '/login/'
+      path: '/login'
+      fullPath: '/login/'
+      preLoaderRoute: typeof LoginIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login/verify': {
+      id: '/login/verify'
+      path: '/login/verify'
+      fullPath: '/login/verify'
+      preLoaderRoute: typeof LoginVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/timetable/': {
       id: '/timetable/'
       path: '/'
@@ -354,6 +410,27 @@ declare module '@tanstack/react-router' {
       path: '/$division'
       fullPath: '/timetable/$division'
       preLoaderRoute: typeof TimetableDivisionRouteImport
+      parentRoute: typeof TimetableRouteRoute
+    }
+    '/timetable/fa-ii': {
+      id: '/timetable/fa-ii'
+      path: '/fa-ii'
+      fullPath: '/timetable/fa-ii'
+      preLoaderRoute: typeof TimetableFaIiRouteImport
+      parentRoute: typeof TimetableRouteRoute
+    }
+    '/timetable/offline': {
+      id: '/timetable/offline'
+      path: '/offline'
+      fullPath: '/timetable/offline'
+      preLoaderRoute: typeof TimetableOfflineRouteImport
+      parentRoute: typeof TimetableRouteRoute
+    }
+    '/timetable/sa': {
+      id: '/timetable/sa'
+      path: '/sa'
+      fullPath: '/timetable/sa'
+      preLoaderRoute: typeof TimetableSaRouteImport
       parentRoute: typeof TimetableRouteRoute
     }
     '/campus/clubs/': {
@@ -389,11 +466,17 @@ declare module '@tanstack/react-router' {
 
 interface TimetableRouteRouteChildren {
   TimetableDivisionRoute: typeof TimetableDivisionRoute
+  TimetableFaIiRoute: typeof TimetableFaIiRoute
+  TimetableOfflineRoute: typeof TimetableOfflineRoute
+  TimetableSaRoute: typeof TimetableSaRoute
   TimetableIndexRoute: typeof TimetableIndexRoute
 }
 
 const TimetableRouteRouteChildren: TimetableRouteRouteChildren = {
   TimetableDivisionRoute: TimetableDivisionRoute,
+  TimetableFaIiRoute: TimetableFaIiRoute,
+  TimetableOfflineRoute: TimetableOfflineRoute,
+  TimetableSaRoute: TimetableSaRoute,
   TimetableIndexRoute: TimetableIndexRoute,
 }
 
@@ -421,12 +504,13 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsRoute: ClubsRoute,
   GuideRoute: GuideRoute,
   LegalRoute: LegalRoute,
-  LoginRoute: LoginRoute,
   RulesRoute: RulesRoute,
   SetupRoute: SetupRoute,
   WrappedRoute: WrappedRoute,
   CampusEventsRouteRoute: CampusEventsRouteRouteWithChildren,
   CSlugRoute: CSlugRoute,
+  LoginVerifyRoute: LoginVerifyRoute,
+  LoginIndexRoute: LoginIndexRoute,
   CampusClubsIdRoute: CampusClubsIdRoute,
   CampusClubsIndexRoute: CampusClubsIndexRoute,
 }

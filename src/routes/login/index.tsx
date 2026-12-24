@@ -26,7 +26,7 @@ import { publicHead } from '@/src/compat/head';
  * profile is pending). Redirects run in `beforeLoad`; the search-driven
  * `next`/`error`/`notice` are read in the component.
  */
-export const Route = createFileRoute('/login')({
+export const Route = createFileRoute('/login/')({
   beforeLoad: async () => {
     if (!isSupabaseConfigured()) throw redirect({ to: '/setup', statusCode: 307 });
     const user = await getCurrentUser();
