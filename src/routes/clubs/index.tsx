@@ -31,7 +31,7 @@ const GUEST_STATES = CLUB_DIRECTORY_STATES.filter((entry) =>
  * `ctx.location.search`; the shell frame comes from `shellLoader`.
  */
 
-export const Route = createFileRoute('/clubs')({
+export const Route = createFileRoute('/clubs/')({
   loader: shellLoader({
     data: async ({ search }) => {
       const q = typeof search.q === 'string' && search.q.trim().length >= 2 ? search.q.trim() : null;
