@@ -1,4 +1,3 @@
-import { requireUser } from '@/lib/auth/session';
 import { getServerClient } from '@/lib/supabase/server';
 import { can, isInstitutional, toActor } from '@/lib/permissions/authorization';
 import { ROUTES } from '@/lib/constants';
@@ -8,10 +7,43 @@ import { AppShell } from '@/components/layout/AppShell';
 import { VisitorNotice } from '@/components/auth/VisitorNotice';
 import { ClassReminderHost } from '@/components/reminders/ClassReminderHost';
 import { getUnreadMessageState } from '@/lib/data/messaging';
+import { BLOCKED_STATUSES } from '@/lib/auth/session';
 
 // Every page in this group depends on the signed-in student, so nothing here is
 // cached: a page rendered for one student must never be served to another.
-export const dynamic = 'force-dynamic';
+
+/**
+ * Server-only: the shared frame payload for every page under `(shell)`.
+ *
+ * This is the ported body of the former async `OptionalAppFrame` Server
+ * Component. The `(shell)` route loader calls it once per request with the
+ * optional session; an incomplete/blocked/anonymous session yields the minimal
+ * anonymous frame (the bare `AppShell`), a complete session yields the full
+ * authenticated frame. `buildShellFrame` is imported by route loaders only —
+ * never by a component — so it may resolve the session-derived state.
+ */
+export async function buildShellFrame(user) {
+  const complete =
+    user?.profile && !user.needsProfileSetup && !BLOCKED_STATUSES.includes(user.accountStatus);
+  if (!complete) {
+    return {
+      authed: false,
+      user: null,
+      email: null,
+      accountType: null,
+      messagingUserId: null,
+      feedUserId: null,
+      unreadNotifications: 0,
+      initialUnreadMessages: [],
+      canModerate: false,
+      canAdmin: false,
+      createItems: [],
+      institutional: true,
+      paletteActions: [],
+    };
+  }
+  return buildAuthenticatedFrame(user);
+}
 
 /**
  * The authenticated application frame.
@@ -23,9 +55,47 @@ export const dynamic = 'force-dynamic';
  *
  * The Create menu is built here, on the server, so the browser never decides
  * what a student is allowed to publish.
+ *
+ * Migration note: under Next.js this was an async Server Component that
+ * resolved the session itself. TanStack Start (no RSC) runs every component on
+ * the client too, so the data resolution moved to the shared `(shell)` route
+ * loader (`buildShellFrame`); `AppLayout` is now presentational and receives
+ * the already-resolved `frame`.
  */
-export default async function AppLayout({ children }) {
-  const user = await requireUser();
+export default function AppLayout({ frame, children }) {
+  return (
+    <AppShell
+      user={frame.user}
+      unreadNotifications={frame.unreadNotifications}
+      messagingUserId={frame.messagingUserId}
+      feedUserId={frame.feedUserId}
+      initialUnreadMessages={frame.initialUnreadMessages}
+      canModerate={frame.canModerate}
+      canAdmin={frame.canAdmin}
+      createItems={frame.createItems}
+      institutional={frame.institutional}
+      paletteActions={frame.paletteActions}
+    >
+      {children}
+      {/* Renders only for an external account, and only for the single
+          sign-in that the OAuth callback flagged. See VisitorNotice. */}
+      <VisitorNotice email={frame.email} accountType={frame.accountType} />
+      {/* Personalized class-reminder popup (10 minutes before each class).
+          Renders nothing unless the account is an eligible, opted-in
+          student with a profile division. See ClassReminderHost. */}
+      <ClassReminderHost />
+    </AppShell>
+  );
+}
+
+/**
+ * Server-only: resolve the authenticated frame payload for a signed-in user.
+ *
+ * Called from the `(shell)` route loader (never from a component), so it may
+ * use the Supabase server client and the server-only identity adapter. The
+ * returned object is plain, serialisable data safe to hand to the client.
+ */
+export async function buildAuthenticatedFrame(user) {
   const actor = toActor(user);
 
   // Unread badge: the count is the recipient's own rows, so RLS does the
@@ -119,27 +189,19 @@ export default async function AppLayout({ children }) {
   // the email or the resolved permission set.
   const shellUser = toShellUser(user);
 
-  return (
-    <AppShell
-      user={shellUser}
-      unreadNotifications={unread}
-      messagingUserId={user.profile.id}
-      feedUserId={user.profile.id}
-      initialUnreadMessages={initialUnreadMessages}
-      canModerate={canModerate}
-      canAdmin={canAdmin}
-      createItems={createItems}
-      institutional={institutional}
-      paletteActions={paletteActions}
-    >
-      {children}
-      {/* Renders only for an external account, and only for the single
-          sign-in that the OAuth callback flagged. See VisitorNotice. */}
-      <VisitorNotice email={user.email || null} accountType={user.accountType} />
-      {/* Personalized class-reminder popup (10 minutes before each class).
-          Renders nothing unless the account is an eligible, opted-in
-          student with a profile division. See ClassReminderHost. */}
-      <ClassReminderHost />
-    </AppShell>
-  );
+  return {
+    authed: true,
+    user: shellUser,
+    email: user.email || null,
+    accountType: user.accountType,
+    messagingUserId: user.profile.id,
+    feedUserId: user.profile.id,
+    unreadNotifications: unread,
+    initialUnreadMessages,
+    canModerate,
+    canAdmin,
+    createItems,
+    institutional,
+    paletteActions,
+  };
 }
