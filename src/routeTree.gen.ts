@@ -16,6 +16,7 @@ import { Route as LegalRouteImport } from './routes/legal'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as TimetableRouteRouteImport } from './routes/timetable/route'
 import { Route as WrappedRouteImport } from './routes/wrapped'
+import { Route as CampusEventsRouteImport } from './routes/campus/events'
 import { Route as TimetableIndexRouteImport } from './routes/timetable/index'
 import { Route as TimetableDivisionRouteImport } from './routes/timetable/$division'
 
@@ -54,6 +55,11 @@ const WrappedRoute = WrappedRouteImport.update({
   path: '/wrapped',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CampusEventsRoute = CampusEventsRouteImport.update({
+  id: '/campus/events',
+  path: '/campus/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TimetableIndexRoute = TimetableIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
+  '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/': typeof TimetableIndexRoute
 }
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
+  '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable': typeof TimetableIndexRoute
 }
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
+  '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/': typeof TimetableIndexRoute
 }
@@ -108,6 +117,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/rules'
     | '/wrapped'
+    | '/campus/events'
     | '/timetable/$division'
     | '/timetable/'
   fileRoutesByTo: FileRoutesByTo
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/rules'
     | '/wrapped'
+    | '/campus/events'
     | '/timetable/$division'
     | '/timetable'
   id:
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/legal'
     | '/rules'
     | '/wrapped'
+    | '/campus/events'
     | '/timetable/$division'
     | '/timetable/'
   fileRoutesById: FileRoutesById
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   LegalRoute: typeof LegalRoute
   RulesRoute: typeof RulesRoute
   WrappedRoute: typeof WrappedRoute
+  CampusEventsRoute: typeof CampusEventsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -194,6 +207,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrappedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/campus/events': {
+      id: '/campus/events'
+      path: '/campus/events'
+      fullPath: '/campus/events'
+      preLoaderRoute: typeof CampusEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/timetable/': {
       id: '/timetable/'
       path: '/'
@@ -233,6 +253,7 @@ const rootRouteChildren: RootRouteChildren = {
   LegalRoute: LegalRoute,
   RulesRoute: RulesRoute,
   WrappedRoute: WrappedRoute,
+  CampusEventsRoute: CampusEventsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
