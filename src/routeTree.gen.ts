@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountStatusRouteImport } from './routes/account-status'
+import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
@@ -19,6 +20,7 @@ import { Route as SetupRouteImport } from './routes/setup'
 import { Route as TimetableRouteRouteImport } from './routes/timetable/route'
 import { Route as WrappedRouteImport } from './routes/wrapped'
 import { Route as CSlugRouteImport } from './routes/c/$slug'
+import { Route as CampusIndexRouteImport } from './routes/campus/index'
 import { Route as CampusEventsRouteRouteImport } from './routes/campus/events/route'
 import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
 import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
@@ -42,6 +44,11 @@ const IndexRoute = IndexRouteImport.update({
 const AccountStatusRoute = AccountStatusRouteImport.update({
   id: '/account-status',
   path: '/account-status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreRoute = ExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuideRoute = GuideRouteImport.update({
@@ -82,6 +89,11 @@ const WrappedRoute = WrappedRouteImport.update({
 const CSlugRoute = CSlugRouteImport.update({
   id: '/c/$slug',
   path: '/c/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusIndexRoute = CampusIndexRouteImport.update({
+  id: '/campus/',
+  path: '/campus/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CampusEventsRouteRoute = CampusEventsRouteRouteImport.update({
@@ -159,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/timetable': typeof TimetableRouteRouteWithChildren
   '/account-status': typeof AccountStatusRoute
+  '/explore': typeof ExploreRoute
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -173,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/timetable/fa-ii': typeof TimetableFaIiRoute
   '/timetable/offline': typeof TimetableOfflineRoute
   '/timetable/sa': typeof TimetableSaRoute
+  '/campus/': typeof CampusIndexRoute
   '/clubs/': typeof ClubsIndexRoute
   '/login/': typeof LoginIndexRoute
   '/timetable/': typeof TimetableIndexRoute
@@ -184,6 +198,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account-status': typeof AccountStatusRoute
+  '/explore': typeof ExploreRoute
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -197,6 +212,7 @@ export interface FileRoutesByTo {
   '/timetable/fa-ii': typeof TimetableFaIiRoute
   '/timetable/offline': typeof TimetableOfflineRoute
   '/timetable/sa': typeof TimetableSaRoute
+  '/campus': typeof CampusIndexRoute
   '/clubs': typeof ClubsIndexRoute
   '/login': typeof LoginIndexRoute
   '/timetable': typeof TimetableIndexRoute
@@ -210,6 +226,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/timetable': typeof TimetableRouteRouteWithChildren
   '/account-status': typeof AccountStatusRoute
+  '/explore': typeof ExploreRoute
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -224,6 +241,7 @@ export interface FileRoutesById {
   '/timetable/fa-ii': typeof TimetableFaIiRoute
   '/timetable/offline': typeof TimetableOfflineRoute
   '/timetable/sa': typeof TimetableSaRoute
+  '/campus/': typeof CampusIndexRoute
   '/clubs/': typeof ClubsIndexRoute
   '/login/': typeof LoginIndexRoute
   '/timetable/': typeof TimetableIndexRoute
@@ -238,6 +256,7 @@ export interface FileRouteTypes {
     | '/'
     | '/timetable'
     | '/account-status'
+    | '/explore'
     | '/guide'
     | '/home'
     | '/legal'
@@ -252,6 +271,7 @@ export interface FileRouteTypes {
     | '/timetable/fa-ii'
     | '/timetable/offline'
     | '/timetable/sa'
+    | '/campus/'
     | '/clubs/'
     | '/login/'
     | '/timetable/'
@@ -263,6 +283,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/account-status'
+    | '/explore'
     | '/guide'
     | '/home'
     | '/legal'
@@ -276,6 +297,7 @@ export interface FileRouteTypes {
     | '/timetable/fa-ii'
     | '/timetable/offline'
     | '/timetable/sa'
+    | '/campus'
     | '/clubs'
     | '/login'
     | '/timetable'
@@ -288,6 +310,7 @@ export interface FileRouteTypes {
     | '/'
     | '/timetable'
     | '/account-status'
+    | '/explore'
     | '/guide'
     | '/home'
     | '/legal'
@@ -302,6 +325,7 @@ export interface FileRouteTypes {
     | '/timetable/fa-ii'
     | '/timetable/offline'
     | '/timetable/sa'
+    | '/campus/'
     | '/clubs/'
     | '/login/'
     | '/timetable/'
@@ -315,6 +339,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TimetableRouteRoute: typeof TimetableRouteRouteWithChildren
   AccountStatusRoute: typeof AccountStatusRoute
+  ExploreRoute: typeof ExploreRoute
   GuideRoute: typeof GuideRoute
   HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
@@ -325,6 +350,7 @@ export interface RootRouteChildren {
   CSlugRoute: typeof CSlugRoute
   ClubsIdRoute: typeof ClubsIdRoute
   LoginVerifyRoute: typeof LoginVerifyRoute
+  CampusIndexRoute: typeof CampusIndexRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
   LoginIndexRoute: typeof LoginIndexRoute
   CampusClubsIdRoute: typeof CampusClubsIdRoute
@@ -345,6 +371,13 @@ declare module '@tanstack/react-router' {
       path: '/account-status'
       fullPath: '/account-status'
       preLoaderRoute: typeof AccountStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore': {
+      id: '/explore'
+      path: '/explore'
+      fullPath: '/explore'
+      preLoaderRoute: typeof ExploreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guide': {
@@ -401,6 +434,13 @@ declare module '@tanstack/react-router' {
       path: '/c/$slug'
       fullPath: '/c/$slug'
       preLoaderRoute: typeof CSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/': {
+      id: '/campus/'
+      path: '/campus'
+      fullPath: '/campus/'
+      preLoaderRoute: typeof CampusIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/campus/events': {
@@ -541,6 +581,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TimetableRouteRoute: TimetableRouteRouteWithChildren,
   AccountStatusRoute: AccountStatusRoute,
+  ExploreRoute: ExploreRoute,
   GuideRoute: GuideRoute,
   HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,
@@ -551,6 +592,7 @@ const rootRouteChildren: RootRouteChildren = {
   CSlugRoute: CSlugRoute,
   ClubsIdRoute: ClubsIdRoute,
   LoginVerifyRoute: LoginVerifyRoute,
+  CampusIndexRoute: CampusIndexRoute,
   ClubsIndexRoute: ClubsIndexRoute,
   LoginIndexRoute: LoginIndexRoute,
   CampusClubsIdRoute: CampusClubsIdRoute,
