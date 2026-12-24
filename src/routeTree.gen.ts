@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountStatusRouteImport } from './routes/account-status'
 import { Route as GuideRouteImport } from './routes/guide'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as SetupRouteImport } from './routes/setup'
@@ -46,6 +47,11 @@ const AccountStatusRoute = AccountStatusRouteImport.update({
 const GuideRoute = GuideRouteImport.update({
   id: '/guide',
   path: '/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LegalRoute = LegalRouteImport.update({
@@ -154,6 +160,7 @@ export interface FileRoutesByFullPath {
   '/timetable': typeof TimetableRouteRouteWithChildren
   '/account-status': typeof AccountStatusRoute
   '/guide': typeof GuideRoute
+  '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/setup': typeof SetupRoute
@@ -178,6 +185,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account-status': typeof AccountStatusRoute
   '/guide': typeof GuideRoute
+  '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/setup': typeof SetupRoute
@@ -203,6 +211,7 @@ export interface FileRoutesById {
   '/timetable': typeof TimetableRouteRouteWithChildren
   '/account-status': typeof AccountStatusRoute
   '/guide': typeof GuideRoute
+  '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/setup': typeof SetupRoute
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/timetable'
     | '/account-status'
     | '/guide'
+    | '/home'
     | '/legal'
     | '/rules'
     | '/setup'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
     | '/'
     | '/account-status'
     | '/guide'
+    | '/home'
     | '/legal'
     | '/rules'
     | '/setup'
@@ -278,6 +289,7 @@ export interface FileRouteTypes {
     | '/timetable'
     | '/account-status'
     | '/guide'
+    | '/home'
     | '/legal'
     | '/rules'
     | '/setup'
@@ -304,6 +316,7 @@ export interface RootRouteChildren {
   TimetableRouteRoute: typeof TimetableRouteRouteWithChildren
   AccountStatusRoute: typeof AccountStatusRoute
   GuideRoute: typeof GuideRoute
+  HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
   RulesRoute: typeof RulesRoute
   SetupRoute: typeof SetupRoute
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/guide'
       fullPath: '/guide'
       preLoaderRoute: typeof GuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/legal': {
@@ -522,6 +542,7 @@ const rootRouteChildren: RootRouteChildren = {
   TimetableRouteRoute: TimetableRouteRouteWithChildren,
   AccountStatusRoute: AccountStatusRoute,
   GuideRoute: GuideRoute,
+  HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,
   RulesRoute: RulesRoute,
   SetupRoute: SetupRoute,
