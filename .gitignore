@@ -60,6 +60,9 @@ yarn-error.log*
 # Sandbox scratch — generated preview shots live in docs/previews/
 .arena/
 
+# TanStack Start dev-server scratch (ephemeral; regenerated on `npm run dev`)
+.tanstack/
+
 # Generated local benchmark and design-audit output. Existing tracked evidence
 # stays tracked for the historical reports that link to it.
 perf-results/

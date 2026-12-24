@@ -31,7 +31,7 @@ const SCOPED_SEARCHES = [
   { href: '/explore?scope=study', label: 'Study requests' },
 ];
 
-export const Route = createFileRoute('/explore')({
+export const Route = createFileRoute('/explore/')({
   loader: shellLoader({
     gate: true,
     data: async ({ search }) => {

@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountStatusRouteImport } from './routes/account-status'
-import { Route as ExploreRouteImport } from './routes/explore'
+import { Route as ExploreRouteRouteImport } from './routes/explore/route'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
@@ -26,6 +26,10 @@ import { Route as CampusIndexRouteImport } from './routes/campus/index'
 import { Route as CampusEventsRouteRouteImport } from './routes/campus/events/route'
 import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
 import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
+import { Route as ExploreIndexRouteImport } from './routes/explore/index'
+import { Route as ExploreOpportunitiesRouteRouteImport } from './routes/explore/opportunities/route'
+import { Route as ExploreProjectsRouteRouteImport } from './routes/explore/projects/route'
+import { Route as ExploreResourcesRouteRouteImport } from './routes/explore/resources/route'
 import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as LoginVerifyRouteImport } from './routes/login/verify'
 import { Route as PostIdRouteImport } from './routes/post/$id'
@@ -62,6 +66,16 @@ import { Route as CampusTeamsIndexRouteImport } from './routes/campus/teams/inde
 import { Route as CampusTeamsIdRouteImport } from './routes/campus/teams/$id'
 import { Route as CampusTeamsNewRouteImport } from './routes/campus/teams/new'
 import { Route as CampusUtilitiesIndexRouteImport } from './routes/campus/utilities/index'
+import { Route as ExploreCollectionsSubjectRouteImport } from './routes/explore/collections/$subject'
+import { Route as ExploreOpportunitiesIndexRouteImport } from './routes/explore/opportunities/index'
+import { Route as ExploreOpportunitiesIdRouteImport } from './routes/explore/opportunities/$id'
+import { Route as ExploreOpportunitiesNewRouteImport } from './routes/explore/opportunities/new'
+import { Route as ExploreProjectsIndexRouteImport } from './routes/explore/projects/index'
+import { Route as ExploreProjectsIdRouteImport } from './routes/explore/projects/$id'
+import { Route as ExploreProjectsNewRouteImport } from './routes/explore/projects/new'
+import { Route as ExploreResourcesIndexRouteImport } from './routes/explore/resources/index'
+import { Route as ExploreResourcesIdRouteImport } from './routes/explore/resources/$id'
+import { Route as ExploreResourcesNewRouteImport } from './routes/explore/resources/new'
 import { Route as ProfileAchievementsNewRouteImport } from './routes/profile/achievements/new'
 import { Route as CampusEventsIdIndexRouteImport } from './routes/campus/events/$id/index'
 import { Route as CampusEventsIdCheckInRouteImport } from './routes/campus/events/$id/check-in'
@@ -80,6 +94,8 @@ import { Route as CampusRidesIdIndexRouteImport } from './routes/campus/rides/$i
 import { Route as CampusRidesIdEditRouteImport } from './routes/campus/rides/$id/edit'
 import { Route as CampusTeamsIdIndexRouteImport } from './routes/campus/teams/$id/index'
 import { Route as CampusTeamsIdEditRouteImport } from './routes/campus/teams/$id/edit'
+import { Route as ExploreProjectsIdIndexRouteImport } from './routes/explore/projects/$id/index'
+import { Route as ExploreProjectsIdEditRouteImport } from './routes/explore/projects/$id/edit'
 import { Route as ProfileAchievementsIdEditRouteImport } from './routes/profile/achievements/$id/edit'
 import { Route as CampusEventsIdPassesTicketRouteImport } from './routes/campus/events/$id/passes/$ticket'
 
@@ -93,7 +109,7 @@ const AccountStatusRoute = AccountStatusRouteImport.update({
   path: '/account-status',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ExploreRoute = ExploreRouteImport.update({
+const ExploreRouteRoute = ExploreRouteRouteImport.update({
   id: '/explore',
   path: '/explore',
   getParentRoute: () => rootRouteImport,
@@ -167,6 +183,27 @@ const ClubsIdRoute = ClubsIdRouteImport.update({
   id: '/clubs/$id',
   path: '/clubs/$id',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ExploreIndexRoute = ExploreIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ExploreRouteRoute,
+} as any)
+const ExploreOpportunitiesRouteRoute =
+  ExploreOpportunitiesRouteRouteImport.update({
+    id: '/opportunities',
+    path: '/opportunities',
+    getParentRoute: () => ExploreRouteRoute,
+  } as any)
+const ExploreProjectsRouteRoute = ExploreProjectsRouteRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => ExploreRouteRoute,
+} as any)
+const ExploreResourcesRouteRoute = ExploreResourcesRouteRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => ExploreRouteRoute,
 } as any)
 const LoginIndexRoute = LoginIndexRouteImport.update({
   id: '/login/',
@@ -349,6 +386,58 @@ const CampusUtilitiesIndexRoute = CampusUtilitiesIndexRouteImport.update({
   path: '/campus/utilities/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExploreCollectionsSubjectRoute =
+  ExploreCollectionsSubjectRouteImport.update({
+    id: '/collections/$subject',
+    path: '/collections/$subject',
+    getParentRoute: () => ExploreRouteRoute,
+  } as any)
+const ExploreOpportunitiesIndexRoute =
+  ExploreOpportunitiesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => ExploreOpportunitiesRouteRoute,
+  } as any)
+const ExploreOpportunitiesIdRoute = ExploreOpportunitiesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ExploreOpportunitiesRouteRoute,
+} as any)
+const ExploreOpportunitiesNewRoute = ExploreOpportunitiesNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => ExploreOpportunitiesRouteRoute,
+} as any)
+const ExploreProjectsIndexRoute = ExploreProjectsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ExploreProjectsRouteRoute,
+} as any)
+const ExploreProjectsIdRoute = ExploreProjectsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ExploreProjectsRouteRoute,
+} as any)
+const ExploreProjectsNewRoute = ExploreProjectsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => ExploreProjectsRouteRoute,
+} as any)
+const ExploreResourcesIndexRoute = ExploreResourcesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ExploreResourcesRouteRoute,
+} as any)
+const ExploreResourcesIdRoute = ExploreResourcesIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ExploreResourcesRouteRoute,
+} as any)
+const ExploreResourcesNewRoute = ExploreResourcesNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => ExploreResourcesRouteRoute,
+} as any)
 const ProfileAchievementsNewRoute = ProfileAchievementsNewRouteImport.update({
   id: '/profile/achievements/new',
   path: '/profile/achievements/new',
@@ -441,6 +530,16 @@ const CampusTeamsIdEditRoute = CampusTeamsIdEditRouteImport.update({
   path: '/edit',
   getParentRoute: () => CampusTeamsIdRoute,
 } as any)
+const ExploreProjectsIdIndexRoute = ExploreProjectsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ExploreProjectsIdRoute,
+} as any)
+const ExploreProjectsIdEditRoute = ExploreProjectsIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => ExploreProjectsIdRoute,
+} as any)
 const ProfileAchievementsIdEditRoute =
   ProfileAchievementsIdEditRouteImport.update({
     id: '/profile/achievements/$id/edit',
@@ -456,9 +555,9 @@ const CampusEventsIdPassesTicketRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRouteRouteWithChildren
   '/timetable': typeof TimetableRouteRouteWithChildren
   '/account-status': typeof AccountStatusRoute
-  '/explore': typeof ExploreRoute
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -468,6 +567,9 @@ export interface FileRoutesByFullPath {
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/campus/events': typeof CampusEventsRouteRouteWithChildren
+  '/explore/opportunities': typeof ExploreOpportunitiesRouteRouteWithChildren
+  '/explore/projects': typeof ExploreProjectsRouteRouteWithChildren
+  '/explore/resources': typeof ExploreResourcesRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/login/verify': typeof LoginVerifyRoute
@@ -479,6 +581,7 @@ export interface FileRoutesByFullPath {
   '/user/$username': typeof UserUsernameRoute
   '/campus/': typeof CampusIndexRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/explore/': typeof ExploreIndexRoute
   '/login/': typeof LoginIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/timetable/': typeof TimetableIndexRoute
@@ -499,6 +602,13 @@ export interface FileRoutesByFullPath {
   '/campus/study/new': typeof CampusStudyNewRoute
   '/campus/teams/$id': typeof CampusTeamsIdRouteWithChildren
   '/campus/teams/new': typeof CampusTeamsNewRoute
+  '/explore/collections/$subject': typeof ExploreCollectionsSubjectRoute
+  '/explore/opportunities/$id': typeof ExploreOpportunitiesIdRoute
+  '/explore/opportunities/new': typeof ExploreOpportunitiesNewRoute
+  '/explore/projects/$id': typeof ExploreProjectsIdRouteWithChildren
+  '/explore/projects/new': typeof ExploreProjectsNewRoute
+  '/explore/resources/$id': typeof ExploreResourcesIdRoute
+  '/explore/resources/new': typeof ExploreResourcesNewRoute
   '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs/': typeof CampusClubsIndexRoute
   '/campus/events/': typeof CampusEventsIndexRoute
@@ -509,6 +619,9 @@ export interface FileRoutesByFullPath {
   '/campus/study/': typeof CampusStudyIndexRoute
   '/campus/teams/': typeof CampusTeamsIndexRoute
   '/campus/utilities/': typeof CampusUtilitiesIndexRoute
+  '/explore/opportunities/': typeof ExploreOpportunitiesIndexRoute
+  '/explore/projects/': typeof ExploreProjectsIndexRoute
+  '/explore/resources/': typeof ExploreResourcesIndexRoute
   '/campus/events/$id/check-in': typeof CampusEventsIdCheckInRoute
   '/campus/events/$id/dashboard': typeof CampusEventsIdDashboardRoute
   '/campus/events/$id/edit': typeof CampusEventsIdEditRoute
@@ -520,6 +633,7 @@ export interface FileRoutesByFullPath {
   '/campus/noticeboard/$id/edit': typeof CampusNoticeboardIdEditRoute
   '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
   '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
+  '/explore/projects/$id/edit': typeof ExploreProjectsIdEditRoute
   '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
   '/campus/events/$id/': typeof CampusEventsIdIndexRoute
   '/campus/housing/$id/': typeof CampusHousingIdIndexRoute
@@ -527,12 +641,12 @@ export interface FileRoutesByFullPath {
   '/campus/noticeboard/$id/': typeof CampusNoticeboardIdIndexRoute
   '/campus/rides/$id/': typeof CampusRidesIdIndexRoute
   '/campus/teams/$id/': typeof CampusTeamsIdIndexRoute
+  '/explore/projects/$id/': typeof ExploreProjectsIdIndexRoute
   '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account-status': typeof AccountStatusRoute
-  '/explore': typeof ExploreRoute
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -552,6 +666,7 @@ export interface FileRoutesByTo {
   '/user/$username': typeof UserUsernameRoute
   '/campus': typeof CampusIndexRoute
   '/clubs': typeof ClubsIndexRoute
+  '/explore': typeof ExploreIndexRoute
   '/login': typeof LoginIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/timetable': typeof TimetableIndexRoute
@@ -566,6 +681,12 @@ export interface FileRoutesByTo {
   '/campus/study/$id': typeof CampusStudyIdRoute
   '/campus/study/new': typeof CampusStudyNewRoute
   '/campus/teams/new': typeof CampusTeamsNewRoute
+  '/explore/collections/$subject': typeof ExploreCollectionsSubjectRoute
+  '/explore/opportunities/$id': typeof ExploreOpportunitiesIdRoute
+  '/explore/opportunities/new': typeof ExploreOpportunitiesNewRoute
+  '/explore/projects/new': typeof ExploreProjectsNewRoute
+  '/explore/resources/$id': typeof ExploreResourcesIdRoute
+  '/explore/resources/new': typeof ExploreResourcesNewRoute
   '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs': typeof CampusClubsIndexRoute
   '/campus/events': typeof CampusEventsIndexRoute
@@ -576,6 +697,9 @@ export interface FileRoutesByTo {
   '/campus/study': typeof CampusStudyIndexRoute
   '/campus/teams': typeof CampusTeamsIndexRoute
   '/campus/utilities': typeof CampusUtilitiesIndexRoute
+  '/explore/opportunities': typeof ExploreOpportunitiesIndexRoute
+  '/explore/projects': typeof ExploreProjectsIndexRoute
+  '/explore/resources': typeof ExploreResourcesIndexRoute
   '/campus/events/$id/check-in': typeof CampusEventsIdCheckInRoute
   '/campus/events/$id/dashboard': typeof CampusEventsIdDashboardRoute
   '/campus/events/$id/edit': typeof CampusEventsIdEditRoute
@@ -587,6 +711,7 @@ export interface FileRoutesByTo {
   '/campus/noticeboard/$id/edit': typeof CampusNoticeboardIdEditRoute
   '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
   '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
+  '/explore/projects/$id/edit': typeof ExploreProjectsIdEditRoute
   '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
   '/campus/events/$id': typeof CampusEventsIdIndexRoute
   '/campus/housing/$id': typeof CampusHousingIdIndexRoute
@@ -594,14 +719,15 @@ export interface FileRoutesByTo {
   '/campus/noticeboard/$id': typeof CampusNoticeboardIdIndexRoute
   '/campus/rides/$id': typeof CampusRidesIdIndexRoute
   '/campus/teams/$id': typeof CampusTeamsIdIndexRoute
+  '/explore/projects/$id': typeof ExploreProjectsIdIndexRoute
   '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/explore': typeof ExploreRouteRouteWithChildren
   '/timetable': typeof TimetableRouteRouteWithChildren
   '/account-status': typeof AccountStatusRoute
-  '/explore': typeof ExploreRoute
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
@@ -611,6 +737,9 @@ export interface FileRoutesById {
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/campus/events': typeof CampusEventsRouteRouteWithChildren
+  '/explore/opportunities': typeof ExploreOpportunitiesRouteRouteWithChildren
+  '/explore/projects': typeof ExploreProjectsRouteRouteWithChildren
+  '/explore/resources': typeof ExploreResourcesRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/login/verify': typeof LoginVerifyRoute
@@ -622,6 +751,7 @@ export interface FileRoutesById {
   '/user/$username': typeof UserUsernameRoute
   '/campus/': typeof CampusIndexRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/explore/': typeof ExploreIndexRoute
   '/login/': typeof LoginIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/timetable/': typeof TimetableIndexRoute
@@ -642,6 +772,13 @@ export interface FileRoutesById {
   '/campus/study/new': typeof CampusStudyNewRoute
   '/campus/teams/$id': typeof CampusTeamsIdRouteWithChildren
   '/campus/teams/new': typeof CampusTeamsNewRoute
+  '/explore/collections/$subject': typeof ExploreCollectionsSubjectRoute
+  '/explore/opportunities/$id': typeof ExploreOpportunitiesIdRoute
+  '/explore/opportunities/new': typeof ExploreOpportunitiesNewRoute
+  '/explore/projects/$id': typeof ExploreProjectsIdRouteWithChildren
+  '/explore/projects/new': typeof ExploreProjectsNewRoute
+  '/explore/resources/$id': typeof ExploreResourcesIdRoute
+  '/explore/resources/new': typeof ExploreResourcesNewRoute
   '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs/': typeof CampusClubsIndexRoute
   '/campus/events/': typeof CampusEventsIndexRoute
@@ -652,6 +789,9 @@ export interface FileRoutesById {
   '/campus/study/': typeof CampusStudyIndexRoute
   '/campus/teams/': typeof CampusTeamsIndexRoute
   '/campus/utilities/': typeof CampusUtilitiesIndexRoute
+  '/explore/opportunities/': typeof ExploreOpportunitiesIndexRoute
+  '/explore/projects/': typeof ExploreProjectsIndexRoute
+  '/explore/resources/': typeof ExploreResourcesIndexRoute
   '/campus/events/$id/check-in': typeof CampusEventsIdCheckInRoute
   '/campus/events/$id/dashboard': typeof CampusEventsIdDashboardRoute
   '/campus/events/$id/edit': typeof CampusEventsIdEditRoute
@@ -663,6 +803,7 @@ export interface FileRoutesById {
   '/campus/noticeboard/$id/edit': typeof CampusNoticeboardIdEditRoute
   '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
   '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
+  '/explore/projects/$id/edit': typeof ExploreProjectsIdEditRoute
   '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
   '/campus/events/$id/': typeof CampusEventsIdIndexRoute
   '/campus/housing/$id/': typeof CampusHousingIdIndexRoute
@@ -670,15 +811,16 @@ export interface FileRoutesById {
   '/campus/noticeboard/$id/': typeof CampusNoticeboardIdIndexRoute
   '/campus/rides/$id/': typeof CampusRidesIdIndexRoute
   '/campus/teams/$id/': typeof CampusTeamsIdIndexRoute
+  '/explore/projects/$id/': typeof ExploreProjectsIdIndexRoute
   '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/explore'
     | '/timetable'
     | '/account-status'
-    | '/explore'
     | '/guide'
     | '/home'
     | '/legal'
@@ -688,6 +830,9 @@ export interface FileRouteTypes {
     | '/setup'
     | '/wrapped'
     | '/campus/events'
+    | '/explore/opportunities'
+    | '/explore/projects'
+    | '/explore/resources'
     | '/c/$slug'
     | '/clubs/$id'
     | '/login/verify'
@@ -699,6 +844,7 @@ export interface FileRouteTypes {
     | '/user/$username'
     | '/campus/'
     | '/clubs/'
+    | '/explore/'
     | '/login/'
     | '/profile/'
     | '/timetable/'
@@ -719,6 +865,13 @@ export interface FileRouteTypes {
     | '/campus/study/new'
     | '/campus/teams/$id'
     | '/campus/teams/new'
+    | '/explore/collections/$subject'
+    | '/explore/opportunities/$id'
+    | '/explore/opportunities/new'
+    | '/explore/projects/$id'
+    | '/explore/projects/new'
+    | '/explore/resources/$id'
+    | '/explore/resources/new'
     | '/profile/achievements/new'
     | '/campus/clubs/'
     | '/campus/events/'
@@ -729,6 +882,9 @@ export interface FileRouteTypes {
     | '/campus/study/'
     | '/campus/teams/'
     | '/campus/utilities/'
+    | '/explore/opportunities/'
+    | '/explore/projects/'
+    | '/explore/resources/'
     | '/campus/events/$id/check-in'
     | '/campus/events/$id/dashboard'
     | '/campus/events/$id/edit'
@@ -740,6 +896,7 @@ export interface FileRouteTypes {
     | '/campus/noticeboard/$id/edit'
     | '/campus/rides/$id/edit'
     | '/campus/teams/$id/edit'
+    | '/explore/projects/$id/edit'
     | '/profile/achievements/$id/edit'
     | '/campus/events/$id/'
     | '/campus/housing/$id/'
@@ -747,12 +904,12 @@ export interface FileRouteTypes {
     | '/campus/noticeboard/$id/'
     | '/campus/rides/$id/'
     | '/campus/teams/$id/'
+    | '/explore/projects/$id/'
     | '/campus/events/$id/passes/$ticket'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/account-status'
-    | '/explore'
     | '/guide'
     | '/home'
     | '/legal'
@@ -772,6 +929,7 @@ export interface FileRouteTypes {
     | '/user/$username'
     | '/campus'
     | '/clubs'
+    | '/explore'
     | '/login'
     | '/profile'
     | '/timetable'
@@ -786,6 +944,12 @@ export interface FileRouteTypes {
     | '/campus/study/$id'
     | '/campus/study/new'
     | '/campus/teams/new'
+    | '/explore/collections/$subject'
+    | '/explore/opportunities/$id'
+    | '/explore/opportunities/new'
+    | '/explore/projects/new'
+    | '/explore/resources/$id'
+    | '/explore/resources/new'
     | '/profile/achievements/new'
     | '/campus/clubs'
     | '/campus/events'
@@ -796,6 +960,9 @@ export interface FileRouteTypes {
     | '/campus/study'
     | '/campus/teams'
     | '/campus/utilities'
+    | '/explore/opportunities'
+    | '/explore/projects'
+    | '/explore/resources'
     | '/campus/events/$id/check-in'
     | '/campus/events/$id/dashboard'
     | '/campus/events/$id/edit'
@@ -807,6 +974,7 @@ export interface FileRouteTypes {
     | '/campus/noticeboard/$id/edit'
     | '/campus/rides/$id/edit'
     | '/campus/teams/$id/edit'
+    | '/explore/projects/$id/edit'
     | '/profile/achievements/$id/edit'
     | '/campus/events/$id'
     | '/campus/housing/$id'
@@ -814,13 +982,14 @@ export interface FileRouteTypes {
     | '/campus/noticeboard/$id'
     | '/campus/rides/$id'
     | '/campus/teams/$id'
+    | '/explore/projects/$id'
     | '/campus/events/$id/passes/$ticket'
   id:
     | '__root__'
     | '/'
+    | '/explore'
     | '/timetable'
     | '/account-status'
-    | '/explore'
     | '/guide'
     | '/home'
     | '/legal'
@@ -830,6 +999,9 @@ export interface FileRouteTypes {
     | '/setup'
     | '/wrapped'
     | '/campus/events'
+    | '/explore/opportunities'
+    | '/explore/projects'
+    | '/explore/resources'
     | '/c/$slug'
     | '/clubs/$id'
     | '/login/verify'
@@ -841,6 +1013,7 @@ export interface FileRouteTypes {
     | '/user/$username'
     | '/campus/'
     | '/clubs/'
+    | '/explore/'
     | '/login/'
     | '/profile/'
     | '/timetable/'
@@ -861,6 +1034,13 @@ export interface FileRouteTypes {
     | '/campus/study/new'
     | '/campus/teams/$id'
     | '/campus/teams/new'
+    | '/explore/collections/$subject'
+    | '/explore/opportunities/$id'
+    | '/explore/opportunities/new'
+    | '/explore/projects/$id'
+    | '/explore/projects/new'
+    | '/explore/resources/$id'
+    | '/explore/resources/new'
     | '/profile/achievements/new'
     | '/campus/clubs/'
     | '/campus/events/'
@@ -871,6 +1051,9 @@ export interface FileRouteTypes {
     | '/campus/study/'
     | '/campus/teams/'
     | '/campus/utilities/'
+    | '/explore/opportunities/'
+    | '/explore/projects/'
+    | '/explore/resources/'
     | '/campus/events/$id/check-in'
     | '/campus/events/$id/dashboard'
     | '/campus/events/$id/edit'
@@ -882,6 +1065,7 @@ export interface FileRouteTypes {
     | '/campus/noticeboard/$id/edit'
     | '/campus/rides/$id/edit'
     | '/campus/teams/$id/edit'
+    | '/explore/projects/$id/edit'
     | '/profile/achievements/$id/edit'
     | '/campus/events/$id/'
     | '/campus/housing/$id/'
@@ -889,14 +1073,15 @@ export interface FileRouteTypes {
     | '/campus/noticeboard/$id/'
     | '/campus/rides/$id/'
     | '/campus/teams/$id/'
+    | '/explore/projects/$id/'
     | '/campus/events/$id/passes/$ticket'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExploreRouteRoute: typeof ExploreRouteRouteWithChildren
   TimetableRouteRoute: typeof TimetableRouteRouteWithChildren
   AccountStatusRoute: typeof AccountStatusRoute
-  ExploreRoute: typeof ExploreRoute
   GuideRoute: typeof GuideRoute
   HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
@@ -962,7 +1147,7 @@ declare module '@tanstack/react-router' {
       id: '/explore'
       path: '/explore'
       fullPath: '/explore'
-      preLoaderRoute: typeof ExploreRouteImport
+      preLoaderRoute: typeof ExploreRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guide': {
@@ -1062,6 +1247,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/clubs/$id'
       preLoaderRoute: typeof ClubsIdRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/explore/': {
+      id: '/explore/'
+      path: '/'
+      fullPath: '/explore/'
+      preLoaderRoute: typeof ExploreIndexRouteImport
+      parentRoute: typeof ExploreRouteRoute
+    }
+    '/explore/opportunities': {
+      id: '/explore/opportunities'
+      path: '/opportunities'
+      fullPath: '/explore/opportunities'
+      preLoaderRoute: typeof ExploreOpportunitiesRouteRouteImport
+      parentRoute: typeof ExploreRouteRoute
+    }
+    '/explore/projects': {
+      id: '/explore/projects'
+      path: '/projects'
+      fullPath: '/explore/projects'
+      preLoaderRoute: typeof ExploreProjectsRouteRouteImport
+      parentRoute: typeof ExploreRouteRoute
+    }
+    '/explore/resources': {
+      id: '/explore/resources'
+      path: '/resources'
+      fullPath: '/explore/resources'
+      preLoaderRoute: typeof ExploreResourcesRouteRouteImport
+      parentRoute: typeof ExploreRouteRoute
     }
     '/login/': {
       id: '/login/'
@@ -1315,6 +1528,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampusUtilitiesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explore/collections/$subject': {
+      id: '/explore/collections/$subject'
+      path: '/collections/$subject'
+      fullPath: '/explore/collections/$subject'
+      preLoaderRoute: typeof ExploreCollectionsSubjectRouteImport
+      parentRoute: typeof ExploreRouteRoute
+    }
+    '/explore/opportunities/': {
+      id: '/explore/opportunities/'
+      path: '/'
+      fullPath: '/explore/opportunities/'
+      preLoaderRoute: typeof ExploreOpportunitiesIndexRouteImport
+      parentRoute: typeof ExploreOpportunitiesRouteRoute
+    }
+    '/explore/opportunities/$id': {
+      id: '/explore/opportunities/$id'
+      path: '/$id'
+      fullPath: '/explore/opportunities/$id'
+      preLoaderRoute: typeof ExploreOpportunitiesIdRouteImport
+      parentRoute: typeof ExploreOpportunitiesRouteRoute
+    }
+    '/explore/opportunities/new': {
+      id: '/explore/opportunities/new'
+      path: '/new'
+      fullPath: '/explore/opportunities/new'
+      preLoaderRoute: typeof ExploreOpportunitiesNewRouteImport
+      parentRoute: typeof ExploreOpportunitiesRouteRoute
+    }
+    '/explore/projects/': {
+      id: '/explore/projects/'
+      path: '/'
+      fullPath: '/explore/projects/'
+      preLoaderRoute: typeof ExploreProjectsIndexRouteImport
+      parentRoute: typeof ExploreProjectsRouteRoute
+    }
+    '/explore/projects/$id': {
+      id: '/explore/projects/$id'
+      path: '/$id'
+      fullPath: '/explore/projects/$id'
+      preLoaderRoute: typeof ExploreProjectsIdRouteImport
+      parentRoute: typeof ExploreProjectsRouteRoute
+    }
+    '/explore/projects/new': {
+      id: '/explore/projects/new'
+      path: '/new'
+      fullPath: '/explore/projects/new'
+      preLoaderRoute: typeof ExploreProjectsNewRouteImport
+      parentRoute: typeof ExploreProjectsRouteRoute
+    }
+    '/explore/resources/': {
+      id: '/explore/resources/'
+      path: '/'
+      fullPath: '/explore/resources/'
+      preLoaderRoute: typeof ExploreResourcesIndexRouteImport
+      parentRoute: typeof ExploreResourcesRouteRoute
+    }
+    '/explore/resources/$id': {
+      id: '/explore/resources/$id'
+      path: '/$id'
+      fullPath: '/explore/resources/$id'
+      preLoaderRoute: typeof ExploreResourcesIdRouteImport
+      parentRoute: typeof ExploreResourcesRouteRoute
+    }
+    '/explore/resources/new': {
+      id: '/explore/resources/new'
+      path: '/new'
+      fullPath: '/explore/resources/new'
+      preLoaderRoute: typeof ExploreResourcesNewRouteImport
+      parentRoute: typeof ExploreResourcesRouteRoute
+    }
     '/profile/achievements/new': {
       id: '/profile/achievements/new'
       path: '/profile/achievements/new'
@@ -1441,6 +1724,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampusTeamsIdEditRouteImport
       parentRoute: typeof CampusTeamsIdRoute
     }
+    '/explore/projects/$id/': {
+      id: '/explore/projects/$id/'
+      path: '/'
+      fullPath: '/explore/projects/$id/'
+      preLoaderRoute: typeof ExploreProjectsIdIndexRouteImport
+      parentRoute: typeof ExploreProjectsIdRoute
+    }
+    '/explore/projects/$id/edit': {
+      id: '/explore/projects/$id/edit'
+      path: '/edit'
+      fullPath: '/explore/projects/$id/edit'
+      preLoaderRoute: typeof ExploreProjectsIdEditRouteImport
+      parentRoute: typeof ExploreProjectsIdRoute
+    }
     '/profile/achievements/$id/edit': {
       id: '/profile/achievements/$id/edit'
       path: '/profile/achievements/$id/edit'
@@ -1457,6 +1754,89 @@ declare module '@tanstack/react-router' {
     }
   }
 }
+
+interface ExploreOpportunitiesRouteRouteChildren {
+  ExploreOpportunitiesIdRoute: typeof ExploreOpportunitiesIdRoute
+  ExploreOpportunitiesNewRoute: typeof ExploreOpportunitiesNewRoute
+  ExploreOpportunitiesIndexRoute: typeof ExploreOpportunitiesIndexRoute
+}
+
+const ExploreOpportunitiesRouteRouteChildren: ExploreOpportunitiesRouteRouteChildren =
+  {
+    ExploreOpportunitiesIdRoute: ExploreOpportunitiesIdRoute,
+    ExploreOpportunitiesNewRoute: ExploreOpportunitiesNewRoute,
+    ExploreOpportunitiesIndexRoute: ExploreOpportunitiesIndexRoute,
+  }
+
+const ExploreOpportunitiesRouteRouteWithChildren =
+  ExploreOpportunitiesRouteRoute._addFileChildren(
+    ExploreOpportunitiesRouteRouteChildren,
+  )
+
+interface ExploreProjectsIdRouteChildren {
+  ExploreProjectsIdEditRoute: typeof ExploreProjectsIdEditRoute
+  ExploreProjectsIdIndexRoute: typeof ExploreProjectsIdIndexRoute
+}
+
+const ExploreProjectsIdRouteChildren: ExploreProjectsIdRouteChildren = {
+  ExploreProjectsIdEditRoute: ExploreProjectsIdEditRoute,
+  ExploreProjectsIdIndexRoute: ExploreProjectsIdIndexRoute,
+}
+
+const ExploreProjectsIdRouteWithChildren =
+  ExploreProjectsIdRoute._addFileChildren(ExploreProjectsIdRouteChildren)
+
+interface ExploreProjectsRouteRouteChildren {
+  ExploreProjectsIdRoute: typeof ExploreProjectsIdRouteWithChildren
+  ExploreProjectsNewRoute: typeof ExploreProjectsNewRoute
+  ExploreProjectsIndexRoute: typeof ExploreProjectsIndexRoute
+}
+
+const ExploreProjectsRouteRouteChildren: ExploreProjectsRouteRouteChildren = {
+  ExploreProjectsIdRoute: ExploreProjectsIdRouteWithChildren,
+  ExploreProjectsNewRoute: ExploreProjectsNewRoute,
+  ExploreProjectsIndexRoute: ExploreProjectsIndexRoute,
+}
+
+const ExploreProjectsRouteRouteWithChildren =
+  ExploreProjectsRouteRoute._addFileChildren(ExploreProjectsRouteRouteChildren)
+
+interface ExploreResourcesRouteRouteChildren {
+  ExploreResourcesIdRoute: typeof ExploreResourcesIdRoute
+  ExploreResourcesNewRoute: typeof ExploreResourcesNewRoute
+  ExploreResourcesIndexRoute: typeof ExploreResourcesIndexRoute
+}
+
+const ExploreResourcesRouteRouteChildren: ExploreResourcesRouteRouteChildren = {
+  ExploreResourcesIdRoute: ExploreResourcesIdRoute,
+  ExploreResourcesNewRoute: ExploreResourcesNewRoute,
+  ExploreResourcesIndexRoute: ExploreResourcesIndexRoute,
+}
+
+const ExploreResourcesRouteRouteWithChildren =
+  ExploreResourcesRouteRoute._addFileChildren(
+    ExploreResourcesRouteRouteChildren,
+  )
+
+interface ExploreRouteRouteChildren {
+  ExploreOpportunitiesRouteRoute: typeof ExploreOpportunitiesRouteRouteWithChildren
+  ExploreProjectsRouteRoute: typeof ExploreProjectsRouteRouteWithChildren
+  ExploreResourcesRouteRoute: typeof ExploreResourcesRouteRouteWithChildren
+  ExploreIndexRoute: typeof ExploreIndexRoute
+  ExploreCollectionsSubjectRoute: typeof ExploreCollectionsSubjectRoute
+}
+
+const ExploreRouteRouteChildren: ExploreRouteRouteChildren = {
+  ExploreOpportunitiesRouteRoute: ExploreOpportunitiesRouteRouteWithChildren,
+  ExploreProjectsRouteRoute: ExploreProjectsRouteRouteWithChildren,
+  ExploreResourcesRouteRoute: ExploreResourcesRouteRouteWithChildren,
+  ExploreIndexRoute: ExploreIndexRoute,
+  ExploreCollectionsSubjectRoute: ExploreCollectionsSubjectRoute,
+}
+
+const ExploreRouteRouteWithChildren = ExploreRouteRoute._addFileChildren(
+  ExploreRouteRouteChildren,
+)
 
 interface TimetableRouteRouteChildren {
   TimetableDivisionRoute: typeof TimetableDivisionRoute
@@ -1589,9 +1969,9 @@ const CampusTeamsIdRouteWithChildren = CampusTeamsIdRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExploreRouteRoute: ExploreRouteRouteWithChildren,
   TimetableRouteRoute: TimetableRouteRouteWithChildren,
   AccountStatusRoute: AccountStatusRoute,
-  ExploreRoute: ExploreRoute,
   GuideRoute: GuideRoute,
   HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,
