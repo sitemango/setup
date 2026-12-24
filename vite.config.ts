@@ -107,9 +107,29 @@ export default defineConfig(({ mode }) => {
   return {
     root: process.cwd(),
     resolve: {
-      alias: {
-        '@': path.resolve(process.cwd()),
-      },
+      alias: [
+        // The application was written against Next.js. These aliases map every
+        // `next/*` import to a behaviour-preserving compat module (see
+        // src/compat/next/), so the existing component and lib code ports
+        // without touching its imports. Order matters: more specific first.
+        //
+        // `server-only` → a no-op. The real package throws unless the
+        // `react-server` export condition is active (RSC only); TanStack Start
+        // never sets it, so it would break SSR. The server-only guarantee is
+        // enforced by import-protection instead (see src/compat/server-only.js).
+        { find: 'server-only', replacement: path.resolve(process.cwd(), 'src/compat/server-only.js') },
+        { find: '@/compat/next', replacement: path.resolve(process.cwd(), 'src/compat/next') },
+        { find: 'next/font/local', replacement: path.resolve(process.cwd(), 'src/compat/next/font-local.ts') },
+        { find: 'next/link', replacement: path.resolve(process.cwd(), 'src/compat/next/link.tsx') },
+        { find: 'next/navigation', replacement: path.resolve(process.cwd(), 'src/compat/next/navigation.ts') },
+        { find: 'next/cache', replacement: path.resolve(process.cwd(), 'src/compat/next/cache.ts') },
+        { find: 'next/headers', replacement: path.resolve(process.cwd(), 'src/compat/next/headers.ts') },
+        { find: 'next/server', replacement: path.resolve(process.cwd(), 'src/compat/next/server.ts') },
+        { find: 'next/dynamic', replacement: path.resolve(process.cwd(), 'src/compat/next/dynamic.tsx') },
+        { find: 'next/image', replacement: path.resolve(process.cwd(), 'src/compat/next/image.tsx') },
+        { find: 'next/og', replacement: path.resolve(process.cwd(), 'src/compat/next/og.tsx') },
+        { find: '@', replacement: path.resolve(process.cwd()) },
+      ],
     },
     define: {
       // `define` applies to every environment; the server environment reads
@@ -140,20 +160,32 @@ export default defineConfig(({ mode }) => {
         // "no secrets in the browser bundle" release check.
         importProtection: {
           enabled: true,
-          behavior: 'error',
+          // behavior: 'mock' — a server-only module (auto-detected via
+          // `import 'server-only'`, or a `*.server.*` file, or a
+          // `@tanstack/react-start/server` import) that is reachable from an
+          // isomorphic route is stubbed in the client bundle instead of
+          // failing the build. Route loaders only ever EXECUTE on the server
+          // (Start runs them there for SSR and for client-side navigations), so
+          // the client stub is never invoked. This mirrors Next.js RSC, where
+          // server components/`server-only` modules are stripped from the
+          // client graph. It is the one setting that lets this codebase's large
+          // server-only lib surface port without hand-wrapping every module.
+          behavior: 'mock',
           server: {
+            // Conventions + the request/edge server layer. Files listed here are
+            // excluded from BOTH bundles (mocked), so only put here things that
+            // should never run anywhere. The 57 lib modules that do
+            // `import 'server-only'` are detected automatically (real in the
+            // server, mocked in the client) and must NOT be listed here — doing
+            // so would mock them out of the server build too and break SSR.
+            // The next/* compat shims are likewise `import 'server-only'`
+            // (see each file) and are handled by auto-detection.
             files: [
+              '**/*.server.*',
               'src/server/**',
-              'lib/supabase/admin.js',
-              'lib/config.server.js',
-              'lib/backup/**',
-              'lib/storage/index.js',
-              'lib/storage/google-apps-script.js',
-              'lib/payments/razorpay.js',
-              'lib/realtime/authorization.js',
             ],
           },
-        },
+        }
       }),
       // React Fast Refresh + refresh-wrapper for the client. The JSX transform
       // itself for .js files is done by jsxInJsPlugin above (vite:oxc cannot

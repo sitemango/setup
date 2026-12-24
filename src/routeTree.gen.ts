@@ -10,87 +10,33 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as shellLayoutRouteImport } from './routes/(shell)/_layout'
-import { Route as shellClubsRouteImport } from './routes/(shell)/clubs'
-import { Route as shellHomeRouteImport } from './routes/(shell)/home'
-import { Route as shellCampusEventsIndexRouteImport } from './routes/(shell)/campus/events/index'
-import { Route as shellCampusEventsIdRouteImport } from './routes/(shell)/campus/events/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const shellLayoutRoute = shellLayoutRouteImport.update({
-  id: '/(shell)/_layout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const shellClubsRoute = shellClubsRouteImport.update({
-  id: '/(shell)/clubs',
-  path: '/clubs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const shellHomeRoute = shellHomeRouteImport.update({
-  id: '/(shell)/home',
-  path: '/home',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const shellCampusEventsIndexRoute = shellCampusEventsIndexRouteImport.update({
-  id: '/(shell)/campus/events/',
-  path: '/campus/events/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const shellCampusEventsIdRoute = shellCampusEventsIdRouteImport.update({
-  id: '/(shell)/campus/events/$id',
-  path: '/campus/events/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/clubs': typeof shellClubsRoute
-  '/home': typeof shellHomeRoute
-  '/campus/events/$id': typeof shellCampusEventsIdRoute
-  '/campus/events/': typeof shellCampusEventsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/clubs': typeof shellClubsRoute
-  '/home': typeof shellHomeRoute
-  '/campus/events/$id': typeof shellCampusEventsIdRoute
-  '/campus/events': typeof shellCampusEventsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/(shell)/_layout': typeof shellLayoutRoute
-  '/(shell)/clubs': typeof shellClubsRoute
-  '/(shell)/home': typeof shellHomeRoute
-  '/(shell)/campus/events/$id': typeof shellCampusEventsIdRoute
-  '/(shell)/campus/events/': typeof shellCampusEventsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/clubs' | '/home' | '/campus/events/$id' | '/campus/events/'
+  fullPaths: '/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/clubs' | '/home' | '/campus/events/$id' | '/campus/events'
-  id:
-    | '__root__'
-    | '/'
-    | '/(shell)/_layout'
-    | '/(shell)/clubs'
-    | '/(shell)/home'
-    | '/(shell)/campus/events/$id'
-    | '/(shell)/campus/events/'
+  to: '/'
+  id: '__root__' | '/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  shellLayoutRoute: typeof shellLayoutRoute
-  shellClubsRoute: typeof shellClubsRoute
-  shellHomeRoute: typeof shellHomeRoute
-  shellCampusEventsIdRoute: typeof shellCampusEventsIdRoute
-  shellCampusEventsIndexRoute: typeof shellCampusEventsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -102,51 +48,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(shell)/_layout': {
-      id: '/(shell)/_layout'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof shellLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(shell)/clubs': {
-      id: '/(shell)/clubs'
-      path: '/clubs'
-      fullPath: '/clubs'
-      preLoaderRoute: typeof shellClubsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(shell)/home': {
-      id: '/(shell)/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof shellHomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(shell)/campus/events/': {
-      id: '/(shell)/campus/events/'
-      path: '/campus/events'
-      fullPath: '/campus/events/'
-      preLoaderRoute: typeof shellCampusEventsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(shell)/campus/events/$id': {
-      id: '/(shell)/campus/events/$id'
-      path: '/campus/events/$id'
-      fullPath: '/campus/events/$id'
-      preLoaderRoute: typeof shellCampusEventsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  shellLayoutRoute: shellLayoutRoute,
-  shellClubsRoute: shellClubsRoute,
-  shellHomeRoute: shellHomeRoute,
-  shellCampusEventsIdRoute: shellCampusEventsIdRoute,
-  shellCampusEventsIndexRoute: shellCampusEventsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

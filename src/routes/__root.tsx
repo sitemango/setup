@@ -11,7 +11,10 @@ import { ThemeChrome } from '@/components/layout/ThemeChrome';
 import { BackgroundBeams } from '@/components/atmosphere/BackgroundBeams';
 import { LandingIntro } from '@/components/layout/GalacticIntro';
 import { PLATFORM } from '@/lib/constants';
-import { SITE_URL } from '@/lib/seo';
+// `SITE_URL` is re-exported by `lib/seo`, but that module is server-only; the
+// constant itself lives in the client-safe `lib/canonical`, so import it from
+// there (the root route is isomorphic and is also bundled for the client).
+import { SITE_URL } from '@/lib/canonical';
 import {
   THEME_PREHYDRATION_SCRIPT,
 } from '@/lib/theme';
@@ -37,9 +40,6 @@ const rootHead = {
     { charSet: 'utf-8' },
     { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=5' },
     { title: `${PLATFORM.name} — ${PLATFORM.collegeName}` },
-    {
-      titleTemplate: `%s · ${PLATFORM.name}`,
-    },
     {
       name: 'description',
       content: `${PLATFORM.tagline} An unofficial platform for ${PLATFORM.collegeName} students.`,
