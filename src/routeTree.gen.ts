@@ -13,7 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as RulesRouteImport } from './routes/rules'
+import { Route as TimetableRouteRouteImport } from './routes/timetable/route'
 import { Route as WrappedRouteImport } from './routes/wrapped'
+import { Route as TimetableIndexRouteImport } from './routes/timetable/index'
+import { Route as TimetableDivisionRouteImport } from './routes/timetable/$division'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,18 +38,36 @@ const RulesRoute = RulesRouteImport.update({
   path: '/rules',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TimetableRouteRoute = TimetableRouteRouteImport.update({
+  id: '/timetable',
+  path: '/timetable',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WrappedRoute = WrappedRouteImport.update({
   id: '/wrapped',
   path: '/wrapped',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TimetableIndexRoute = TimetableIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => TimetableRouteRoute,
+} as any)
+const TimetableDivisionRoute = TimetableDivisionRouteImport.update({
+  id: '/$division',
+  path: '/$division',
+  getParentRoute: () => TimetableRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/timetable': typeof TimetableRouteRouteWithChildren
   '/guide': typeof GuideRoute
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
+  '/timetable/$division': typeof TimetableDivisionRoute
+  '/timetable/': typeof TimetableIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,25 +75,55 @@ export interface FileRoutesByTo {
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
+  '/timetable/$division': typeof TimetableDivisionRoute
+  '/timetable': typeof TimetableIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/timetable': typeof TimetableRouteRouteWithChildren
   '/guide': typeof GuideRoute
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
   '/wrapped': typeof WrappedRoute
+  '/timetable/$division': typeof TimetableDivisionRoute
+  '/timetable/': typeof TimetableIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/guide' | '/legal' | '/rules' | '/wrapped'
+  fullPaths:
+    | '/'
+    | '/timetable'
+    | '/guide'
+    | '/legal'
+    | '/rules'
+    | '/wrapped'
+    | '/timetable/$division'
+    | '/timetable/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/guide' | '/legal' | '/rules' | '/wrapped'
-  id: '__root__' | '/' | '/guide' | '/legal' | '/rules' | '/wrapped'
+  to:
+    | '/'
+    | '/guide'
+    | '/legal'
+    | '/rules'
+    | '/wrapped'
+    | '/timetable/$division'
+    | '/timetable'
+  id:
+    | '__root__'
+    | '/'
+    | '/timetable'
+    | '/guide'
+    | '/legal'
+    | '/rules'
+    | '/wrapped'
+    | '/timetable/$division'
+    | '/timetable/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TimetableRouteRoute: typeof TimetableRouteRouteWithChildren
   GuideRoute: typeof GuideRoute
   LegalRoute: typeof LegalRoute
   RulesRoute: typeof RulesRoute
@@ -109,6 +160,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RulesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/timetable': {
+      id: '/timetable'
+      path: '/timetable'
+      fullPath: '/timetable'
+      preLoaderRoute: typeof TimetableRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wrapped': {
       id: '/wrapped'
       path: '/wrapped'
@@ -116,11 +174,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrappedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/timetable/': {
+      id: '/timetable/'
+      path: '/'
+      fullPath: '/timetable/'
+      preLoaderRoute: typeof TimetableIndexRouteImport
+      parentRoute: typeof TimetableRouteRoute
+    }
+    '/timetable/$division': {
+      id: '/timetable/$division'
+      path: '/$division'
+      fullPath: '/timetable/$division'
+      preLoaderRoute: typeof TimetableDivisionRouteImport
+      parentRoute: typeof TimetableRouteRoute
+    }
   }
 }
 
+interface TimetableRouteRouteChildren {
+  TimetableDivisionRoute: typeof TimetableDivisionRoute
+  TimetableIndexRoute: typeof TimetableIndexRoute
+}
+
+const TimetableRouteRouteChildren: TimetableRouteRouteChildren = {
+  TimetableDivisionRoute: TimetableDivisionRoute,
+  TimetableIndexRoute: TimetableIndexRoute,
+}
+
+const TimetableRouteRouteWithChildren = TimetableRouteRoute._addFileChildren(
+  TimetableRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TimetableRouteRoute: TimetableRouteRouteWithChildren,
   GuideRoute: GuideRoute,
   LegalRoute: LegalRoute,
   RulesRoute: RulesRoute,

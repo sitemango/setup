@@ -82,3 +82,18 @@ export function landingHead(meta = {}) {
   head.meta.unshift({ title: `${PLATFORM.name} — ${PLATFORM.collegeName}` });
   return head;
 }
+
+/**
+ * Head for public (and most) pages built with `lib/seo.js#publicMetadata`.
+ *
+ * The Next.js root layout used `title.template: '%s · Campus+'`, which Next
+ * applied to every page title but NOT to the landing's fully-qualified custom
+ * title. This reproduces that: the `<title>` tag gains the " · Campus+"
+ * suffix, while `og:title` / `twitter:title` (which `publicMetadata` builds
+ * with a " | " separator) are left untouched.
+ */
+export function publicHead(meta = {}) {
+  const head = toTanStackHead(meta);
+  head.meta = head.meta.map((tag) => (tag.title ? { ...tag, title: `${tag.title} · ${PLATFORM.name}` } : tag));
+  return head;
+}
