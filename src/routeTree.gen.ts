@@ -15,7 +15,9 @@ import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as RulesRouteImport } from './routes/rules'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SetupRouteImport } from './routes/setup'
 import { Route as TimetableRouteRouteImport } from './routes/timetable/route'
 import { Route as WrappedRouteImport } from './routes/wrapped'
@@ -26,15 +28,60 @@ import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
 import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
 import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as LoginVerifyRouteImport } from './routes/login/verify'
+import { Route as PostIdRouteImport } from './routes/post/$id'
+import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as TimetableIndexRouteImport } from './routes/timetable/index'
 import { Route as TimetableDivisionRouteImport } from './routes/timetable/$division'
 import { Route as TimetableFaIiRouteImport } from './routes/timetable/fa-ii'
 import { Route as TimetableOfflineRouteImport } from './routes/timetable/offline'
 import { Route as TimetableSaRouteImport } from './routes/timetable/sa'
+import { Route as UserUsernameRouteImport } from './routes/user/$username'
 import { Route as CampusClubsIndexRouteImport } from './routes/campus/clubs/index'
 import { Route as CampusClubsIdRouteImport } from './routes/campus/clubs/$id'
 import { Route as CampusEventsIndexRouteImport } from './routes/campus/events/index'
 import { Route as CampusEventsIdRouteImport } from './routes/campus/events/$id'
+import { Route as CampusEventsNewRouteImport } from './routes/campus/events/new'
+import { Route as CampusHousingIndexRouteImport } from './routes/campus/housing/index'
+import { Route as CampusHousingIdRouteImport } from './routes/campus/housing/$id'
+import { Route as CampusHousingNewRouteImport } from './routes/campus/housing/new'
+import { Route as CampusLostFoundIndexRouteImport } from './routes/campus/lost-found/index'
+import { Route as CampusLostFoundIdRouteImport } from './routes/campus/lost-found/$id'
+import { Route as CampusLostFoundNewRouteImport } from './routes/campus/lost-found/new'
+import { Route as CampusNoticeboardIndexRouteImport } from './routes/campus/noticeboard/index'
+import { Route as CampusNoticeboardIdRouteImport } from './routes/campus/noticeboard/$id'
+import { Route as CampusNoticeboardArchiveRouteImport } from './routes/campus/noticeboard/archive'
+import { Route as CampusNoticeboardManageRouteImport } from './routes/campus/noticeboard/manage'
+import { Route as CampusNoticeboardNewRouteImport } from './routes/campus/noticeboard/new'
+import { Route as CampusRidesIndexRouteImport } from './routes/campus/rides/index'
+import { Route as CampusRidesIdRouteImport } from './routes/campus/rides/$id'
+import { Route as CampusRidesNewRouteImport } from './routes/campus/rides/new'
+import { Route as CampusStudyIndexRouteImport } from './routes/campus/study/index'
+import { Route as CampusStudyIdRouteImport } from './routes/campus/study/$id'
+import { Route as CampusStudyNewRouteImport } from './routes/campus/study/new'
+import { Route as CampusTeamsIndexRouteImport } from './routes/campus/teams/index'
+import { Route as CampusTeamsIdRouteImport } from './routes/campus/teams/$id'
+import { Route as CampusTeamsNewRouteImport } from './routes/campus/teams/new'
+import { Route as CampusUtilitiesIndexRouteImport } from './routes/campus/utilities/index'
+import { Route as ProfileAchievementsNewRouteImport } from './routes/profile/achievements/new'
+import { Route as CampusEventsIdIndexRouteImport } from './routes/campus/events/$id/index'
+import { Route as CampusEventsIdCheckInRouteImport } from './routes/campus/events/$id/check-in'
+import { Route as CampusEventsIdDashboardRouteImport } from './routes/campus/events/$id/dashboard'
+import { Route as CampusEventsIdEditRouteImport } from './routes/campus/events/$id/edit'
+import { Route as CampusEventsIdPaymentsRouteImport } from './routes/campus/events/$id/payments'
+import { Route as CampusEventsIdReferralsRouteImport } from './routes/campus/events/$id/referrals'
+import { Route as CampusEventsIdRegistrationsRouteImport } from './routes/campus/events/$id/registrations'
+import { Route as CampusHousingIdIndexRouteImport } from './routes/campus/housing/$id/index'
+import { Route as CampusHousingIdEditRouteImport } from './routes/campus/housing/$id/edit'
+import { Route as CampusLostFoundIdIndexRouteImport } from './routes/campus/lost-found/$id/index'
+import { Route as CampusLostFoundIdEditRouteImport } from './routes/campus/lost-found/$id/edit'
+import { Route as CampusNoticeboardIdIndexRouteImport } from './routes/campus/noticeboard/$id/index'
+import { Route as CampusNoticeboardIdEditRouteImport } from './routes/campus/noticeboard/$id/edit'
+import { Route as CampusRidesIdIndexRouteImport } from './routes/campus/rides/$id/index'
+import { Route as CampusRidesIdEditRouteImport } from './routes/campus/rides/$id/edit'
+import { Route as CampusTeamsIdIndexRouteImport } from './routes/campus/teams/$id/index'
+import { Route as CampusTeamsIdEditRouteImport } from './routes/campus/teams/$id/edit'
+import { Route as ProfileAchievementsIdEditRouteImport } from './routes/profile/achievements/$id/edit'
+import { Route as CampusEventsIdPassesTicketRouteImport } from './routes/campus/events/$id/passes/$ticket'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -66,9 +113,19 @@ const LegalRoute = LegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RulesRoute = RulesRouteImport.update({
   id: '/rules',
   path: '/rules',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SetupRoute = SetupRouteImport.update({
@@ -121,6 +178,16 @@ const LoginVerifyRoute = LoginVerifyRouteImport.update({
   path: '/login/verify',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PostIdRoute = PostIdRouteImport.update({
+  id: '/post/$id',
+  path: '/post/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileIndexRoute = ProfileIndexRouteImport.update({
+  id: '/profile/',
+  path: '/profile/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TimetableIndexRoute = TimetableIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -146,6 +213,11 @@ const TimetableSaRoute = TimetableSaRouteImport.update({
   path: '/sa',
   getParentRoute: () => TimetableRouteRoute,
 } as any)
+const UserUsernameRoute = UserUsernameRouteImport.update({
+  id: '/user/$username',
+  path: '/user/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CampusClubsIndexRoute = CampusClubsIndexRouteImport.update({
   id: '/campus/clubs/',
   path: '/campus/clubs/',
@@ -166,6 +238,221 @@ const CampusEventsIdRoute = CampusEventsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => CampusEventsRouteRoute,
 } as any)
+const CampusEventsNewRoute = CampusEventsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => CampusEventsRouteRoute,
+} as any)
+const CampusHousingIndexRoute = CampusHousingIndexRouteImport.update({
+  id: '/campus/housing/',
+  path: '/campus/housing/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusHousingIdRoute = CampusHousingIdRouteImport.update({
+  id: '/campus/housing/$id',
+  path: '/campus/housing/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusHousingNewRoute = CampusHousingNewRouteImport.update({
+  id: '/campus/housing/new',
+  path: '/campus/housing/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusLostFoundIndexRoute = CampusLostFoundIndexRouteImport.update({
+  id: '/campus/lost-found/',
+  path: '/campus/lost-found/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusLostFoundIdRoute = CampusLostFoundIdRouteImport.update({
+  id: '/campus/lost-found/$id',
+  path: '/campus/lost-found/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusLostFoundNewRoute = CampusLostFoundNewRouteImport.update({
+  id: '/campus/lost-found/new',
+  path: '/campus/lost-found/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusNoticeboardIndexRoute = CampusNoticeboardIndexRouteImport.update({
+  id: '/campus/noticeboard/',
+  path: '/campus/noticeboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusNoticeboardIdRoute = CampusNoticeboardIdRouteImport.update({
+  id: '/campus/noticeboard/$id',
+  path: '/campus/noticeboard/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusNoticeboardArchiveRoute =
+  CampusNoticeboardArchiveRouteImport.update({
+    id: '/campus/noticeboard/archive',
+    path: '/campus/noticeboard/archive',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CampusNoticeboardManageRoute = CampusNoticeboardManageRouteImport.update({
+  id: '/campus/noticeboard/manage',
+  path: '/campus/noticeboard/manage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusNoticeboardNewRoute = CampusNoticeboardNewRouteImport.update({
+  id: '/campus/noticeboard/new',
+  path: '/campus/noticeboard/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusRidesIndexRoute = CampusRidesIndexRouteImport.update({
+  id: '/campus/rides/',
+  path: '/campus/rides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusRidesIdRoute = CampusRidesIdRouteImport.update({
+  id: '/campus/rides/$id',
+  path: '/campus/rides/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusRidesNewRoute = CampusRidesNewRouteImport.update({
+  id: '/campus/rides/new',
+  path: '/campus/rides/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusStudyIndexRoute = CampusStudyIndexRouteImport.update({
+  id: '/campus/study/',
+  path: '/campus/study/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusStudyIdRoute = CampusStudyIdRouteImport.update({
+  id: '/campus/study/$id',
+  path: '/campus/study/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusStudyNewRoute = CampusStudyNewRouteImport.update({
+  id: '/campus/study/new',
+  path: '/campus/study/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusTeamsIndexRoute = CampusTeamsIndexRouteImport.update({
+  id: '/campus/teams/',
+  path: '/campus/teams/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusTeamsIdRoute = CampusTeamsIdRouteImport.update({
+  id: '/campus/teams/$id',
+  path: '/campus/teams/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusTeamsNewRoute = CampusTeamsNewRouteImport.update({
+  id: '/campus/teams/new',
+  path: '/campus/teams/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusUtilitiesIndexRoute = CampusUtilitiesIndexRouteImport.update({
+  id: '/campus/utilities/',
+  path: '/campus/utilities/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileAchievementsNewRoute = ProfileAchievementsNewRouteImport.update({
+  id: '/profile/achievements/new',
+  path: '/profile/achievements/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusEventsIdIndexRoute = CampusEventsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CampusEventsIdRoute,
+} as any)
+const CampusEventsIdCheckInRoute = CampusEventsIdCheckInRouteImport.update({
+  id: '/check-in',
+  path: '/check-in',
+  getParentRoute: () => CampusEventsIdRoute,
+} as any)
+const CampusEventsIdDashboardRoute = CampusEventsIdDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => CampusEventsIdRoute,
+} as any)
+const CampusEventsIdEditRoute = CampusEventsIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => CampusEventsIdRoute,
+} as any)
+const CampusEventsIdPaymentsRoute = CampusEventsIdPaymentsRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => CampusEventsIdRoute,
+} as any)
+const CampusEventsIdReferralsRoute = CampusEventsIdReferralsRouteImport.update({
+  id: '/referrals',
+  path: '/referrals',
+  getParentRoute: () => CampusEventsIdRoute,
+} as any)
+const CampusEventsIdRegistrationsRoute =
+  CampusEventsIdRegistrationsRouteImport.update({
+    id: '/registrations',
+    path: '/registrations',
+    getParentRoute: () => CampusEventsIdRoute,
+  } as any)
+const CampusHousingIdIndexRoute = CampusHousingIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CampusHousingIdRoute,
+} as any)
+const CampusHousingIdEditRoute = CampusHousingIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => CampusHousingIdRoute,
+} as any)
+const CampusLostFoundIdIndexRoute = CampusLostFoundIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CampusLostFoundIdRoute,
+} as any)
+const CampusLostFoundIdEditRoute = CampusLostFoundIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => CampusLostFoundIdRoute,
+} as any)
+const CampusNoticeboardIdIndexRoute =
+  CampusNoticeboardIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => CampusNoticeboardIdRoute,
+  } as any)
+const CampusNoticeboardIdEditRoute = CampusNoticeboardIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => CampusNoticeboardIdRoute,
+} as any)
+const CampusRidesIdIndexRoute = CampusRidesIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CampusRidesIdRoute,
+} as any)
+const CampusRidesIdEditRoute = CampusRidesIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => CampusRidesIdRoute,
+} as any)
+const CampusTeamsIdIndexRoute = CampusTeamsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CampusTeamsIdRoute,
+} as any)
+const CampusTeamsIdEditRoute = CampusTeamsIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => CampusTeamsIdRoute,
+} as any)
+const ProfileAchievementsIdEditRoute =
+  ProfileAchievementsIdEditRouteImport.update({
+    id: '/profile/achievements/$id/edit',
+    path: '/profile/achievements/$id/edit',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CampusEventsIdPassesTicketRoute =
+  CampusEventsIdPassesTicketRouteImport.update({
+    id: '/passes/$ticket',
+    path: '/passes/$ticket',
+    getParentRoute: () => CampusEventsIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -175,25 +462,72 @@ export interface FileRoutesByFullPath {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/notifications': typeof NotificationsRoute
   '/rules': typeof RulesRoute
+  '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/campus/events': typeof CampusEventsRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/login/verify': typeof LoginVerifyRoute
+  '/post/$id': typeof PostIdRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/fa-ii': typeof TimetableFaIiRoute
   '/timetable/offline': typeof TimetableOfflineRoute
   '/timetable/sa': typeof TimetableSaRoute
+  '/user/$username': typeof UserUsernameRoute
   '/campus/': typeof CampusIndexRoute
   '/clubs/': typeof ClubsIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/profile/': typeof ProfileIndexRoute
   '/timetable/': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
-  '/campus/events/$id': typeof CampusEventsIdRoute
+  '/campus/events/$id': typeof CampusEventsIdRouteWithChildren
+  '/campus/events/new': typeof CampusEventsNewRoute
+  '/campus/housing/$id': typeof CampusHousingIdRouteWithChildren
+  '/campus/housing/new': typeof CampusHousingNewRoute
+  '/campus/lost-found/$id': typeof CampusLostFoundIdRouteWithChildren
+  '/campus/lost-found/new': typeof CampusLostFoundNewRoute
+  '/campus/noticeboard/$id': typeof CampusNoticeboardIdRouteWithChildren
+  '/campus/noticeboard/archive': typeof CampusNoticeboardArchiveRoute
+  '/campus/noticeboard/manage': typeof CampusNoticeboardManageRoute
+  '/campus/noticeboard/new': typeof CampusNoticeboardNewRoute
+  '/campus/rides/$id': typeof CampusRidesIdRouteWithChildren
+  '/campus/rides/new': typeof CampusRidesNewRoute
+  '/campus/study/$id': typeof CampusStudyIdRoute
+  '/campus/study/new': typeof CampusStudyNewRoute
+  '/campus/teams/$id': typeof CampusTeamsIdRouteWithChildren
+  '/campus/teams/new': typeof CampusTeamsNewRoute
+  '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs/': typeof CampusClubsIndexRoute
   '/campus/events/': typeof CampusEventsIndexRoute
+  '/campus/housing/': typeof CampusHousingIndexRoute
+  '/campus/lost-found/': typeof CampusLostFoundIndexRoute
+  '/campus/noticeboard/': typeof CampusNoticeboardIndexRoute
+  '/campus/rides/': typeof CampusRidesIndexRoute
+  '/campus/study/': typeof CampusStudyIndexRoute
+  '/campus/teams/': typeof CampusTeamsIndexRoute
+  '/campus/utilities/': typeof CampusUtilitiesIndexRoute
+  '/campus/events/$id/check-in': typeof CampusEventsIdCheckInRoute
+  '/campus/events/$id/dashboard': typeof CampusEventsIdDashboardRoute
+  '/campus/events/$id/edit': typeof CampusEventsIdEditRoute
+  '/campus/events/$id/payments': typeof CampusEventsIdPaymentsRoute
+  '/campus/events/$id/referrals': typeof CampusEventsIdReferralsRoute
+  '/campus/events/$id/registrations': typeof CampusEventsIdRegistrationsRoute
+  '/campus/housing/$id/edit': typeof CampusHousingIdEditRoute
+  '/campus/lost-found/$id/edit': typeof CampusLostFoundIdEditRoute
+  '/campus/noticeboard/$id/edit': typeof CampusNoticeboardIdEditRoute
+  '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
+  '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
+  '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
+  '/campus/events/$id/': typeof CampusEventsIdIndexRoute
+  '/campus/housing/$id/': typeof CampusHousingIdIndexRoute
+  '/campus/lost-found/$id/': typeof CampusLostFoundIdIndexRoute
+  '/campus/noticeboard/$id/': typeof CampusNoticeboardIdIndexRoute
+  '/campus/rides/$id/': typeof CampusRidesIdIndexRoute
+  '/campus/teams/$id/': typeof CampusTeamsIdIndexRoute
+  '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -202,24 +536,65 @@ export interface FileRoutesByTo {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/notifications': typeof NotificationsRoute
   '/rules': typeof RulesRoute
+  '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/c/$slug': typeof CSlugRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/login/verify': typeof LoginVerifyRoute
+  '/post/$id': typeof PostIdRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/fa-ii': typeof TimetableFaIiRoute
   '/timetable/offline': typeof TimetableOfflineRoute
   '/timetable/sa': typeof TimetableSaRoute
+  '/user/$username': typeof UserUsernameRoute
   '/campus': typeof CampusIndexRoute
   '/clubs': typeof ClubsIndexRoute
   '/login': typeof LoginIndexRoute
+  '/profile': typeof ProfileIndexRoute
   '/timetable': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
-  '/campus/events/$id': typeof CampusEventsIdRoute
+  '/campus/events/new': typeof CampusEventsNewRoute
+  '/campus/housing/new': typeof CampusHousingNewRoute
+  '/campus/lost-found/new': typeof CampusLostFoundNewRoute
+  '/campus/noticeboard/archive': typeof CampusNoticeboardArchiveRoute
+  '/campus/noticeboard/manage': typeof CampusNoticeboardManageRoute
+  '/campus/noticeboard/new': typeof CampusNoticeboardNewRoute
+  '/campus/rides/new': typeof CampusRidesNewRoute
+  '/campus/study/$id': typeof CampusStudyIdRoute
+  '/campus/study/new': typeof CampusStudyNewRoute
+  '/campus/teams/new': typeof CampusTeamsNewRoute
+  '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs': typeof CampusClubsIndexRoute
   '/campus/events': typeof CampusEventsIndexRoute
+  '/campus/housing': typeof CampusHousingIndexRoute
+  '/campus/lost-found': typeof CampusLostFoundIndexRoute
+  '/campus/noticeboard': typeof CampusNoticeboardIndexRoute
+  '/campus/rides': typeof CampusRidesIndexRoute
+  '/campus/study': typeof CampusStudyIndexRoute
+  '/campus/teams': typeof CampusTeamsIndexRoute
+  '/campus/utilities': typeof CampusUtilitiesIndexRoute
+  '/campus/events/$id/check-in': typeof CampusEventsIdCheckInRoute
+  '/campus/events/$id/dashboard': typeof CampusEventsIdDashboardRoute
+  '/campus/events/$id/edit': typeof CampusEventsIdEditRoute
+  '/campus/events/$id/payments': typeof CampusEventsIdPaymentsRoute
+  '/campus/events/$id/referrals': typeof CampusEventsIdReferralsRoute
+  '/campus/events/$id/registrations': typeof CampusEventsIdRegistrationsRoute
+  '/campus/housing/$id/edit': typeof CampusHousingIdEditRoute
+  '/campus/lost-found/$id/edit': typeof CampusLostFoundIdEditRoute
+  '/campus/noticeboard/$id/edit': typeof CampusNoticeboardIdEditRoute
+  '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
+  '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
+  '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
+  '/campus/events/$id': typeof CampusEventsIdIndexRoute
+  '/campus/housing/$id': typeof CampusHousingIdIndexRoute
+  '/campus/lost-found/$id': typeof CampusLostFoundIdIndexRoute
+  '/campus/noticeboard/$id': typeof CampusNoticeboardIdIndexRoute
+  '/campus/rides/$id': typeof CampusRidesIdIndexRoute
+  '/campus/teams/$id': typeof CampusTeamsIdIndexRoute
+  '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -230,25 +605,72 @@ export interface FileRoutesById {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/notifications': typeof NotificationsRoute
   '/rules': typeof RulesRoute
+  '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/campus/events': typeof CampusEventsRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/login/verify': typeof LoginVerifyRoute
+  '/post/$id': typeof PostIdRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/fa-ii': typeof TimetableFaIiRoute
   '/timetable/offline': typeof TimetableOfflineRoute
   '/timetable/sa': typeof TimetableSaRoute
+  '/user/$username': typeof UserUsernameRoute
   '/campus/': typeof CampusIndexRoute
   '/clubs/': typeof ClubsIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/profile/': typeof ProfileIndexRoute
   '/timetable/': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
-  '/campus/events/$id': typeof CampusEventsIdRoute
+  '/campus/events/$id': typeof CampusEventsIdRouteWithChildren
+  '/campus/events/new': typeof CampusEventsNewRoute
+  '/campus/housing/$id': typeof CampusHousingIdRouteWithChildren
+  '/campus/housing/new': typeof CampusHousingNewRoute
+  '/campus/lost-found/$id': typeof CampusLostFoundIdRouteWithChildren
+  '/campus/lost-found/new': typeof CampusLostFoundNewRoute
+  '/campus/noticeboard/$id': typeof CampusNoticeboardIdRouteWithChildren
+  '/campus/noticeboard/archive': typeof CampusNoticeboardArchiveRoute
+  '/campus/noticeboard/manage': typeof CampusNoticeboardManageRoute
+  '/campus/noticeboard/new': typeof CampusNoticeboardNewRoute
+  '/campus/rides/$id': typeof CampusRidesIdRouteWithChildren
+  '/campus/rides/new': typeof CampusRidesNewRoute
+  '/campus/study/$id': typeof CampusStudyIdRoute
+  '/campus/study/new': typeof CampusStudyNewRoute
+  '/campus/teams/$id': typeof CampusTeamsIdRouteWithChildren
+  '/campus/teams/new': typeof CampusTeamsNewRoute
+  '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs/': typeof CampusClubsIndexRoute
   '/campus/events/': typeof CampusEventsIndexRoute
+  '/campus/housing/': typeof CampusHousingIndexRoute
+  '/campus/lost-found/': typeof CampusLostFoundIndexRoute
+  '/campus/noticeboard/': typeof CampusNoticeboardIndexRoute
+  '/campus/rides/': typeof CampusRidesIndexRoute
+  '/campus/study/': typeof CampusStudyIndexRoute
+  '/campus/teams/': typeof CampusTeamsIndexRoute
+  '/campus/utilities/': typeof CampusUtilitiesIndexRoute
+  '/campus/events/$id/check-in': typeof CampusEventsIdCheckInRoute
+  '/campus/events/$id/dashboard': typeof CampusEventsIdDashboardRoute
+  '/campus/events/$id/edit': typeof CampusEventsIdEditRoute
+  '/campus/events/$id/payments': typeof CampusEventsIdPaymentsRoute
+  '/campus/events/$id/referrals': typeof CampusEventsIdReferralsRoute
+  '/campus/events/$id/registrations': typeof CampusEventsIdRegistrationsRoute
+  '/campus/housing/$id/edit': typeof CampusHousingIdEditRoute
+  '/campus/lost-found/$id/edit': typeof CampusLostFoundIdEditRoute
+  '/campus/noticeboard/$id/edit': typeof CampusNoticeboardIdEditRoute
+  '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
+  '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
+  '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
+  '/campus/events/$id/': typeof CampusEventsIdIndexRoute
+  '/campus/housing/$id/': typeof CampusHousingIdIndexRoute
+  '/campus/lost-found/$id/': typeof CampusLostFoundIdIndexRoute
+  '/campus/noticeboard/$id/': typeof CampusNoticeboardIdIndexRoute
+  '/campus/rides/$id/': typeof CampusRidesIdIndexRoute
+  '/campus/teams/$id/': typeof CampusTeamsIdIndexRoute
+  '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -260,25 +682,72 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/notifications'
     | '/rules'
+    | '/settings'
     | '/setup'
     | '/wrapped'
     | '/campus/events'
     | '/c/$slug'
     | '/clubs/$id'
     | '/login/verify'
+    | '/post/$id'
     | '/timetable/$division'
     | '/timetable/fa-ii'
     | '/timetable/offline'
     | '/timetable/sa'
+    | '/user/$username'
     | '/campus/'
     | '/clubs/'
     | '/login/'
+    | '/profile/'
     | '/timetable/'
     | '/campus/clubs/$id'
     | '/campus/events/$id'
+    | '/campus/events/new'
+    | '/campus/housing/$id'
+    | '/campus/housing/new'
+    | '/campus/lost-found/$id'
+    | '/campus/lost-found/new'
+    | '/campus/noticeboard/$id'
+    | '/campus/noticeboard/archive'
+    | '/campus/noticeboard/manage'
+    | '/campus/noticeboard/new'
+    | '/campus/rides/$id'
+    | '/campus/rides/new'
+    | '/campus/study/$id'
+    | '/campus/study/new'
+    | '/campus/teams/$id'
+    | '/campus/teams/new'
+    | '/profile/achievements/new'
     | '/campus/clubs/'
     | '/campus/events/'
+    | '/campus/housing/'
+    | '/campus/lost-found/'
+    | '/campus/noticeboard/'
+    | '/campus/rides/'
+    | '/campus/study/'
+    | '/campus/teams/'
+    | '/campus/utilities/'
+    | '/campus/events/$id/check-in'
+    | '/campus/events/$id/dashboard'
+    | '/campus/events/$id/edit'
+    | '/campus/events/$id/payments'
+    | '/campus/events/$id/referrals'
+    | '/campus/events/$id/registrations'
+    | '/campus/housing/$id/edit'
+    | '/campus/lost-found/$id/edit'
+    | '/campus/noticeboard/$id/edit'
+    | '/campus/rides/$id/edit'
+    | '/campus/teams/$id/edit'
+    | '/profile/achievements/$id/edit'
+    | '/campus/events/$id/'
+    | '/campus/housing/$id/'
+    | '/campus/lost-found/$id/'
+    | '/campus/noticeboard/$id/'
+    | '/campus/rides/$id/'
+    | '/campus/teams/$id/'
+    | '/campus/events/$id/passes/$ticket'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -287,24 +756,65 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/notifications'
     | '/rules'
+    | '/settings'
     | '/setup'
     | '/wrapped'
     | '/c/$slug'
     | '/clubs/$id'
     | '/login/verify'
+    | '/post/$id'
     | '/timetable/$division'
     | '/timetable/fa-ii'
     | '/timetable/offline'
     | '/timetable/sa'
+    | '/user/$username'
     | '/campus'
     | '/clubs'
     | '/login'
+    | '/profile'
     | '/timetable'
     | '/campus/clubs/$id'
-    | '/campus/events/$id'
+    | '/campus/events/new'
+    | '/campus/housing/new'
+    | '/campus/lost-found/new'
+    | '/campus/noticeboard/archive'
+    | '/campus/noticeboard/manage'
+    | '/campus/noticeboard/new'
+    | '/campus/rides/new'
+    | '/campus/study/$id'
+    | '/campus/study/new'
+    | '/campus/teams/new'
+    | '/profile/achievements/new'
     | '/campus/clubs'
     | '/campus/events'
+    | '/campus/housing'
+    | '/campus/lost-found'
+    | '/campus/noticeboard'
+    | '/campus/rides'
+    | '/campus/study'
+    | '/campus/teams'
+    | '/campus/utilities'
+    | '/campus/events/$id/check-in'
+    | '/campus/events/$id/dashboard'
+    | '/campus/events/$id/edit'
+    | '/campus/events/$id/payments'
+    | '/campus/events/$id/referrals'
+    | '/campus/events/$id/registrations'
+    | '/campus/housing/$id/edit'
+    | '/campus/lost-found/$id/edit'
+    | '/campus/noticeboard/$id/edit'
+    | '/campus/rides/$id/edit'
+    | '/campus/teams/$id/edit'
+    | '/profile/achievements/$id/edit'
+    | '/campus/events/$id'
+    | '/campus/housing/$id'
+    | '/campus/lost-found/$id'
+    | '/campus/noticeboard/$id'
+    | '/campus/rides/$id'
+    | '/campus/teams/$id'
+    | '/campus/events/$id/passes/$ticket'
   id:
     | '__root__'
     | '/'
@@ -314,25 +824,72 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/notifications'
     | '/rules'
+    | '/settings'
     | '/setup'
     | '/wrapped'
     | '/campus/events'
     | '/c/$slug'
     | '/clubs/$id'
     | '/login/verify'
+    | '/post/$id'
     | '/timetable/$division'
     | '/timetable/fa-ii'
     | '/timetable/offline'
     | '/timetable/sa'
+    | '/user/$username'
     | '/campus/'
     | '/clubs/'
     | '/login/'
+    | '/profile/'
     | '/timetable/'
     | '/campus/clubs/$id'
     | '/campus/events/$id'
+    | '/campus/events/new'
+    | '/campus/housing/$id'
+    | '/campus/housing/new'
+    | '/campus/lost-found/$id'
+    | '/campus/lost-found/new'
+    | '/campus/noticeboard/$id'
+    | '/campus/noticeboard/archive'
+    | '/campus/noticeboard/manage'
+    | '/campus/noticeboard/new'
+    | '/campus/rides/$id'
+    | '/campus/rides/new'
+    | '/campus/study/$id'
+    | '/campus/study/new'
+    | '/campus/teams/$id'
+    | '/campus/teams/new'
+    | '/profile/achievements/new'
     | '/campus/clubs/'
     | '/campus/events/'
+    | '/campus/housing/'
+    | '/campus/lost-found/'
+    | '/campus/noticeboard/'
+    | '/campus/rides/'
+    | '/campus/study/'
+    | '/campus/teams/'
+    | '/campus/utilities/'
+    | '/campus/events/$id/check-in'
+    | '/campus/events/$id/dashboard'
+    | '/campus/events/$id/edit'
+    | '/campus/events/$id/payments'
+    | '/campus/events/$id/referrals'
+    | '/campus/events/$id/registrations'
+    | '/campus/housing/$id/edit'
+    | '/campus/lost-found/$id/edit'
+    | '/campus/noticeboard/$id/edit'
+    | '/campus/rides/$id/edit'
+    | '/campus/teams/$id/edit'
+    | '/profile/achievements/$id/edit'
+    | '/campus/events/$id/'
+    | '/campus/housing/$id/'
+    | '/campus/lost-found/$id/'
+    | '/campus/noticeboard/$id/'
+    | '/campus/rides/$id/'
+    | '/campus/teams/$id/'
+    | '/campus/events/$id/passes/$ticket'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -343,18 +900,46 @@ export interface RootRouteChildren {
   GuideRoute: typeof GuideRoute
   HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
+  NotificationsRoute: typeof NotificationsRoute
   RulesRoute: typeof RulesRoute
+  SettingsRoute: typeof SettingsRoute
   SetupRoute: typeof SetupRoute
   WrappedRoute: typeof WrappedRoute
   CampusEventsRouteRoute: typeof CampusEventsRouteRouteWithChildren
   CSlugRoute: typeof CSlugRoute
   ClubsIdRoute: typeof ClubsIdRoute
   LoginVerifyRoute: typeof LoginVerifyRoute
+  PostIdRoute: typeof PostIdRoute
+  UserUsernameRoute: typeof UserUsernameRoute
   CampusIndexRoute: typeof CampusIndexRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
   LoginIndexRoute: typeof LoginIndexRoute
+  ProfileIndexRoute: typeof ProfileIndexRoute
   CampusClubsIdRoute: typeof CampusClubsIdRoute
+  CampusHousingIdRoute: typeof CampusHousingIdRouteWithChildren
+  CampusHousingNewRoute: typeof CampusHousingNewRoute
+  CampusLostFoundIdRoute: typeof CampusLostFoundIdRouteWithChildren
+  CampusLostFoundNewRoute: typeof CampusLostFoundNewRoute
+  CampusNoticeboardIdRoute: typeof CampusNoticeboardIdRouteWithChildren
+  CampusNoticeboardArchiveRoute: typeof CampusNoticeboardArchiveRoute
+  CampusNoticeboardManageRoute: typeof CampusNoticeboardManageRoute
+  CampusNoticeboardNewRoute: typeof CampusNoticeboardNewRoute
+  CampusRidesIdRoute: typeof CampusRidesIdRouteWithChildren
+  CampusRidesNewRoute: typeof CampusRidesNewRoute
+  CampusStudyIdRoute: typeof CampusStudyIdRoute
+  CampusStudyNewRoute: typeof CampusStudyNewRoute
+  CampusTeamsIdRoute: typeof CampusTeamsIdRouteWithChildren
+  CampusTeamsNewRoute: typeof CampusTeamsNewRoute
+  ProfileAchievementsNewRoute: typeof ProfileAchievementsNewRoute
   CampusClubsIndexRoute: typeof CampusClubsIndexRoute
+  CampusHousingIndexRoute: typeof CampusHousingIndexRoute
+  CampusLostFoundIndexRoute: typeof CampusLostFoundIndexRoute
+  CampusNoticeboardIndexRoute: typeof CampusNoticeboardIndexRoute
+  CampusRidesIndexRoute: typeof CampusRidesIndexRoute
+  CampusStudyIndexRoute: typeof CampusStudyIndexRoute
+  CampusTeamsIndexRoute: typeof CampusTeamsIndexRoute
+  CampusUtilitiesIndexRoute: typeof CampusUtilitiesIndexRoute
+  ProfileAchievementsIdEditRoute: typeof ProfileAchievementsIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -401,11 +986,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rules': {
       id: '/rules'
       path: '/rules'
       fullPath: '/rules'
       preLoaderRoute: typeof RulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/setup': {
@@ -478,6 +1077,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginVerifyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/post/$id': {
+      id: '/post/$id'
+      path: '/post/$id'
+      fullPath: '/post/$id'
+      preLoaderRoute: typeof PostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/': {
+      id: '/profile/'
+      path: '/profile'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof ProfileIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/timetable/': {
       id: '/timetable/'
       path: '/'
@@ -513,6 +1126,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TimetableSaRouteImport
       parentRoute: typeof TimetableRouteRoute
     }
+    '/user/$username': {
+      id: '/user/$username'
+      path: '/user/$username'
+      fullPath: '/user/$username'
+      preLoaderRoute: typeof UserUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/campus/clubs/': {
       id: '/campus/clubs/'
       path: '/campus/clubs'
@@ -541,6 +1161,300 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampusEventsIdRouteImport
       parentRoute: typeof CampusEventsRouteRoute
     }
+    '/campus/events/new': {
+      id: '/campus/events/new'
+      path: '/new'
+      fullPath: '/campus/events/new'
+      preLoaderRoute: typeof CampusEventsNewRouteImport
+      parentRoute: typeof CampusEventsRouteRoute
+    }
+    '/campus/housing/': {
+      id: '/campus/housing/'
+      path: '/campus/housing'
+      fullPath: '/campus/housing/'
+      preLoaderRoute: typeof CampusHousingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/housing/$id': {
+      id: '/campus/housing/$id'
+      path: '/campus/housing/$id'
+      fullPath: '/campus/housing/$id'
+      preLoaderRoute: typeof CampusHousingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/housing/new': {
+      id: '/campus/housing/new'
+      path: '/campus/housing/new'
+      fullPath: '/campus/housing/new'
+      preLoaderRoute: typeof CampusHousingNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/lost-found/': {
+      id: '/campus/lost-found/'
+      path: '/campus/lost-found'
+      fullPath: '/campus/lost-found/'
+      preLoaderRoute: typeof CampusLostFoundIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/lost-found/$id': {
+      id: '/campus/lost-found/$id'
+      path: '/campus/lost-found/$id'
+      fullPath: '/campus/lost-found/$id'
+      preLoaderRoute: typeof CampusLostFoundIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/lost-found/new': {
+      id: '/campus/lost-found/new'
+      path: '/campus/lost-found/new'
+      fullPath: '/campus/lost-found/new'
+      preLoaderRoute: typeof CampusLostFoundNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/noticeboard/': {
+      id: '/campus/noticeboard/'
+      path: '/campus/noticeboard'
+      fullPath: '/campus/noticeboard/'
+      preLoaderRoute: typeof CampusNoticeboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/noticeboard/$id': {
+      id: '/campus/noticeboard/$id'
+      path: '/campus/noticeboard/$id'
+      fullPath: '/campus/noticeboard/$id'
+      preLoaderRoute: typeof CampusNoticeboardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/noticeboard/archive': {
+      id: '/campus/noticeboard/archive'
+      path: '/campus/noticeboard/archive'
+      fullPath: '/campus/noticeboard/archive'
+      preLoaderRoute: typeof CampusNoticeboardArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/noticeboard/manage': {
+      id: '/campus/noticeboard/manage'
+      path: '/campus/noticeboard/manage'
+      fullPath: '/campus/noticeboard/manage'
+      preLoaderRoute: typeof CampusNoticeboardManageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/noticeboard/new': {
+      id: '/campus/noticeboard/new'
+      path: '/campus/noticeboard/new'
+      fullPath: '/campus/noticeboard/new'
+      preLoaderRoute: typeof CampusNoticeboardNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/rides/': {
+      id: '/campus/rides/'
+      path: '/campus/rides'
+      fullPath: '/campus/rides/'
+      preLoaderRoute: typeof CampusRidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/rides/$id': {
+      id: '/campus/rides/$id'
+      path: '/campus/rides/$id'
+      fullPath: '/campus/rides/$id'
+      preLoaderRoute: typeof CampusRidesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/rides/new': {
+      id: '/campus/rides/new'
+      path: '/campus/rides/new'
+      fullPath: '/campus/rides/new'
+      preLoaderRoute: typeof CampusRidesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/study/': {
+      id: '/campus/study/'
+      path: '/campus/study'
+      fullPath: '/campus/study/'
+      preLoaderRoute: typeof CampusStudyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/study/$id': {
+      id: '/campus/study/$id'
+      path: '/campus/study/$id'
+      fullPath: '/campus/study/$id'
+      preLoaderRoute: typeof CampusStudyIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/study/new': {
+      id: '/campus/study/new'
+      path: '/campus/study/new'
+      fullPath: '/campus/study/new'
+      preLoaderRoute: typeof CampusStudyNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/teams/': {
+      id: '/campus/teams/'
+      path: '/campus/teams'
+      fullPath: '/campus/teams/'
+      preLoaderRoute: typeof CampusTeamsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/teams/$id': {
+      id: '/campus/teams/$id'
+      path: '/campus/teams/$id'
+      fullPath: '/campus/teams/$id'
+      preLoaderRoute: typeof CampusTeamsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/teams/new': {
+      id: '/campus/teams/new'
+      path: '/campus/teams/new'
+      fullPath: '/campus/teams/new'
+      preLoaderRoute: typeof CampusTeamsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/utilities/': {
+      id: '/campus/utilities/'
+      path: '/campus/utilities'
+      fullPath: '/campus/utilities/'
+      preLoaderRoute: typeof CampusUtilitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile/achievements/new': {
+      id: '/profile/achievements/new'
+      path: '/profile/achievements/new'
+      fullPath: '/profile/achievements/new'
+      preLoaderRoute: typeof ProfileAchievementsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/events/$id/': {
+      id: '/campus/events/$id/'
+      path: '/'
+      fullPath: '/campus/events/$id/'
+      preLoaderRoute: typeof CampusEventsIdIndexRouteImport
+      parentRoute: typeof CampusEventsIdRoute
+    }
+    '/campus/events/$id/check-in': {
+      id: '/campus/events/$id/check-in'
+      path: '/check-in'
+      fullPath: '/campus/events/$id/check-in'
+      preLoaderRoute: typeof CampusEventsIdCheckInRouteImport
+      parentRoute: typeof CampusEventsIdRoute
+    }
+    '/campus/events/$id/dashboard': {
+      id: '/campus/events/$id/dashboard'
+      path: '/dashboard'
+      fullPath: '/campus/events/$id/dashboard'
+      preLoaderRoute: typeof CampusEventsIdDashboardRouteImport
+      parentRoute: typeof CampusEventsIdRoute
+    }
+    '/campus/events/$id/edit': {
+      id: '/campus/events/$id/edit'
+      path: '/edit'
+      fullPath: '/campus/events/$id/edit'
+      preLoaderRoute: typeof CampusEventsIdEditRouteImport
+      parentRoute: typeof CampusEventsIdRoute
+    }
+    '/campus/events/$id/payments': {
+      id: '/campus/events/$id/payments'
+      path: '/payments'
+      fullPath: '/campus/events/$id/payments'
+      preLoaderRoute: typeof CampusEventsIdPaymentsRouteImport
+      parentRoute: typeof CampusEventsIdRoute
+    }
+    '/campus/events/$id/referrals': {
+      id: '/campus/events/$id/referrals'
+      path: '/referrals'
+      fullPath: '/campus/events/$id/referrals'
+      preLoaderRoute: typeof CampusEventsIdReferralsRouteImport
+      parentRoute: typeof CampusEventsIdRoute
+    }
+    '/campus/events/$id/registrations': {
+      id: '/campus/events/$id/registrations'
+      path: '/registrations'
+      fullPath: '/campus/events/$id/registrations'
+      preLoaderRoute: typeof CampusEventsIdRegistrationsRouteImport
+      parentRoute: typeof CampusEventsIdRoute
+    }
+    '/campus/housing/$id/': {
+      id: '/campus/housing/$id/'
+      path: '/'
+      fullPath: '/campus/housing/$id/'
+      preLoaderRoute: typeof CampusHousingIdIndexRouteImport
+      parentRoute: typeof CampusHousingIdRoute
+    }
+    '/campus/housing/$id/edit': {
+      id: '/campus/housing/$id/edit'
+      path: '/edit'
+      fullPath: '/campus/housing/$id/edit'
+      preLoaderRoute: typeof CampusHousingIdEditRouteImport
+      parentRoute: typeof CampusHousingIdRoute
+    }
+    '/campus/lost-found/$id/': {
+      id: '/campus/lost-found/$id/'
+      path: '/'
+      fullPath: '/campus/lost-found/$id/'
+      preLoaderRoute: typeof CampusLostFoundIdIndexRouteImport
+      parentRoute: typeof CampusLostFoundIdRoute
+    }
+    '/campus/lost-found/$id/edit': {
+      id: '/campus/lost-found/$id/edit'
+      path: '/edit'
+      fullPath: '/campus/lost-found/$id/edit'
+      preLoaderRoute: typeof CampusLostFoundIdEditRouteImport
+      parentRoute: typeof CampusLostFoundIdRoute
+    }
+    '/campus/noticeboard/$id/': {
+      id: '/campus/noticeboard/$id/'
+      path: '/'
+      fullPath: '/campus/noticeboard/$id/'
+      preLoaderRoute: typeof CampusNoticeboardIdIndexRouteImport
+      parentRoute: typeof CampusNoticeboardIdRoute
+    }
+    '/campus/noticeboard/$id/edit': {
+      id: '/campus/noticeboard/$id/edit'
+      path: '/edit'
+      fullPath: '/campus/noticeboard/$id/edit'
+      preLoaderRoute: typeof CampusNoticeboardIdEditRouteImport
+      parentRoute: typeof CampusNoticeboardIdRoute
+    }
+    '/campus/rides/$id/': {
+      id: '/campus/rides/$id/'
+      path: '/'
+      fullPath: '/campus/rides/$id/'
+      preLoaderRoute: typeof CampusRidesIdIndexRouteImport
+      parentRoute: typeof CampusRidesIdRoute
+    }
+    '/campus/rides/$id/edit': {
+      id: '/campus/rides/$id/edit'
+      path: '/edit'
+      fullPath: '/campus/rides/$id/edit'
+      preLoaderRoute: typeof CampusRidesIdEditRouteImport
+      parentRoute: typeof CampusRidesIdRoute
+    }
+    '/campus/teams/$id/': {
+      id: '/campus/teams/$id/'
+      path: '/'
+      fullPath: '/campus/teams/$id/'
+      preLoaderRoute: typeof CampusTeamsIdIndexRouteImport
+      parentRoute: typeof CampusTeamsIdRoute
+    }
+    '/campus/teams/$id/edit': {
+      id: '/campus/teams/$id/edit'
+      path: '/edit'
+      fullPath: '/campus/teams/$id/edit'
+      preLoaderRoute: typeof CampusTeamsIdEditRouteImport
+      parentRoute: typeof CampusTeamsIdRoute
+    }
+    '/profile/achievements/$id/edit': {
+      id: '/profile/achievements/$id/edit'
+      path: '/profile/achievements/$id/edit'
+      fullPath: '/profile/achievements/$id/edit'
+      preLoaderRoute: typeof ProfileAchievementsIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/events/$id/passes/$ticket': {
+      id: '/campus/events/$id/passes/$ticket'
+      path: '/passes/$ticket'
+      fullPath: '/campus/events/$id/passes/$ticket'
+      preLoaderRoute: typeof CampusEventsIdPassesTicketRouteImport
+      parentRoute: typeof CampusEventsIdRoute
+    }
   }
 }
 
@@ -564,18 +1478,114 @@ const TimetableRouteRouteWithChildren = TimetableRouteRoute._addFileChildren(
   TimetableRouteRouteChildren,
 )
 
+interface CampusEventsIdRouteChildren {
+  CampusEventsIdCheckInRoute: typeof CampusEventsIdCheckInRoute
+  CampusEventsIdDashboardRoute: typeof CampusEventsIdDashboardRoute
+  CampusEventsIdEditRoute: typeof CampusEventsIdEditRoute
+  CampusEventsIdPaymentsRoute: typeof CampusEventsIdPaymentsRoute
+  CampusEventsIdReferralsRoute: typeof CampusEventsIdReferralsRoute
+  CampusEventsIdRegistrationsRoute: typeof CampusEventsIdRegistrationsRoute
+  CampusEventsIdIndexRoute: typeof CampusEventsIdIndexRoute
+  CampusEventsIdPassesTicketRoute: typeof CampusEventsIdPassesTicketRoute
+}
+
+const CampusEventsIdRouteChildren: CampusEventsIdRouteChildren = {
+  CampusEventsIdCheckInRoute: CampusEventsIdCheckInRoute,
+  CampusEventsIdDashboardRoute: CampusEventsIdDashboardRoute,
+  CampusEventsIdEditRoute: CampusEventsIdEditRoute,
+  CampusEventsIdPaymentsRoute: CampusEventsIdPaymentsRoute,
+  CampusEventsIdReferralsRoute: CampusEventsIdReferralsRoute,
+  CampusEventsIdRegistrationsRoute: CampusEventsIdRegistrationsRoute,
+  CampusEventsIdIndexRoute: CampusEventsIdIndexRoute,
+  CampusEventsIdPassesTicketRoute: CampusEventsIdPassesTicketRoute,
+}
+
+const CampusEventsIdRouteWithChildren = CampusEventsIdRoute._addFileChildren(
+  CampusEventsIdRouteChildren,
+)
+
 interface CampusEventsRouteRouteChildren {
-  CampusEventsIdRoute: typeof CampusEventsIdRoute
+  CampusEventsIdRoute: typeof CampusEventsIdRouteWithChildren
+  CampusEventsNewRoute: typeof CampusEventsNewRoute
   CampusEventsIndexRoute: typeof CampusEventsIndexRoute
 }
 
 const CampusEventsRouteRouteChildren: CampusEventsRouteRouteChildren = {
-  CampusEventsIdRoute: CampusEventsIdRoute,
+  CampusEventsIdRoute: CampusEventsIdRouteWithChildren,
+  CampusEventsNewRoute: CampusEventsNewRoute,
   CampusEventsIndexRoute: CampusEventsIndexRoute,
 }
 
 const CampusEventsRouteRouteWithChildren =
   CampusEventsRouteRoute._addFileChildren(CampusEventsRouteRouteChildren)
+
+interface CampusHousingIdRouteChildren {
+  CampusHousingIdEditRoute: typeof CampusHousingIdEditRoute
+  CampusHousingIdIndexRoute: typeof CampusHousingIdIndexRoute
+}
+
+const CampusHousingIdRouteChildren: CampusHousingIdRouteChildren = {
+  CampusHousingIdEditRoute: CampusHousingIdEditRoute,
+  CampusHousingIdIndexRoute: CampusHousingIdIndexRoute,
+}
+
+const CampusHousingIdRouteWithChildren = CampusHousingIdRoute._addFileChildren(
+  CampusHousingIdRouteChildren,
+)
+
+interface CampusLostFoundIdRouteChildren {
+  CampusLostFoundIdEditRoute: typeof CampusLostFoundIdEditRoute
+  CampusLostFoundIdIndexRoute: typeof CampusLostFoundIdIndexRoute
+}
+
+const CampusLostFoundIdRouteChildren: CampusLostFoundIdRouteChildren = {
+  CampusLostFoundIdEditRoute: CampusLostFoundIdEditRoute,
+  CampusLostFoundIdIndexRoute: CampusLostFoundIdIndexRoute,
+}
+
+const CampusLostFoundIdRouteWithChildren =
+  CampusLostFoundIdRoute._addFileChildren(CampusLostFoundIdRouteChildren)
+
+interface CampusNoticeboardIdRouteChildren {
+  CampusNoticeboardIdEditRoute: typeof CampusNoticeboardIdEditRoute
+  CampusNoticeboardIdIndexRoute: typeof CampusNoticeboardIdIndexRoute
+}
+
+const CampusNoticeboardIdRouteChildren: CampusNoticeboardIdRouteChildren = {
+  CampusNoticeboardIdEditRoute: CampusNoticeboardIdEditRoute,
+  CampusNoticeboardIdIndexRoute: CampusNoticeboardIdIndexRoute,
+}
+
+const CampusNoticeboardIdRouteWithChildren =
+  CampusNoticeboardIdRoute._addFileChildren(CampusNoticeboardIdRouteChildren)
+
+interface CampusRidesIdRouteChildren {
+  CampusRidesIdEditRoute: typeof CampusRidesIdEditRoute
+  CampusRidesIdIndexRoute: typeof CampusRidesIdIndexRoute
+}
+
+const CampusRidesIdRouteChildren: CampusRidesIdRouteChildren = {
+  CampusRidesIdEditRoute: CampusRidesIdEditRoute,
+  CampusRidesIdIndexRoute: CampusRidesIdIndexRoute,
+}
+
+const CampusRidesIdRouteWithChildren = CampusRidesIdRoute._addFileChildren(
+  CampusRidesIdRouteChildren,
+)
+
+interface CampusTeamsIdRouteChildren {
+  CampusTeamsIdEditRoute: typeof CampusTeamsIdEditRoute
+  CampusTeamsIdIndexRoute: typeof CampusTeamsIdIndexRoute
+}
+
+const CampusTeamsIdRouteChildren: CampusTeamsIdRouteChildren = {
+  CampusTeamsIdEditRoute: CampusTeamsIdEditRoute,
+  CampusTeamsIdIndexRoute: CampusTeamsIdIndexRoute,
+}
+
+const CampusTeamsIdRouteWithChildren = CampusTeamsIdRoute._addFileChildren(
+  CampusTeamsIdRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -585,18 +1595,46 @@ const rootRouteChildren: RootRouteChildren = {
   GuideRoute: GuideRoute,
   HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,
+  NotificationsRoute: NotificationsRoute,
   RulesRoute: RulesRoute,
+  SettingsRoute: SettingsRoute,
   SetupRoute: SetupRoute,
   WrappedRoute: WrappedRoute,
   CampusEventsRouteRoute: CampusEventsRouteRouteWithChildren,
   CSlugRoute: CSlugRoute,
   ClubsIdRoute: ClubsIdRoute,
   LoginVerifyRoute: LoginVerifyRoute,
+  PostIdRoute: PostIdRoute,
+  UserUsernameRoute: UserUsernameRoute,
   CampusIndexRoute: CampusIndexRoute,
   ClubsIndexRoute: ClubsIndexRoute,
   LoginIndexRoute: LoginIndexRoute,
+  ProfileIndexRoute: ProfileIndexRoute,
   CampusClubsIdRoute: CampusClubsIdRoute,
+  CampusHousingIdRoute: CampusHousingIdRouteWithChildren,
+  CampusHousingNewRoute: CampusHousingNewRoute,
+  CampusLostFoundIdRoute: CampusLostFoundIdRouteWithChildren,
+  CampusLostFoundNewRoute: CampusLostFoundNewRoute,
+  CampusNoticeboardIdRoute: CampusNoticeboardIdRouteWithChildren,
+  CampusNoticeboardArchiveRoute: CampusNoticeboardArchiveRoute,
+  CampusNoticeboardManageRoute: CampusNoticeboardManageRoute,
+  CampusNoticeboardNewRoute: CampusNoticeboardNewRoute,
+  CampusRidesIdRoute: CampusRidesIdRouteWithChildren,
+  CampusRidesNewRoute: CampusRidesNewRoute,
+  CampusStudyIdRoute: CampusStudyIdRoute,
+  CampusStudyNewRoute: CampusStudyNewRoute,
+  CampusTeamsIdRoute: CampusTeamsIdRouteWithChildren,
+  CampusTeamsNewRoute: CampusTeamsNewRoute,
+  ProfileAchievementsNewRoute: ProfileAchievementsNewRoute,
   CampusClubsIndexRoute: CampusClubsIndexRoute,
+  CampusHousingIndexRoute: CampusHousingIndexRoute,
+  CampusLostFoundIndexRoute: CampusLostFoundIndexRoute,
+  CampusNoticeboardIndexRoute: CampusNoticeboardIndexRoute,
+  CampusRidesIndexRoute: CampusRidesIndexRoute,
+  CampusStudyIndexRoute: CampusStudyIndexRoute,
+  CampusTeamsIndexRoute: CampusTeamsIndexRoute,
+  CampusUtilitiesIndexRoute: CampusUtilitiesIndexRoute,
+  ProfileAchievementsIdEditRoute: ProfileAchievementsIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

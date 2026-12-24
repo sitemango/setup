@@ -181,7 +181,13 @@ export default defineConfig(({ mode }) => {
             // The next/* compat shims are likewise `import 'server-only'`
             // (see each file) and are handled by auto-detection.
             files: [
-              '**/*.server.*',
+              // NOTE: do NOT list '**/*.server.*' here. `server.files` excludes a
+              // module from BOTH bundles (it is mocked out of the server build too),
+              // which breaks SSR for any `*.server.*` module that legitimately runs
+              // on the server — e.g. lib/config.server.js. Such modules carry
+              // `import 'server-only'`, so they are auto-detected and mocked in the
+              // *client* bundle without needing to be listed here (keeping them out
+              // of the server graph is what makes SSR work).
               'src/server/**',
             ],
           },
