@@ -19,6 +19,8 @@ import { Route as WrappedRouteImport } from './routes/wrapped'
 import { Route as CampusEventsRouteImport } from './routes/campus/events'
 import { Route as TimetableIndexRouteImport } from './routes/timetable/index'
 import { Route as TimetableDivisionRouteImport } from './routes/timetable/$division'
+import { Route as CampusClubsIndexRouteImport } from './routes/campus/clubs/index'
+import { Route as CampusClubsIdRouteImport } from './routes/campus/clubs/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +72,16 @@ const TimetableDivisionRoute = TimetableDivisionRouteImport.update({
   path: '/$division',
   getParentRoute: () => TimetableRouteRoute,
 } as any)
+const CampusClubsIndexRoute = CampusClubsIndexRouteImport.update({
+  id: '/campus/clubs/',
+  path: '/campus/clubs/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CampusClubsIdRoute = CampusClubsIdRouteImport.update({
+  id: '/campus/clubs/$id',
+  path: '/campus/clubs/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +94,8 @@ export interface FileRoutesByFullPath {
   '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/': typeof TimetableIndexRoute
+  '/campus/clubs/$id': typeof CampusClubsIdRoute
+  '/campus/clubs/': typeof CampusClubsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -93,6 +107,8 @@ export interface FileRoutesByTo {
   '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable': typeof TimetableIndexRoute
+  '/campus/clubs/$id': typeof CampusClubsIdRoute
+  '/campus/clubs': typeof CampusClubsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -106,6 +122,8 @@ export interface FileRoutesById {
   '/campus/events': typeof CampusEventsRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/': typeof TimetableIndexRoute
+  '/campus/clubs/$id': typeof CampusClubsIdRoute
+  '/campus/clubs/': typeof CampusClubsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -120,6 +138,8 @@ export interface FileRouteTypes {
     | '/campus/events'
     | '/timetable/$division'
     | '/timetable/'
+    | '/campus/clubs/$id'
+    | '/campus/clubs/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -131,6 +151,8 @@ export interface FileRouteTypes {
     | '/campus/events'
     | '/timetable/$division'
     | '/timetable'
+    | '/campus/clubs/$id'
+    | '/campus/clubs'
   id:
     | '__root__'
     | '/'
@@ -143,6 +165,8 @@ export interface FileRouteTypes {
     | '/campus/events'
     | '/timetable/$division'
     | '/timetable/'
+    | '/campus/clubs/$id'
+    | '/campus/clubs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -154,6 +178,8 @@ export interface RootRouteChildren {
   RulesRoute: typeof RulesRoute
   WrappedRoute: typeof WrappedRoute
   CampusEventsRoute: typeof CampusEventsRoute
+  CampusClubsIdRoute: typeof CampusClubsIdRoute
+  CampusClubsIndexRoute: typeof CampusClubsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -228,6 +254,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TimetableDivisionRouteImport
       parentRoute: typeof TimetableRouteRoute
     }
+    '/campus/clubs/': {
+      id: '/campus/clubs/'
+      path: '/campus/clubs'
+      fullPath: '/campus/clubs/'
+      preLoaderRoute: typeof CampusClubsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/campus/clubs/$id': {
+      id: '/campus/clubs/$id'
+      path: '/campus/clubs/$id'
+      fullPath: '/campus/clubs/$id'
+      preLoaderRoute: typeof CampusClubsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -254,6 +294,8 @@ const rootRouteChildren: RootRouteChildren = {
   RulesRoute: RulesRoute,
   WrappedRoute: WrappedRoute,
   CampusEventsRoute: CampusEventsRoute,
+  CampusClubsIdRoute: CampusClubsIdRoute,
+  CampusClubsIndexRoute: CampusClubsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
