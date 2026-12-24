@@ -29,7 +29,7 @@ import '@/app/styles/liquid-glass.css';
  * both and renders directly under the root layout.
  */
 
-export interface ShellLoaderResult<T extends Record<string, unknown> = Record<string, unknown>> {
+export type ShellLoaderResult<T extends Record<string, unknown> = Record<string, unknown>> = {
   frame: unknown;
 } & T;
 
@@ -41,11 +41,17 @@ export function shellLoader<T extends Record<string, unknown> = Record<string, u
     data?: (ctx: { params: Record<string, string>; search: Record<string, unknown> }) => Promise<T>;
   } = {},
 ) {
-  return async (ctx: { params: Record<string, string>; search: Record<string, unknown> }) => {
+  return async (ctx: {
+    params: Record<string, string>;
+    location?: { search?: Record<string, unknown> };
+  }) => {
     if (options.gate) await requireUser();
     const user = await getCurrentUser();
     const frame = await buildShellFrame(user);
-    const extra = (await options.data?.(ctx)) ?? {};
+    // Search params live at `ctx.location.search` (an object), NOT `ctx.search`
+    // (undefined in this TanStack Start version).
+    const search = (ctx.location?.search ?? {}) as Record<string, unknown>;
+    const extra = (await options.data?.({ params: ctx.params, search })) ?? {};
     return { frame, ...extra } as ShellLoaderResult<T>;
   };
 }

@@ -1,4 +1,4 @@
-import { AppLayout } from '@/components/layout/AuthenticatedAppFrame';
+import AppLayout from '@/components/layout/AuthenticatedAppFrame';
 import { AppShell } from '@/components/layout/AppShell';
 
 /**

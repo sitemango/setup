@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ClubsRouteImport } from './routes/clubs'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as RulesRouteImport } from './routes/rules'
@@ -21,6 +22,11 @@ import { Route as TimetableDivisionRouteImport } from './routes/timetable/$divis
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClubsRoute = ClubsRouteImport.update({
+  id: '/clubs',
+  path: '/clubs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GuideRoute = GuideRouteImport.update({
@@ -62,6 +68,7 @@ const TimetableDivisionRoute = TimetableDivisionRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/timetable': typeof TimetableRouteRouteWithChildren
+  '/clubs': typeof ClubsRoute
   '/guide': typeof GuideRoute
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
@@ -71,6 +78,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/clubs': typeof ClubsRoute
   '/guide': typeof GuideRoute
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
@@ -82,6 +90,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/timetable': typeof TimetableRouteRouteWithChildren
+  '/clubs': typeof ClubsRoute
   '/guide': typeof GuideRoute
   '/legal': typeof LegalRoute
   '/rules': typeof RulesRoute
@@ -94,6 +103,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/timetable'
+    | '/clubs'
     | '/guide'
     | '/legal'
     | '/rules'
@@ -103,6 +113,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/clubs'
     | '/guide'
     | '/legal'
     | '/rules'
@@ -113,6 +124,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/timetable'
+    | '/clubs'
     | '/guide'
     | '/legal'
     | '/rules'
@@ -124,6 +136,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TimetableRouteRoute: typeof TimetableRouteRouteWithChildren
+  ClubsRoute: typeof ClubsRoute
   GuideRoute: typeof GuideRoute
   LegalRoute: typeof LegalRoute
   RulesRoute: typeof RulesRoute
@@ -137,6 +150,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clubs': {
+      id: '/clubs'
+      path: '/clubs'
+      fullPath: '/clubs'
+      preLoaderRoute: typeof ClubsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guide': {
@@ -208,6 +228,7 @@ const TimetableRouteRouteWithChildren = TimetableRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TimetableRouteRoute: TimetableRouteRouteWithChildren,
+  ClubsRoute: ClubsRoute,
   GuideRoute: GuideRoute,
   LegalRoute: LegalRoute,
   RulesRoute: RulesRoute,

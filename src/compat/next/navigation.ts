@@ -17,7 +17,7 @@
 import {
   redirect as routerRedirect,
   notFound as routerNotFound,
-  useRouter,
+  useRouter as useTanStackRouter,
   useRouterState,
 } from '@tanstack/react-router';
 
@@ -37,7 +37,7 @@ export function notFound() {
 }
 
 export function useRouter() {
-  const router = useRouter();
+  const router = useTanStackRouter();
   return {
     push(href) {
       return router.navigate({ href });
