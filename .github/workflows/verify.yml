@@ -34,24 +34,22 @@ jobs:
               {
                 echo
                 echo "=== CI-STEP-FAIL npm run $step (exit $code) ==="
-                echo "--- last 80 lines of /tmp/verify.log ---"
-                tail -80 /tmp/verify.log
-              } >> "$GITHUB_STEP_SUMMARY"
-              {
-                echo "_(temporary CI diagnostic from the verify workflow — will be removed)_"
-                echo
-                echo "Step \`npm run $step\` failed with exit code $code. Last 150 log lines:"
-                echo
-                echo '```'
-                tail -150 /tmp/verify.log
-                echo '```'
+                echo "--- last 200 lines of /tmp/verify.log ---"
+                tail -200 /tmp/verify.log
               } > /tmp/verify-failure.txt
-              gh pr comment "${{ github.event.number }}" --repo "${{ github.repository }}" --body-file /tmp/verify-failure.txt \
-                || echo "::error file=verify::could not post the failure comment"
-              echo "::error file=verify::step 'npm run $step' failed with exit code $code (tail posted to the PR)"
+              echo "::error file=verify::step 'npm run $step' failed with exit code $code (log tail uploaded as the verify-failure artifact)"
               overall=$code
               break
             fi
           done
           exit "$overall"
+      # TEMPORARY DIAGNOSTIC (remove with the step above): the Actions log is
+      # unreadable from the agent sandbox, so on failure publish the tail as
+      # a build artifact — downloadable via `gh run download`.
+      - name: Upload verify failure tail
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-failure-${{ github.run_id }}
+          path: /tmp/verify-failure.txt
       - run: npm run build
