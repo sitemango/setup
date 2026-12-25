@@ -16,5 +16,27 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run verify
+      # TEMPORARY DIAGNOSTIC: Actions logs are unreadable from the agent
+      # sandbox (results-receiver host is blocked), so on failure publish the
+      # interesting lines as check annotations, which ARE readable via the
+      # API. Remove this wrapper once the failure is diagnosed.
+      - name: Run verify (with annotation on failure)
+        run: |
+          set +e
+          npm run verify 2>&1 | tee /tmp/verify.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -nE "FAIL|Error|error|failed|✗|×|Killed|heap" /tmp/verify.log \
+              | grep -vE "no-console|allow: \[.warn" \
+              | head -30 \
+              | sed 's/::/ /g' \
+              | while IFS= read -r line; do
+                  echo "::error file=verify::verify log: $line"
+                done
+            echo "::error file=verify::npm run verify exited with code $code — see annotated lines (tail below)";
+            tail -25 /tmp/verify.log | sed 's/::/ /g' | while IFS= read -r line; do
+              echo "::error file=verify::log-tail: $line"
+            done
+            exit "$code"
+          fi
       - run: npm run build
