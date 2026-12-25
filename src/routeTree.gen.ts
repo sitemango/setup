@@ -46,6 +46,8 @@ import { Route as GigsIdRouteImport } from './routes/gigs/$id'
 import { Route as GigsNewRouteImport } from './routes/gigs/new'
 import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as LoginVerifyRouteImport } from './routes/login/verify'
+import { Route as MarketIndexRouteImport } from './routes/market/index'
+import { Route as MarketNewRouteImport } from './routes/market/new'
 import { Route as PostIdRouteImport } from './routes/post/$id'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
 import { Route as TimetableIndexRouteImport } from './routes/timetable/index'
@@ -97,6 +99,8 @@ import { Route as ExploreResourcesIdRouteImport } from './routes/explore/resourc
 import { Route as ExploreResourcesNewRouteImport } from './routes/explore/resources/new'
 import { Route as GigsIdIndexRouteImport } from './routes/gigs/$id/index'
 import { Route as GigsIdEditRouteImport } from './routes/gigs/$id/edit'
+import { Route as MarketGigsIdRouteImport } from './routes/market/gigs/$id'
+import { Route as MarketListingIdRouteImport } from './routes/market/listing/$id'
 import { Route as ProfileAchievementsNewRouteImport } from './routes/profile/achievements/new'
 import { Route as CampusEventsIdIndexRouteImport } from './routes/campus/events/$id/index'
 import { Route as CampusEventsIdCheckInRouteImport } from './routes/campus/events/$id/check-in'
@@ -117,6 +121,8 @@ import { Route as CampusTeamsIdIndexRouteImport } from './routes/campus/teams/$i
 import { Route as CampusTeamsIdEditRouteImport } from './routes/campus/teams/$id/edit'
 import { Route as ExploreProjectsIdIndexRouteImport } from './routes/explore/projects/$id/index'
 import { Route as ExploreProjectsIdEditRouteImport } from './routes/explore/projects/$id/edit'
+import { Route as MarketListingIdIndexRouteImport } from './routes/market/listing/$id/index'
+import { Route as MarketListingIdEditRouteImport } from './routes/market/listing/$id/edit'
 import { Route as ProfileAchievementsIdEditRouteImport } from './routes/profile/achievements/$id/edit'
 import { Route as CampusEventsIdPassesTicketRouteImport } from './routes/campus/events/$id/passes/$ticket'
 
@@ -304,6 +310,16 @@ const LoginIndexRoute = LoginIndexRouteImport.update({
 const LoginVerifyRoute = LoginVerifyRouteImport.update({
   id: '/login/verify',
   path: '/login/verify',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketIndexRoute = MarketIndexRouteImport.update({
+  id: '/market/',
+  path: '/market/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketNewRoute = MarketNewRouteImport.update({
+  id: '/market/new',
+  path: '/market/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostIdRoute = PostIdRouteImport.update({
@@ -564,6 +580,16 @@ const GigsIdEditRoute = GigsIdEditRouteImport.update({
   path: '/edit',
   getParentRoute: () => GigsIdRoute,
 } as any)
+const MarketGigsIdRoute = MarketGigsIdRouteImport.update({
+  id: '/market/gigs/$id',
+  path: '/market/gigs/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketListingIdRoute = MarketListingIdRouteImport.update({
+  id: '/market/listing/$id',
+  path: '/market/listing/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileAchievementsNewRoute = ProfileAchievementsNewRouteImport.update({
   id: '/profile/achievements/new',
   path: '/profile/achievements/new',
@@ -666,6 +692,16 @@ const ExploreProjectsIdEditRoute = ExploreProjectsIdEditRouteImport.update({
   path: '/edit',
   getParentRoute: () => ExploreProjectsIdRoute,
 } as any)
+const MarketListingIdIndexRoute = MarketListingIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MarketListingIdRoute,
+} as any)
+const MarketListingIdEditRoute = MarketListingIdEditRouteImport.update({
+  id: '/edit',
+  path: '/edit',
+  getParentRoute: () => MarketListingIdRoute,
+} as any)
 const ProfileAchievementsIdEditRoute =
   ProfileAchievementsIdEditRouteImport.update({
     id: '/profile/achievements/$id/edit',
@@ -710,6 +746,7 @@ export interface FileRoutesByFullPath {
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
+  '/market/new': typeof MarketNewRoute
   '/post/$id': typeof PostIdRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/fa-ii': typeof TimetableFaIiRoute
@@ -723,6 +760,7 @@ export interface FileRoutesByFullPath {
   '/explore/': typeof ExploreIndexRoute
   '/gigs/': typeof GigsIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/market/': typeof MarketIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/timetable/': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
@@ -753,6 +791,8 @@ export interface FileRoutesByFullPath {
   '/explore/resources/$id': typeof ExploreResourcesIdRoute
   '/explore/resources/new': typeof ExploreResourcesNewRoute
   '/gigs/$id/edit': typeof GigsIdEditRoute
+  '/market/gigs/$id': typeof MarketGigsIdRoute
+  '/market/listing/$id': typeof MarketListingIdRouteWithChildren
   '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs/': typeof CampusClubsIndexRoute
   '/campus/events/': typeof CampusEventsIndexRoute
@@ -781,6 +821,7 @@ export interface FileRoutesByFullPath {
   '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
   '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
   '/explore/projects/$id/edit': typeof ExploreProjectsIdEditRoute
+  '/market/listing/$id/edit': typeof MarketListingIdEditRoute
   '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
   '/campus/events/$id/': typeof CampusEventsIdIndexRoute
   '/campus/housing/$id/': typeof CampusHousingIdIndexRoute
@@ -789,6 +830,7 @@ export interface FileRoutesByFullPath {
   '/campus/rides/$id/': typeof CampusRidesIdIndexRoute
   '/campus/teams/$id/': typeof CampusTeamsIdIndexRoute
   '/explore/projects/$id/': typeof ExploreProjectsIdIndexRoute
+  '/market/listing/$id/': typeof MarketListingIdIndexRoute
   '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRoutesByTo {
@@ -811,6 +853,7 @@ export interface FileRoutesByTo {
   '/communities/new': typeof CommunitiesNewRoute
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
+  '/market/new': typeof MarketNewRoute
   '/post/$id': typeof PostIdRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/fa-ii': typeof TimetableFaIiRoute
@@ -824,6 +867,7 @@ export interface FileRoutesByTo {
   '/explore': typeof ExploreIndexRoute
   '/gigs': typeof GigsIndexRoute
   '/login': typeof LoginIndexRoute
+  '/market': typeof MarketIndexRoute
   '/profile': typeof ProfileIndexRoute
   '/timetable': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
@@ -847,6 +891,7 @@ export interface FileRoutesByTo {
   '/explore/resources/$id': typeof ExploreResourcesIdRoute
   '/explore/resources/new': typeof ExploreResourcesNewRoute
   '/gigs/$id/edit': typeof GigsIdEditRoute
+  '/market/gigs/$id': typeof MarketGigsIdRoute
   '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs': typeof CampusClubsIndexRoute
   '/campus/events': typeof CampusEventsIndexRoute
@@ -875,6 +920,7 @@ export interface FileRoutesByTo {
   '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
   '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
   '/explore/projects/$id/edit': typeof ExploreProjectsIdEditRoute
+  '/market/listing/$id/edit': typeof MarketListingIdEditRoute
   '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
   '/campus/events/$id': typeof CampusEventsIdIndexRoute
   '/campus/housing/$id': typeof CampusHousingIdIndexRoute
@@ -883,6 +929,7 @@ export interface FileRoutesByTo {
   '/campus/rides/$id': typeof CampusRidesIdIndexRoute
   '/campus/teams/$id': typeof CampusTeamsIdIndexRoute
   '/explore/projects/$id': typeof ExploreProjectsIdIndexRoute
+  '/market/listing/$id': typeof MarketListingIdIndexRoute
   '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRoutesById {
@@ -917,6 +964,7 @@ export interface FileRoutesById {
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
+  '/market/new': typeof MarketNewRoute
   '/post/$id': typeof PostIdRoute
   '/timetable/$division': typeof TimetableDivisionRoute
   '/timetable/fa-ii': typeof TimetableFaIiRoute
@@ -930,6 +978,7 @@ export interface FileRoutesById {
   '/explore/': typeof ExploreIndexRoute
   '/gigs/': typeof GigsIndexRoute
   '/login/': typeof LoginIndexRoute
+  '/market/': typeof MarketIndexRoute
   '/profile/': typeof ProfileIndexRoute
   '/timetable/': typeof TimetableIndexRoute
   '/campus/clubs/$id': typeof CampusClubsIdRoute
@@ -960,6 +1009,8 @@ export interface FileRoutesById {
   '/explore/resources/$id': typeof ExploreResourcesIdRoute
   '/explore/resources/new': typeof ExploreResourcesNewRoute
   '/gigs/$id/edit': typeof GigsIdEditRoute
+  '/market/gigs/$id': typeof MarketGigsIdRoute
+  '/market/listing/$id': typeof MarketListingIdRouteWithChildren
   '/profile/achievements/new': typeof ProfileAchievementsNewRoute
   '/campus/clubs/': typeof CampusClubsIndexRoute
   '/campus/events/': typeof CampusEventsIndexRoute
@@ -988,6 +1039,7 @@ export interface FileRoutesById {
   '/campus/rides/$id/edit': typeof CampusRidesIdEditRoute
   '/campus/teams/$id/edit': typeof CampusTeamsIdEditRoute
   '/explore/projects/$id/edit': typeof ExploreProjectsIdEditRoute
+  '/market/listing/$id/edit': typeof MarketListingIdEditRoute
   '/profile/achievements/$id/edit': typeof ProfileAchievementsIdEditRoute
   '/campus/events/$id/': typeof CampusEventsIdIndexRoute
   '/campus/housing/$id/': typeof CampusHousingIdIndexRoute
@@ -996,6 +1048,7 @@ export interface FileRoutesById {
   '/campus/rides/$id/': typeof CampusRidesIdIndexRoute
   '/campus/teams/$id/': typeof CampusTeamsIdIndexRoute
   '/explore/projects/$id/': typeof ExploreProjectsIdIndexRoute
+  '/market/listing/$id/': typeof MarketListingIdIndexRoute
   '/campus/events/$id/passes/$ticket': typeof CampusEventsIdPassesTicketRoute
 }
 export interface FileRouteTypes {
@@ -1031,6 +1084,7 @@ export interface FileRouteTypes {
     | '/gigs/$id'
     | '/gigs/new'
     | '/login/verify'
+    | '/market/new'
     | '/post/$id'
     | '/timetable/$division'
     | '/timetable/fa-ii'
@@ -1044,6 +1098,7 @@ export interface FileRouteTypes {
     | '/explore/'
     | '/gigs/'
     | '/login/'
+    | '/market/'
     | '/profile/'
     | '/timetable/'
     | '/campus/clubs/$id'
@@ -1074,6 +1129,8 @@ export interface FileRouteTypes {
     | '/explore/resources/$id'
     | '/explore/resources/new'
     | '/gigs/$id/edit'
+    | '/market/gigs/$id'
+    | '/market/listing/$id'
     | '/profile/achievements/new'
     | '/campus/clubs/'
     | '/campus/events/'
@@ -1102,6 +1159,7 @@ export interface FileRouteTypes {
     | '/campus/rides/$id/edit'
     | '/campus/teams/$id/edit'
     | '/explore/projects/$id/edit'
+    | '/market/listing/$id/edit'
     | '/profile/achievements/$id/edit'
     | '/campus/events/$id/'
     | '/campus/housing/$id/'
@@ -1110,6 +1168,7 @@ export interface FileRouteTypes {
     | '/campus/rides/$id/'
     | '/campus/teams/$id/'
     | '/explore/projects/$id/'
+    | '/market/listing/$id/'
     | '/campus/events/$id/passes/$ticket'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1132,6 +1191,7 @@ export interface FileRouteTypes {
     | '/communities/new'
     | '/gigs/new'
     | '/login/verify'
+    | '/market/new'
     | '/post/$id'
     | '/timetable/$division'
     | '/timetable/fa-ii'
@@ -1145,6 +1205,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/gigs'
     | '/login'
+    | '/market'
     | '/profile'
     | '/timetable'
     | '/campus/clubs/$id'
@@ -1168,6 +1229,7 @@ export interface FileRouteTypes {
     | '/explore/resources/$id'
     | '/explore/resources/new'
     | '/gigs/$id/edit'
+    | '/market/gigs/$id'
     | '/profile/achievements/new'
     | '/campus/clubs'
     | '/campus/events'
@@ -1196,6 +1258,7 @@ export interface FileRouteTypes {
     | '/campus/rides/$id/edit'
     | '/campus/teams/$id/edit'
     | '/explore/projects/$id/edit'
+    | '/market/listing/$id/edit'
     | '/profile/achievements/$id/edit'
     | '/campus/events/$id'
     | '/campus/housing/$id'
@@ -1204,6 +1267,7 @@ export interface FileRouteTypes {
     | '/campus/rides/$id'
     | '/campus/teams/$id'
     | '/explore/projects/$id'
+    | '/market/listing/$id'
     | '/campus/events/$id/passes/$ticket'
   id:
     | '__root__'
@@ -1237,6 +1301,7 @@ export interface FileRouteTypes {
     | '/gigs/$id'
     | '/gigs/new'
     | '/login/verify'
+    | '/market/new'
     | '/post/$id'
     | '/timetable/$division'
     | '/timetable/fa-ii'
@@ -1250,6 +1315,7 @@ export interface FileRouteTypes {
     | '/explore/'
     | '/gigs/'
     | '/login/'
+    | '/market/'
     | '/profile/'
     | '/timetable/'
     | '/campus/clubs/$id'
@@ -1280,6 +1346,8 @@ export interface FileRouteTypes {
     | '/explore/resources/$id'
     | '/explore/resources/new'
     | '/gigs/$id/edit'
+    | '/market/gigs/$id'
+    | '/market/listing/$id'
     | '/profile/achievements/new'
     | '/campus/clubs/'
     | '/campus/events/'
@@ -1308,6 +1376,7 @@ export interface FileRouteTypes {
     | '/campus/rides/$id/edit'
     | '/campus/teams/$id/edit'
     | '/explore/projects/$id/edit'
+    | '/market/listing/$id/edit'
     | '/profile/achievements/$id/edit'
     | '/campus/events/$id/'
     | '/campus/housing/$id/'
@@ -1316,6 +1385,7 @@ export interface FileRouteTypes {
     | '/campus/rides/$id/'
     | '/campus/teams/$id/'
     | '/explore/projects/$id/'
+    | '/market/listing/$id/'
     | '/campus/events/$id/passes/$ticket'
   fileRoutesById: FileRoutesById
 }
@@ -1344,12 +1414,14 @@ export interface RootRouteChildren {
   CommunitiesSlugRoute: typeof CommunitiesSlugRouteWithChildren
   CommunitiesNewRoute: typeof CommunitiesNewRoute
   LoginVerifyRoute: typeof LoginVerifyRoute
+  MarketNewRoute: typeof MarketNewRoute
   PostIdRoute: typeof PostIdRoute
   UserUsernameRoute: typeof UserUsernameRoute
   CampusIndexRoute: typeof CampusIndexRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
   CommunitiesIndexRoute: typeof CommunitiesIndexRoute
   LoginIndexRoute: typeof LoginIndexRoute
+  MarketIndexRoute: typeof MarketIndexRoute
   ProfileIndexRoute: typeof ProfileIndexRoute
   CampusClubsIdRoute: typeof CampusClubsIdRoute
   CampusHousingIdRoute: typeof CampusHousingIdRouteWithChildren
@@ -1366,6 +1438,8 @@ export interface RootRouteChildren {
   CampusStudyNewRoute: typeof CampusStudyNewRoute
   CampusTeamsIdRoute: typeof CampusTeamsIdRouteWithChildren
   CampusTeamsNewRoute: typeof CampusTeamsNewRoute
+  MarketGigsIdRoute: typeof MarketGigsIdRoute
+  MarketListingIdRoute: typeof MarketListingIdRouteWithChildren
   ProfileAchievementsNewRoute: typeof ProfileAchievementsNewRoute
   CampusClubsIndexRoute: typeof CampusClubsIndexRoute
   CampusHousingIndexRoute: typeof CampusHousingIndexRoute
@@ -1637,6 +1711,20 @@ declare module '@tanstack/react-router' {
       path: '/login/verify'
       fullPath: '/login/verify'
       preLoaderRoute: typeof LoginVerifyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market/': {
+      id: '/market/'
+      path: '/market'
+      fullPath: '/market/'
+      preLoaderRoute: typeof MarketIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market/new': {
+      id: '/market/new'
+      path: '/market/new'
+      fullPath: '/market/new'
+      preLoaderRoute: typeof MarketNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/post/$id': {
@@ -1996,6 +2084,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GigsIdEditRouteImport
       parentRoute: typeof GigsIdRoute
     }
+    '/market/gigs/$id': {
+      id: '/market/gigs/$id'
+      path: '/market/gigs/$id'
+      fullPath: '/market/gigs/$id'
+      preLoaderRoute: typeof MarketGigsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/market/listing/$id': {
+      id: '/market/listing/$id'
+      path: '/market/listing/$id'
+      fullPath: '/market/listing/$id'
+      preLoaderRoute: typeof MarketListingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile/achievements/new': {
       id: '/profile/achievements/new'
       path: '/profile/achievements/new'
@@ -2135,6 +2237,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/explore/projects/$id/edit'
       preLoaderRoute: typeof ExploreProjectsIdEditRouteImport
       parentRoute: typeof ExploreProjectsIdRoute
+    }
+    '/market/listing/$id/': {
+      id: '/market/listing/$id/'
+      path: '/'
+      fullPath: '/market/listing/$id/'
+      preLoaderRoute: typeof MarketListingIdIndexRouteImport
+      parentRoute: typeof MarketListingIdRoute
+    }
+    '/market/listing/$id/edit': {
+      id: '/market/listing/$id/edit'
+      path: '/edit'
+      fullPath: '/market/listing/$id/edit'
+      preLoaderRoute: typeof MarketListingIdEditRouteImport
+      parentRoute: typeof MarketListingIdRoute
     }
     '/profile/achievements/$id/edit': {
       id: '/profile/achievements/$id/edit'
@@ -2437,6 +2553,20 @@ const CampusTeamsIdRouteWithChildren = CampusTeamsIdRoute._addFileChildren(
   CampusTeamsIdRouteChildren,
 )
 
+interface MarketListingIdRouteChildren {
+  MarketListingIdEditRoute: typeof MarketListingIdEditRoute
+  MarketListingIdIndexRoute: typeof MarketListingIdIndexRoute
+}
+
+const MarketListingIdRouteChildren: MarketListingIdRouteChildren = {
+  MarketListingIdEditRoute: MarketListingIdEditRoute,
+  MarketListingIdIndexRoute: MarketListingIdIndexRoute,
+}
+
+const MarketListingIdRouteWithChildren = MarketListingIdRoute._addFileChildren(
+  MarketListingIdRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ChatRouteRoute: ChatRouteRouteWithChildren,
@@ -2462,12 +2592,14 @@ const rootRouteChildren: RootRouteChildren = {
   CommunitiesSlugRoute: CommunitiesSlugRouteWithChildren,
   CommunitiesNewRoute: CommunitiesNewRoute,
   LoginVerifyRoute: LoginVerifyRoute,
+  MarketNewRoute: MarketNewRoute,
   PostIdRoute: PostIdRoute,
   UserUsernameRoute: UserUsernameRoute,
   CampusIndexRoute: CampusIndexRoute,
   ClubsIndexRoute: ClubsIndexRoute,
   CommunitiesIndexRoute: CommunitiesIndexRoute,
   LoginIndexRoute: LoginIndexRoute,
+  MarketIndexRoute: MarketIndexRoute,
   ProfileIndexRoute: ProfileIndexRoute,
   CampusClubsIdRoute: CampusClubsIdRoute,
   CampusHousingIdRoute: CampusHousingIdRouteWithChildren,
@@ -2484,6 +2616,8 @@ const rootRouteChildren: RootRouteChildren = {
   CampusStudyNewRoute: CampusStudyNewRoute,
   CampusTeamsIdRoute: CampusTeamsIdRouteWithChildren,
   CampusTeamsNewRoute: CampusTeamsNewRoute,
+  MarketGigsIdRoute: MarketGigsIdRoute,
+  MarketListingIdRoute: MarketListingIdRouteWithChildren,
   ProfileAchievementsNewRoute: ProfileAchievementsNewRoute,
   CampusClubsIndexRoute: CampusClubsIndexRoute,
   CampusHousingIndexRoute: CampusHousingIndexRoute,
