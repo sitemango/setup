@@ -56,15 +56,22 @@ jobs:
           done
           if [ -n "$failed_step" ]; then
             echo "::error file=verify::STEP-FAIL: $failed_step (exit $overall) | node $(node -v) | vite $(node -p "require('vite/package.json').version" 2>/dev/null) | vitest $(node -p "require('vitest/package.json').version" 2>/dev/null) | os ${{ runner.os }} ${{ runner.arch }}"
+            # Order matters: the tail carries the failure, so publish it first.
+            # Read from files (not open pipes) and pin stdin to /dev/null so a
+            # pipeline can never consume the rest of this script (Actions
+            # feeds the script itself on stdin).
             if [ "$failed_step" = "test" ]; then
               total=$(wc -l < /tmp/test.log)
-              echo "::error file=verify::test.log has $total lines; first lines:"
-              head -10 /tmp/test.log | sed 's/::/ /g' | awk '{print "::error file=verify::T-START: " $0}'
-              echo "::error file=verify::test.log last lines:"
-              tail -10 /tmp/test.log | sed 's/::/ /g' | awk '{print "::error file=verify::T-END: " $0}'
+              tail -12 /tmp/test.log | sed 's/::/ /g' > /tmp/tend.txt
+              while IFS= read -r l; do echo "::error file=verify::T-END: $l"; done < /tmp/tend.txt
+              head -8 /tmp/test.log | sed 's/::/ /g' > /tmp/tstart.txt
+              while IFS= read -r l; do echo "::error file=verify::T-START: $l"; done < /tmp/tstart.txt
+              echo "::error file=verify::test.log has $total lines (tail above)"
             else
-              tail -12 /tmp/verify.log | sed 's/::/ /g' | awk '{print "::error file=verify::LOG-END: " $0}'
+              tail -12 /tmp/verify.log | sed 's/::/ /g' > /tmp/tend.txt
+              while IFS= read -r l; do echo "::error file=verify::LOG-END: $l"; done < /tmp/tend.txt
             fi
+            echo "::notice file=verify::DIAGNOSTIC-SCRIPT-COMPLETE"
             exit "$overall"
           fi
           exit 0
