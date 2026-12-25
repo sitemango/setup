@@ -14,12 +14,42 @@
  *                              (theme prehydration etc.) live in
  *                              src/routes/__root.tsx <head> instead.
  */
+import { useEffect, useState } from 'react';
 import {
   redirect as routerRedirect,
   notFound as routerNotFound,
   useRouter as useTanStackRouter,
-  useRouterState,
 } from '@tanstack/react-router';
+
+type LocationState = { location: { pathname: string; search: string } };
+
+/**
+ * Null-safe read of the router state.
+ *
+ * TanStack's `useRouterState` dereferences the context router
+ * (`router.isServer`) and throws when the component is rendered outside a
+ * `RouterProvider` — which is exactly how the unit tests SSR components
+ * (Next.js's own `usePathname`/`useSearchParams` tolerate that context).
+ * This tracks the same internal store `useRouterState` subscribes to, so
+ * the app behaviour is unchanged (live across navigations); with no router
+ * it yields `null` and the callers fall back to Next-style defaults
+ * instead of crashing.
+ */
+function useRouterStateSafe(): LocationState | null {
+  const router = useTanStackRouter({ warn: false });
+  const [state, setState] = useState<LocationState | null>(
+    router ? (router.state as LocationState) : null,
+  );
+  useEffect(() => {
+    if (!router) return;
+    // The useState initializer already holds the current state; the effect
+    // only subscribes to later changes (setState in the callback, never
+    // synchronously in the effect body).
+    const store = (router as { stores: { __store: { subscribe: (l: (s: LocationState) => void) => () => void } } }).stores.__store;
+    return store.subscribe((next) => setState(next));
+  }, [router]);
+  return state;
+}
 
 export function redirect(href, options) {
   throw routerRedirect({
@@ -37,7 +67,7 @@ export function notFound() {
 }
 
 export function useRouter() {
-  const router = useTanStackRouter();
+  const router = useTanStackRouter({ warn: false });
   return {
     push(href) {
       return router.navigate({ href });
@@ -63,13 +93,14 @@ export function useRouter() {
 }
 
 export function usePathname() {
-  return useRouterState({ select: (state) => state.location.pathname });
+  const state = useRouterStateSafe();
+  // Next renders '/' before the document URL is known in a bare SSR pass.
+  return state ? state.location.pathname : '/';
 }
 
 export function useSearchParams() {
-  return useRouterState({
-    select: (state) => new URLSearchParams(state.location.search),
-  });
+  const state = useRouterStateSafe();
+  return new URLSearchParams(state ? state.location.search : '');
 }
 
 /** Initial-document script injection is handled in __root; keep a no-op so
