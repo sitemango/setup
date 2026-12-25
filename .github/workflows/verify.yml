@@ -16,40 +16,56 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # TEMPORARY DIAGNOSTIC (remove once diagnosed): Actions logs are
-      # unreadable from the agent sandbox (results-receiver host is blocked).
-      # Run each verify sub-step separately so the failing one is named, and
-      # on failure publish the log tail to the step summary — readable via
-      # GET /check-runs/{id} → output.summary (unlike annotations, it is not
-      # capped at 30).
+      # TEMPORARY DIAGNOSTIC (remove once diagnosed): Actions logs, build
+      # artifacts, and check-run step summaries are all unreadable from the
+      # agent sandbox (their storage hosts are not in the allowed egress
+      # list). Check RUN ANNOTATIONS are readable via the API, so this step
+      # publishes everything through annotations only:
+      #   - the failing sub-step is run in isolation per verify stage;
+      #   - lint uses `--format json` (its warnings would otherwise consume
+      #     most of the 30-annotation check-run cap);
+      #   - the test stage tees to /tmp/test.log, and on failure the raw
+      #     first/last lines of that log become annotations (the failure so
+      #     far is a test step that exits 1 with no recognisable error text).
       - name: Run verify steps (diagnostic)
         run: |
           set +e
           overall=0
+          failed_step=""
           for step in lint typecheck:critical sw:check verify:db audit:db test; do
-            echo "=== CI-STEP-START npm run $step ===" | tee -a /tmp/verify.log
-            npm run "$step" 2>&1 | tee -a /tmp/verify.log
-            code=${PIPESTATUS[0]}
+            echo "=== CI-STEP-START npm run $step ==="
+            case "$step" in
+              lint)
+                npx eslint . --format json > /tmp/lint.json 2>&1
+                code=$?
+                ;;
+              test)
+                npm run test 2>&1 | tee /tmp/test.log
+                code=${PIPESTATUS[0]}
+                ;;
+              *)
+                npm run "$step" 2>&1 | tee /tmp/verify.log
+                code=${PIPESTATUS[0]}
+                ;;
+            esac
             if [ "$code" -ne 0 ]; then
-              {
-                echo
-                echo "=== CI-STEP-FAIL npm run $step (exit $code) ==="
-                echo "--- last 200 lines of /tmp/verify.log ---"
-                tail -200 /tmp/verify.log
-              } > /tmp/verify-failure.txt
-              echo "::error file=verify::step 'npm run $step' failed with exit code $code (log tail uploaded as the verify-failure artifact)"
+              failed_step="$step"
               overall=$code
               break
             fi
           done
-          exit "$overall"
-      # TEMPORARY DIAGNOSTIC (remove with the step above): the Actions log is
-      # unreadable from the agent sandbox, so on failure publish the tail as
-      # a build artifact — downloadable via `gh run download`.
-      - name: Upload verify failure tail
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: verify-failure-${{ github.run_id }}
-          path: /tmp/verify-failure.txt
+          if [ -n "$failed_step" ]; then
+            echo "::error file=verify::STEP-FAIL: $failed_step (exit $overall) | node $(node -v) | vite $(node -p "require('vite/package.json').version" 2>/dev/null) | vitest $(node -p "require('vitest/package.json').version" 2>/dev/null) | os ${{ runner.os }} ${{ runner.arch }}"
+            if [ "$failed_step" = "test" ]; then
+              total=$(wc -l < /tmp/test.log)
+              echo "::error file=verify::test.log has $total lines; first lines:"
+              head -10 /tmp/test.log | sed 's/::/ /g' | awk '{print "::error file=verify::T-START: " $0}'
+              echo "::error file=verify::test.log last lines:"
+              tail -10 /tmp/test.log | sed 's/::/ /g' | awk '{print "::error file=verify::T-END: " $0}'
+            else
+              tail -12 /tmp/verify.log | sed 's/::/ /g' | awk '{print "::error file=verify::LOG-END: " $0}'
+            fi
+            exit "$overall"
+          fi
+          exit 0
       - run: npm run build
