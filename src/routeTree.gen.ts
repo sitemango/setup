@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountStatusRouteImport } from './routes/account-status'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ChatRouteRouteImport } from './routes/chat/route'
 import { Route as ExploreRouteRouteImport } from './routes/explore/route'
 import { Route as GigsRouteRouteImport } from './routes/gigs/route'
 import { Route as GuideRouteImport } from './routes/guide'
@@ -27,6 +28,8 @@ import { Route as WrappedRouteImport } from './routes/wrapped'
 import { Route as CSlugRouteImport } from './routes/c/$slug'
 import { Route as CampusIndexRouteImport } from './routes/campus/index'
 import { Route as CampusEventsRouteRouteImport } from './routes/campus/events/route'
+import { Route as ChatIndexRouteImport } from './routes/chat/index'
+import { Route as ChatIdRouteImport } from './routes/chat/$id'
 import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
 import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
 import { Route as ExploreIndexRouteImport } from './routes/explore/index'
@@ -122,6 +125,11 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChatRouteRoute = ChatRouteRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreRouteRoute = ExploreRouteRouteImport.update({
   id: '/explore',
   path: '/explore',
@@ -196,6 +204,16 @@ const CampusEventsRouteRoute = CampusEventsRouteRouteImport.update({
   id: '/campus/events',
   path: '/campus/events',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ChatIndexRoute = ChatIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ChatRouteRoute,
+} as any)
+const ChatIdRoute = ChatIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ChatRouteRoute,
 } as any)
 const ClubsIndexRoute = ClubsIndexRouteImport.update({
   id: '/clubs/',
@@ -603,6 +621,7 @@ const CampusEventsIdPassesTicketRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chat': typeof ChatRouteRouteWithChildren
   '/explore': typeof ExploreRouteRouteWithChildren
   '/gigs': typeof GigsRouteRouteWithChildren
   '/timetable': typeof TimetableRouteRouteWithChildren
@@ -622,6 +641,7 @@ export interface FileRoutesByFullPath {
   '/explore/projects': typeof ExploreProjectsRouteRouteWithChildren
   '/explore/resources': typeof ExploreResourcesRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
+  '/chat/$id': typeof ChatIdRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
@@ -633,6 +653,7 @@ export interface FileRoutesByFullPath {
   '/timetable/sa': typeof TimetableSaRoute
   '/user/$username': typeof UserUsernameRoute
   '/campus/': typeof CampusIndexRoute
+  '/chat/': typeof ChatIndexRoute
   '/clubs/': typeof ClubsIndexRoute
   '/explore/': typeof ExploreIndexRoute
   '/gigs/': typeof GigsIndexRoute
@@ -714,6 +735,7 @@ export interface FileRoutesByTo {
   '/setup': typeof SetupRoute
   '/wrapped': typeof WrappedRoute
   '/c/$slug': typeof CSlugRoute
+  '/chat/$id': typeof ChatIdRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
@@ -724,6 +746,7 @@ export interface FileRoutesByTo {
   '/timetable/sa': typeof TimetableSaRoute
   '/user/$username': typeof UserUsernameRoute
   '/campus': typeof CampusIndexRoute
+  '/chat': typeof ChatIndexRoute
   '/clubs': typeof ClubsIndexRoute
   '/explore': typeof ExploreIndexRoute
   '/gigs': typeof GigsIndexRoute
@@ -787,6 +810,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/chat': typeof ChatRouteRouteWithChildren
   '/explore': typeof ExploreRouteRouteWithChildren
   '/gigs': typeof GigsRouteRouteWithChildren
   '/timetable': typeof TimetableRouteRouteWithChildren
@@ -806,6 +830,7 @@ export interface FileRoutesById {
   '/explore/projects': typeof ExploreProjectsRouteRouteWithChildren
   '/explore/resources': typeof ExploreResourcesRouteRouteWithChildren
   '/c/$slug': typeof CSlugRoute
+  '/chat/$id': typeof ChatIdRoute
   '/clubs/$id': typeof ClubsIdRoute
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
@@ -817,6 +842,7 @@ export interface FileRoutesById {
   '/timetable/sa': typeof TimetableSaRoute
   '/user/$username': typeof UserUsernameRoute
   '/campus/': typeof CampusIndexRoute
+  '/chat/': typeof ChatIndexRoute
   '/clubs/': typeof ClubsIndexRoute
   '/explore/': typeof ExploreIndexRoute
   '/gigs/': typeof GigsIndexRoute
@@ -888,6 +914,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/chat'
     | '/explore'
     | '/gigs'
     | '/timetable'
@@ -907,6 +934,7 @@ export interface FileRouteTypes {
     | '/explore/projects'
     | '/explore/resources'
     | '/c/$slug'
+    | '/chat/$id'
     | '/clubs/$id'
     | '/gigs/$id'
     | '/gigs/new'
@@ -918,6 +946,7 @@ export interface FileRouteTypes {
     | '/timetable/sa'
     | '/user/$username'
     | '/campus/'
+    | '/chat/'
     | '/clubs/'
     | '/explore/'
     | '/gigs/'
@@ -999,6 +1028,7 @@ export interface FileRouteTypes {
     | '/setup'
     | '/wrapped'
     | '/c/$slug'
+    | '/chat/$id'
     | '/clubs/$id'
     | '/gigs/new'
     | '/login/verify'
@@ -1009,6 +1039,7 @@ export interface FileRouteTypes {
     | '/timetable/sa'
     | '/user/$username'
     | '/campus'
+    | '/chat'
     | '/clubs'
     | '/explore'
     | '/gigs'
@@ -1071,6 +1102,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/chat'
     | '/explore'
     | '/gigs'
     | '/timetable'
@@ -1090,6 +1122,7 @@ export interface FileRouteTypes {
     | '/explore/projects'
     | '/explore/resources'
     | '/c/$slug'
+    | '/chat/$id'
     | '/clubs/$id'
     | '/gigs/$id'
     | '/gigs/new'
@@ -1101,6 +1134,7 @@ export interface FileRouteTypes {
     | '/timetable/sa'
     | '/user/$username'
     | '/campus/'
+    | '/chat/'
     | '/clubs/'
     | '/explore/'
     | '/gigs/'
@@ -1171,6 +1205,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChatRouteRoute: typeof ChatRouteRouteWithChildren
   ExploreRouteRoute: typeof ExploreRouteRouteWithChildren
   GigsRouteRoute: typeof GigsRouteRouteWithChildren
   TimetableRouteRoute: typeof TimetableRouteRouteWithChildren
@@ -1243,6 +1278,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -1349,6 +1391,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/campus/events'
       preLoaderRoute: typeof CampusEventsRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/chat/': {
+      id: '/chat/'
+      path: '/'
+      fullPath: '/chat/'
+      preLoaderRoute: typeof ChatIndexRouteImport
+      parentRoute: typeof ChatRouteRoute
+    }
+    '/chat/$id': {
+      id: '/chat/$id'
+      path: '/$id'
+      fullPath: '/chat/$id'
+      preLoaderRoute: typeof ChatIdRouteImport
+      parentRoute: typeof ChatRouteRoute
     }
     '/clubs/': {
       id: '/clubs/'
@@ -1906,6 +1962,20 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ChatRouteRouteChildren {
+  ChatIdRoute: typeof ChatIdRoute
+  ChatIndexRoute: typeof ChatIndexRoute
+}
+
+const ChatRouteRouteChildren: ChatRouteRouteChildren = {
+  ChatIdRoute: ChatIdRoute,
+  ChatIndexRoute: ChatIndexRoute,
+}
+
+const ChatRouteRouteWithChildren = ChatRouteRoute._addFileChildren(
+  ChatRouteRouteChildren,
+)
+
 interface ExploreOpportunitiesRouteRouteChildren {
   ExploreOpportunitiesIdRoute: typeof ExploreOpportunitiesIdRoute
   ExploreOpportunitiesNewRoute: typeof ExploreOpportunitiesNewRoute
@@ -2149,6 +2219,7 @@ const CampusTeamsIdRouteWithChildren = CampusTeamsIdRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChatRouteRoute: ChatRouteRouteWithChildren,
   ExploreRouteRoute: ExploreRouteRouteWithChildren,
   GigsRouteRoute: GigsRouteRouteWithChildren,
   TimetableRouteRoute: TimetableRouteRouteWithChildren,
