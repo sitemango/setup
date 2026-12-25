@@ -34,6 +34,9 @@ import { Route as ClubsIndexRouteImport } from './routes/clubs/index'
 import { Route as ClubsIdRouteImport } from './routes/clubs/$id'
 import { Route as ClubsNewRouteImport } from './routes/clubs/new'
 import { Route as ClubsRequestRouteImport } from './routes/clubs/request'
+import { Route as CommunitiesIndexRouteImport } from './routes/communities/index'
+import { Route as CommunitiesSlugRouteImport } from './routes/communities/$slug'
+import { Route as CommunitiesNewRouteImport } from './routes/communities/new'
 import { Route as ExploreIndexRouteImport } from './routes/explore/index'
 import { Route as ExploreOpportunitiesRouteRouteImport } from './routes/explore/opportunities/route'
 import { Route as ExploreProjectsRouteRouteImport } from './routes/explore/projects/route'
@@ -80,6 +83,8 @@ import { Route as CampusUtilitiesIndexRouteImport } from './routes/campus/utilit
 import { Route as ClubsIdIndexRouteImport } from './routes/clubs/$id/index'
 import { Route as ClubsIdEditRouteImport } from './routes/clubs/$id/edit'
 import { Route as ClubsIdManageRouteImport } from './routes/clubs/$id/manage'
+import { Route as CommunitiesSlugIndexRouteImport } from './routes/communities/$slug/index'
+import { Route as CommunitiesSlugManageRouteImport } from './routes/communities/$slug/manage'
 import { Route as ExploreCollectionsSubjectRouteImport } from './routes/explore/collections/$subject'
 import { Route as ExploreOpportunitiesIndexRouteImport } from './routes/explore/opportunities/index'
 import { Route as ExploreOpportunitiesIdRouteImport } from './routes/explore/opportunities/$id'
@@ -238,6 +243,21 @@ const ClubsNewRoute = ClubsNewRouteImport.update({
 const ClubsRequestRoute = ClubsRequestRouteImport.update({
   id: '/clubs/request',
   path: '/clubs/request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunitiesIndexRoute = CommunitiesIndexRouteImport.update({
+  id: '/communities/',
+  path: '/communities/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunitiesSlugRoute = CommunitiesSlugRouteImport.update({
+  id: '/communities/$slug',
+  path: '/communities/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunitiesNewRoute = CommunitiesNewRouteImport.update({
+  id: '/communities/new',
+  path: '/communities/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreIndexRoute = ExploreIndexRouteImport.update({
@@ -472,6 +492,16 @@ const ClubsIdManageRoute = ClubsIdManageRouteImport.update({
   path: '/manage',
   getParentRoute: () => ClubsIdRoute,
 } as any)
+const CommunitiesSlugIndexRoute = CommunitiesSlugIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CommunitiesSlugRoute,
+} as any)
+const CommunitiesSlugManageRoute = CommunitiesSlugManageRouteImport.update({
+  id: '/manage',
+  path: '/manage',
+  getParentRoute: () => CommunitiesSlugRoute,
+} as any)
 const ExploreCollectionsSubjectRoute =
   ExploreCollectionsSubjectRouteImport.update({
     id: '/collections/$subject',
@@ -675,6 +705,8 @@ export interface FileRoutesByFullPath {
   '/clubs/$id': typeof ClubsIdRouteWithChildren
   '/clubs/new': typeof ClubsNewRoute
   '/clubs/request': typeof ClubsRequestRoute
+  '/communities/$slug': typeof CommunitiesSlugRouteWithChildren
+  '/communities/new': typeof CommunitiesNewRoute
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
@@ -687,6 +719,7 @@ export interface FileRoutesByFullPath {
   '/campus/': typeof CampusIndexRoute
   '/chat/': typeof ChatIndexRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/communities/': typeof CommunitiesIndexRoute
   '/explore/': typeof ExploreIndexRoute
   '/gigs/': typeof GigsIndexRoute
   '/login/': typeof LoginIndexRoute
@@ -711,6 +744,7 @@ export interface FileRoutesByFullPath {
   '/campus/teams/new': typeof CampusTeamsNewRoute
   '/clubs/$id/edit': typeof ClubsIdEditRoute
   '/clubs/$id/manage': typeof ClubsIdManageRoute
+  '/communities/$slug/manage': typeof CommunitiesSlugManageRoute
   '/explore/collections/$subject': typeof ExploreCollectionsSubjectRoute
   '/explore/opportunities/$id': typeof ExploreOpportunitiesIdRoute
   '/explore/opportunities/new': typeof ExploreOpportunitiesNewRoute
@@ -730,6 +764,7 @@ export interface FileRoutesByFullPath {
   '/campus/teams/': typeof CampusTeamsIndexRoute
   '/campus/utilities/': typeof CampusUtilitiesIndexRoute
   '/clubs/$id/': typeof ClubsIdIndexRoute
+  '/communities/$slug/': typeof CommunitiesSlugIndexRoute
   '/explore/opportunities/': typeof ExploreOpportunitiesIndexRoute
   '/explore/projects/': typeof ExploreProjectsIndexRoute
   '/explore/resources/': typeof ExploreResourcesIndexRoute
@@ -773,6 +808,7 @@ export interface FileRoutesByTo {
   '/chat/$id': typeof ChatIdRoute
   '/clubs/new': typeof ClubsNewRoute
   '/clubs/request': typeof ClubsRequestRoute
+  '/communities/new': typeof CommunitiesNewRoute
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
   '/post/$id': typeof PostIdRoute
@@ -784,6 +820,7 @@ export interface FileRoutesByTo {
   '/campus': typeof CampusIndexRoute
   '/chat': typeof ChatIndexRoute
   '/clubs': typeof ClubsIndexRoute
+  '/communities': typeof CommunitiesIndexRoute
   '/explore': typeof ExploreIndexRoute
   '/gigs': typeof GigsIndexRoute
   '/login': typeof LoginIndexRoute
@@ -802,6 +839,7 @@ export interface FileRoutesByTo {
   '/campus/teams/new': typeof CampusTeamsNewRoute
   '/clubs/$id/edit': typeof ClubsIdEditRoute
   '/clubs/$id/manage': typeof ClubsIdManageRoute
+  '/communities/$slug/manage': typeof CommunitiesSlugManageRoute
   '/explore/collections/$subject': typeof ExploreCollectionsSubjectRoute
   '/explore/opportunities/$id': typeof ExploreOpportunitiesIdRoute
   '/explore/opportunities/new': typeof ExploreOpportunitiesNewRoute
@@ -820,6 +858,7 @@ export interface FileRoutesByTo {
   '/campus/teams': typeof CampusTeamsIndexRoute
   '/campus/utilities': typeof CampusUtilitiesIndexRoute
   '/clubs/$id': typeof ClubsIdIndexRoute
+  '/communities/$slug': typeof CommunitiesSlugIndexRoute
   '/explore/opportunities': typeof ExploreOpportunitiesIndexRoute
   '/explore/projects': typeof ExploreProjectsIndexRoute
   '/explore/resources': typeof ExploreResourcesIndexRoute
@@ -873,6 +912,8 @@ export interface FileRoutesById {
   '/clubs/$id': typeof ClubsIdRouteWithChildren
   '/clubs/new': typeof ClubsNewRoute
   '/clubs/request': typeof ClubsRequestRoute
+  '/communities/$slug': typeof CommunitiesSlugRouteWithChildren
+  '/communities/new': typeof CommunitiesNewRoute
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
@@ -885,6 +926,7 @@ export interface FileRoutesById {
   '/campus/': typeof CampusIndexRoute
   '/chat/': typeof ChatIndexRoute
   '/clubs/': typeof ClubsIndexRoute
+  '/communities/': typeof CommunitiesIndexRoute
   '/explore/': typeof ExploreIndexRoute
   '/gigs/': typeof GigsIndexRoute
   '/login/': typeof LoginIndexRoute
@@ -909,6 +951,7 @@ export interface FileRoutesById {
   '/campus/teams/new': typeof CampusTeamsNewRoute
   '/clubs/$id/edit': typeof ClubsIdEditRoute
   '/clubs/$id/manage': typeof ClubsIdManageRoute
+  '/communities/$slug/manage': typeof CommunitiesSlugManageRoute
   '/explore/collections/$subject': typeof ExploreCollectionsSubjectRoute
   '/explore/opportunities/$id': typeof ExploreOpportunitiesIdRoute
   '/explore/opportunities/new': typeof ExploreOpportunitiesNewRoute
@@ -928,6 +971,7 @@ export interface FileRoutesById {
   '/campus/teams/': typeof CampusTeamsIndexRoute
   '/campus/utilities/': typeof CampusUtilitiesIndexRoute
   '/clubs/$id/': typeof ClubsIdIndexRoute
+  '/communities/$slug/': typeof CommunitiesSlugIndexRoute
   '/explore/opportunities/': typeof ExploreOpportunitiesIndexRoute
   '/explore/projects/': typeof ExploreProjectsIndexRoute
   '/explore/resources/': typeof ExploreResourcesIndexRoute
@@ -982,6 +1026,8 @@ export interface FileRouteTypes {
     | '/clubs/$id'
     | '/clubs/new'
     | '/clubs/request'
+    | '/communities/$slug'
+    | '/communities/new'
     | '/gigs/$id'
     | '/gigs/new'
     | '/login/verify'
@@ -994,6 +1040,7 @@ export interface FileRouteTypes {
     | '/campus/'
     | '/chat/'
     | '/clubs/'
+    | '/communities/'
     | '/explore/'
     | '/gigs/'
     | '/login/'
@@ -1018,6 +1065,7 @@ export interface FileRouteTypes {
     | '/campus/teams/new'
     | '/clubs/$id/edit'
     | '/clubs/$id/manage'
+    | '/communities/$slug/manage'
     | '/explore/collections/$subject'
     | '/explore/opportunities/$id'
     | '/explore/opportunities/new'
@@ -1037,6 +1085,7 @@ export interface FileRouteTypes {
     | '/campus/teams/'
     | '/campus/utilities/'
     | '/clubs/$id/'
+    | '/communities/$slug/'
     | '/explore/opportunities/'
     | '/explore/projects/'
     | '/explore/resources/'
@@ -1080,6 +1129,7 @@ export interface FileRouteTypes {
     | '/chat/$id'
     | '/clubs/new'
     | '/clubs/request'
+    | '/communities/new'
     | '/gigs/new'
     | '/login/verify'
     | '/post/$id'
@@ -1091,6 +1141,7 @@ export interface FileRouteTypes {
     | '/campus'
     | '/chat'
     | '/clubs'
+    | '/communities'
     | '/explore'
     | '/gigs'
     | '/login'
@@ -1109,6 +1160,7 @@ export interface FileRouteTypes {
     | '/campus/teams/new'
     | '/clubs/$id/edit'
     | '/clubs/$id/manage'
+    | '/communities/$slug/manage'
     | '/explore/collections/$subject'
     | '/explore/opportunities/$id'
     | '/explore/opportunities/new'
@@ -1127,6 +1179,7 @@ export interface FileRouteTypes {
     | '/campus/teams'
     | '/campus/utilities'
     | '/clubs/$id'
+    | '/communities/$slug'
     | '/explore/opportunities'
     | '/explore/projects'
     | '/explore/resources'
@@ -1179,6 +1232,8 @@ export interface FileRouteTypes {
     | '/clubs/$id'
     | '/clubs/new'
     | '/clubs/request'
+    | '/communities/$slug'
+    | '/communities/new'
     | '/gigs/$id'
     | '/gigs/new'
     | '/login/verify'
@@ -1191,6 +1246,7 @@ export interface FileRouteTypes {
     | '/campus/'
     | '/chat/'
     | '/clubs/'
+    | '/communities/'
     | '/explore/'
     | '/gigs/'
     | '/login/'
@@ -1215,6 +1271,7 @@ export interface FileRouteTypes {
     | '/campus/teams/new'
     | '/clubs/$id/edit'
     | '/clubs/$id/manage'
+    | '/communities/$slug/manage'
     | '/explore/collections/$subject'
     | '/explore/opportunities/$id'
     | '/explore/opportunities/new'
@@ -1234,6 +1291,7 @@ export interface FileRouteTypes {
     | '/campus/teams/'
     | '/campus/utilities/'
     | '/clubs/$id/'
+    | '/communities/$slug/'
     | '/explore/opportunities/'
     | '/explore/projects/'
     | '/explore/resources/'
@@ -1283,11 +1341,14 @@ export interface RootRouteChildren {
   ClubsIdRoute: typeof ClubsIdRouteWithChildren
   ClubsNewRoute: typeof ClubsNewRoute
   ClubsRequestRoute: typeof ClubsRequestRoute
+  CommunitiesSlugRoute: typeof CommunitiesSlugRouteWithChildren
+  CommunitiesNewRoute: typeof CommunitiesNewRoute
   LoginVerifyRoute: typeof LoginVerifyRoute
   PostIdRoute: typeof PostIdRoute
   UserUsernameRoute: typeof UserUsernameRoute
   CampusIndexRoute: typeof CampusIndexRoute
   ClubsIndexRoute: typeof ClubsIndexRoute
+  CommunitiesIndexRoute: typeof CommunitiesIndexRoute
   LoginIndexRoute: typeof LoginIndexRoute
   ProfileIndexRoute: typeof ProfileIndexRoute
   CampusClubsIdRoute: typeof CampusClubsIdRoute
@@ -1492,6 +1553,27 @@ declare module '@tanstack/react-router' {
       path: '/clubs/request'
       fullPath: '/clubs/request'
       preLoaderRoute: typeof ClubsRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/communities/': {
+      id: '/communities/'
+      path: '/communities'
+      fullPath: '/communities/'
+      preLoaderRoute: typeof CommunitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/communities/$slug': {
+      id: '/communities/$slug'
+      path: '/communities/$slug'
+      fullPath: '/communities/$slug'
+      preLoaderRoute: typeof CommunitiesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/communities/new': {
+      id: '/communities/new'
+      path: '/communities/new'
+      fullPath: '/communities/new'
+      preLoaderRoute: typeof CommunitiesNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore/': {
@@ -1815,6 +1897,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/clubs/$id/manage'
       preLoaderRoute: typeof ClubsIdManageRouteImport
       parentRoute: typeof ClubsIdRoute
+    }
+    '/communities/$slug/': {
+      id: '/communities/$slug/'
+      path: '/'
+      fullPath: '/communities/$slug/'
+      preLoaderRoute: typeof CommunitiesSlugIndexRouteImport
+      parentRoute: typeof CommunitiesSlugRoute
+    }
+    '/communities/$slug/manage': {
+      id: '/communities/$slug/manage'
+      path: '/manage'
+      fullPath: '/communities/$slug/manage'
+      preLoaderRoute: typeof CommunitiesSlugManageRouteImport
+      parentRoute: typeof CommunitiesSlugRoute
     }
     '/explore/collections/$subject': {
       id: '/explore/collections/$subject'
@@ -2259,6 +2355,20 @@ const ClubsIdRouteChildren: ClubsIdRouteChildren = {
 const ClubsIdRouteWithChildren =
   ClubsIdRoute._addFileChildren(ClubsIdRouteChildren)
 
+interface CommunitiesSlugRouteChildren {
+  CommunitiesSlugManageRoute: typeof CommunitiesSlugManageRoute
+  CommunitiesSlugIndexRoute: typeof CommunitiesSlugIndexRoute
+}
+
+const CommunitiesSlugRouteChildren: CommunitiesSlugRouteChildren = {
+  CommunitiesSlugManageRoute: CommunitiesSlugManageRoute,
+  CommunitiesSlugIndexRoute: CommunitiesSlugIndexRoute,
+}
+
+const CommunitiesSlugRouteWithChildren = CommunitiesSlugRoute._addFileChildren(
+  CommunitiesSlugRouteChildren,
+)
+
 interface CampusHousingIdRouteChildren {
   CampusHousingIdEditRoute: typeof CampusHousingIdEditRoute
   CampusHousingIdIndexRoute: typeof CampusHousingIdIndexRoute
@@ -2349,11 +2459,14 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsIdRoute: ClubsIdRouteWithChildren,
   ClubsNewRoute: ClubsNewRoute,
   ClubsRequestRoute: ClubsRequestRoute,
+  CommunitiesSlugRoute: CommunitiesSlugRouteWithChildren,
+  CommunitiesNewRoute: CommunitiesNewRoute,
   LoginVerifyRoute: LoginVerifyRoute,
   PostIdRoute: PostIdRoute,
   UserUsernameRoute: UserUsernameRoute,
   CampusIndexRoute: CampusIndexRoute,
   ClubsIndexRoute: ClubsIndexRoute,
+  CommunitiesIndexRoute: CommunitiesIndexRoute,
   LoginIndexRoute: LoginIndexRoute,
   ProfileIndexRoute: ProfileIndexRoute,
   CampusClubsIdRoute: CampusClubsIdRoute,
