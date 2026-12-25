@@ -17,6 +17,7 @@ const config = [
   {
     ignores: [
       '.next/**',
+      'dist/**',
       'node_modules/**',
       'coverage/**',
       'database/**',

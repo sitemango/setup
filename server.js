@@ -148,5 +148,6 @@ const httpServer = createServer((req, res) => {
 });
 
 httpServer.listen(port, host, () => {
+  // eslint-disable-next-line no-console -- deliberate one-time operator diagnostic at server start
   console.log(`Campus+ (TanStack Start) listening on http://${host}:${port}`);
 });

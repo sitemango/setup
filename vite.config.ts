@@ -130,14 +130,14 @@ function actionsClientProxyPlugin() {
     enforce: 'pre',
     resolveId(source: string, importer?: string) {
       if (!isClient(this)) return null;
-      const module = moduleNameFromSpecifier(source, importer);
-      if (!module) return null;
-      return VIRTUAL_PREFIX + module;
+      const actionName = moduleNameFromSpecifier(source, importer);
+      if (!actionName) return null;
+      return VIRTUAL_PREFIX + actionName;
     },
     load(id: string) {
       if (!id.startsWith(VIRTUAL_PREFIX)) return null;
-      const module = id.slice(VIRTUAL_PREFIX.length);
-      const file = path.resolve(process.cwd(), 'lib', 'actions', `${module}.js`);
+      const actionName = id.slice(VIRTUAL_PREFIX.length);
+      const file = path.resolve(process.cwd(), 'lib', 'actions', `${actionName}.js`);
       this.addWatchFile(file);
       const code = readFileSync(file, 'utf8');
       const names = new Set<string>();
@@ -148,7 +148,7 @@ function actionsClientProxyPlugin() {
         names.add(m[1]);
       }
       const body = [...names]
-        .map((n) => `export const ${n} = createClientAction(${JSON.stringify(module)}, ${JSON.stringify(n)});`)
+        .map((n) => `export const ${n} = createClientAction(${JSON.stringify(actionName)}, ${JSON.stringify(n)});`)
         .join('\n');
       return `import { createClientAction } from '@/lib/actions/client-proxy';\n${body}\n`;
     },
