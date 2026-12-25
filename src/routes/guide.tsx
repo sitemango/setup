@@ -1,8 +1,11 @@
-import { createFileRoute, redirect } from '@tanstack/react-router';
-// `app/guide/page.js` — keep old bookmarks safe while retiring the first-visit guide.
+import { createFileRoute, Outlet } from '@tanstack/react-router';
+
+/**
+ * Layout route for the `/guide` subtree (owns the prefix). Renders its child —
+ * the retired-guide redirect (`index.tsx`) or the dev-only intro preview
+ * (`intro-preview.tsx`). Bare layout so the sibling preview keeps its address
+ * instead of inheriting the parent's redirect.
+ */
 export const Route = createFileRoute('/guide')({
-  beforeLoad: () => {
-    throw redirect({ href: '/' });
-  },
-  component: () => null,
+  component: () => <Outlet />,
 });

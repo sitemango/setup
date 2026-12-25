@@ -13,15 +13,19 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountStatusRouteImport } from './routes/account-status'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ChatRouteRouteImport } from './routes/chat/route'
+import { Route as EventFormPreviewRouteImport } from './routes/event-form-preview'
 import { Route as ExploreRouteRouteImport } from './routes/explore/route'
+import { Route as ExplorePreviewRouteImport } from './routes/explore-preview'
 import { Route as GigsRouteRouteImport } from './routes/gigs/route'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as HomeRouteImport } from './routes/home'
+import { Route as HomePreviewRouteImport } from './routes/home-preview'
 import { Route as LegalRouteImport } from './routes/legal'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as ModeratorRouteImport } from './routes/moderator'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as OnboardingPreviewRouteImport } from './routes/onboarding-preview'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SetupRouteImport } from './routes/setup'
@@ -47,6 +51,8 @@ import { Route as ExploreResourcesRouteRouteImport } from './routes/explore/reso
 import { Route as GigsIndexRouteImport } from './routes/gigs/index'
 import { Route as GigsIdRouteImport } from './routes/gigs/$id'
 import { Route as GigsNewRouteImport } from './routes/gigs/new'
+import { Route as GuideIndexRouteImport } from './routes/guide/index'
+import { Route as GuideIntroPreviewRouteImport } from './routes/guide/intro-preview'
 import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as LoginVerifyRouteImport } from './routes/login/verify'
 import { Route as MarketIndexRouteImport } from './routes/market/index'
@@ -149,9 +155,19 @@ const ChatRouteRoute = ChatRouteRouteImport.update({
   path: '/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventFormPreviewRoute = EventFormPreviewRouteImport.update({
+  id: '/event-form-preview',
+  path: '/event-form-preview',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreRouteRoute = ExploreRouteRouteImport.update({
   id: '/explore',
   path: '/explore',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExplorePreviewRoute = ExplorePreviewRouteImport.update({
+  id: '/explore-preview',
+  path: '/explore-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GigsRouteRoute = GigsRouteRouteImport.update({
@@ -167,6 +183,11 @@ const GuideRoute = GuideRouteImport.update({
 const HomeRoute = HomeRouteImport.update({
   id: '/home',
   path: '/home',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomePreviewRoute = HomePreviewRouteImport.update({
+  id: '/home-preview',
+  path: '/home-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LegalRoute = LegalRouteImport.update({
@@ -192,6 +213,11 @@ const NotificationsRoute = NotificationsRouteImport.update({
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingPreviewRoute = OnboardingPreviewRouteImport.update({
+  id: '/onboarding-preview',
+  path: '/onboarding-preview',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RulesRoute = RulesRouteImport.update({
@@ -319,6 +345,16 @@ const GigsNewRoute = GigsNewRouteImport.update({
   id: '/new',
   path: '/new',
   getParentRoute: () => GigsRouteRoute,
+} as any)
+const GuideIndexRoute = GuideIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GuideRoute,
+} as any)
+const GuideIntroPreviewRoute = GuideIntroPreviewRouteImport.update({
+  id: '/intro-preview',
+  path: '/intro-preview',
+  getParentRoute: () => GuideRoute,
 } as any)
 const LoginIndexRoute = LoginIndexRouteImport.update({
   id: '/login/',
@@ -741,13 +777,17 @@ export interface FileRoutesByFullPath {
   '/timetable': typeof TimetableRouteRouteWithChildren
   '/account-status': typeof AccountStatusRoute
   '/admin': typeof AdminRoute
-  '/guide': typeof GuideRoute
+  '/event-form-preview': typeof EventFormPreviewRoute
+  '/explore-preview': typeof ExplorePreviewRoute
+  '/guide': typeof GuideRouteWithChildren
   '/home': typeof HomeRoute
+  '/home-preview': typeof HomePreviewRoute
   '/legal': typeof LegalRoute
   '/map': typeof MapRoute
   '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
+  '/onboarding-preview': typeof OnboardingPreviewRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
@@ -766,6 +806,7 @@ export interface FileRoutesByFullPath {
   '/community/$slug': typeof CommunitySlugRoute
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
+  '/guide/intro-preview': typeof GuideIntroPreviewRoute
   '/login/verify': typeof LoginVerifyRoute
   '/market/new': typeof MarketNewRoute
   '/post/$id': typeof PostIdRoute
@@ -780,6 +821,7 @@ export interface FileRoutesByFullPath {
   '/communities/': typeof CommunitiesIndexRoute
   '/explore/': typeof ExploreIndexRoute
   '/gigs/': typeof GigsIndexRoute
+  '/guide/': typeof GuideIndexRoute
   '/login/': typeof LoginIndexRoute
   '/market/': typeof MarketIndexRoute
   '/profile/': typeof ProfileIndexRoute
@@ -858,13 +900,16 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account-status': typeof AccountStatusRoute
   '/admin': typeof AdminRoute
-  '/guide': typeof GuideRoute
+  '/event-form-preview': typeof EventFormPreviewRoute
+  '/explore-preview': typeof ExplorePreviewRoute
   '/home': typeof HomeRoute
+  '/home-preview': typeof HomePreviewRoute
   '/legal': typeof LegalRoute
   '/map': typeof MapRoute
   '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
+  '/onboarding-preview': typeof OnboardingPreviewRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
@@ -876,6 +921,7 @@ export interface FileRoutesByTo {
   '/communities/new': typeof CommunitiesNewRoute
   '/community/$slug': typeof CommunitySlugRoute
   '/gigs/new': typeof GigsNewRoute
+  '/guide/intro-preview': typeof GuideIntroPreviewRoute
   '/login/verify': typeof LoginVerifyRoute
   '/market/new': typeof MarketNewRoute
   '/post/$id': typeof PostIdRoute
@@ -890,6 +936,7 @@ export interface FileRoutesByTo {
   '/communities': typeof CommunitiesIndexRoute
   '/explore': typeof ExploreIndexRoute
   '/gigs': typeof GigsIndexRoute
+  '/guide': typeof GuideIndexRoute
   '/login': typeof LoginIndexRoute
   '/market': typeof MarketIndexRoute
   '/profile': typeof ProfileIndexRoute
@@ -965,13 +1012,17 @@ export interface FileRoutesById {
   '/timetable': typeof TimetableRouteRouteWithChildren
   '/account-status': typeof AccountStatusRoute
   '/admin': typeof AdminRoute
-  '/guide': typeof GuideRoute
+  '/event-form-preview': typeof EventFormPreviewRoute
+  '/explore-preview': typeof ExplorePreviewRoute
+  '/guide': typeof GuideRouteWithChildren
   '/home': typeof HomeRoute
+  '/home-preview': typeof HomePreviewRoute
   '/legal': typeof LegalRoute
   '/map': typeof MapRoute
   '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
   '/onboarding': typeof OnboardingRoute
+  '/onboarding-preview': typeof OnboardingPreviewRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
@@ -990,6 +1041,7 @@ export interface FileRoutesById {
   '/community/$slug': typeof CommunitySlugRoute
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
+  '/guide/intro-preview': typeof GuideIntroPreviewRoute
   '/login/verify': typeof LoginVerifyRoute
   '/market/new': typeof MarketNewRoute
   '/post/$id': typeof PostIdRoute
@@ -1004,6 +1056,7 @@ export interface FileRoutesById {
   '/communities/': typeof CommunitiesIndexRoute
   '/explore/': typeof ExploreIndexRoute
   '/gigs/': typeof GigsIndexRoute
+  '/guide/': typeof GuideIndexRoute
   '/login/': typeof LoginIndexRoute
   '/market/': typeof MarketIndexRoute
   '/profile/': typeof ProfileIndexRoute
@@ -1088,13 +1141,17 @@ export interface FileRouteTypes {
     | '/timetable'
     | '/account-status'
     | '/admin'
+    | '/event-form-preview'
+    | '/explore-preview'
     | '/guide'
     | '/home'
+    | '/home-preview'
     | '/legal'
     | '/map'
     | '/moderator'
     | '/notifications'
     | '/onboarding'
+    | '/onboarding-preview'
     | '/rules'
     | '/settings'
     | '/setup'
@@ -1113,6 +1170,7 @@ export interface FileRouteTypes {
     | '/community/$slug'
     | '/gigs/$id'
     | '/gigs/new'
+    | '/guide/intro-preview'
     | '/login/verify'
     | '/market/new'
     | '/post/$id'
@@ -1127,6 +1185,7 @@ export interface FileRouteTypes {
     | '/communities/'
     | '/explore/'
     | '/gigs/'
+    | '/guide/'
     | '/login/'
     | '/market/'
     | '/profile/'
@@ -1205,13 +1264,16 @@ export interface FileRouteTypes {
     | '/'
     | '/account-status'
     | '/admin'
-    | '/guide'
+    | '/event-form-preview'
+    | '/explore-preview'
     | '/home'
+    | '/home-preview'
     | '/legal'
     | '/map'
     | '/moderator'
     | '/notifications'
     | '/onboarding'
+    | '/onboarding-preview'
     | '/rules'
     | '/settings'
     | '/setup'
@@ -1223,6 +1285,7 @@ export interface FileRouteTypes {
     | '/communities/new'
     | '/community/$slug'
     | '/gigs/new'
+    | '/guide/intro-preview'
     | '/login/verify'
     | '/market/new'
     | '/post/$id'
@@ -1237,6 +1300,7 @@ export interface FileRouteTypes {
     | '/communities'
     | '/explore'
     | '/gigs'
+    | '/guide'
     | '/login'
     | '/market'
     | '/profile'
@@ -1311,13 +1375,17 @@ export interface FileRouteTypes {
     | '/timetable'
     | '/account-status'
     | '/admin'
+    | '/event-form-preview'
+    | '/explore-preview'
     | '/guide'
     | '/home'
+    | '/home-preview'
     | '/legal'
     | '/map'
     | '/moderator'
     | '/notifications'
     | '/onboarding'
+    | '/onboarding-preview'
     | '/rules'
     | '/settings'
     | '/setup'
@@ -1336,6 +1404,7 @@ export interface FileRouteTypes {
     | '/community/$slug'
     | '/gigs/$id'
     | '/gigs/new'
+    | '/guide/intro-preview'
     | '/login/verify'
     | '/market/new'
     | '/post/$id'
@@ -1350,6 +1419,7 @@ export interface FileRouteTypes {
     | '/communities/'
     | '/explore/'
     | '/gigs/'
+    | '/guide/'
     | '/login/'
     | '/market/'
     | '/profile/'
@@ -1433,13 +1503,17 @@ export interface RootRouteChildren {
   TimetableRouteRoute: typeof TimetableRouteRouteWithChildren
   AccountStatusRoute: typeof AccountStatusRoute
   AdminRoute: typeof AdminRoute
-  GuideRoute: typeof GuideRoute
+  EventFormPreviewRoute: typeof EventFormPreviewRoute
+  ExplorePreviewRoute: typeof ExplorePreviewRoute
+  GuideRoute: typeof GuideRouteWithChildren
   HomeRoute: typeof HomeRoute
+  HomePreviewRoute: typeof HomePreviewRoute
   LegalRoute: typeof LegalRoute
   MapRoute: typeof MapRoute
   ModeratorRoute: typeof ModeratorRoute
   NotificationsRoute: typeof NotificationsRoute
   OnboardingRoute: typeof OnboardingRoute
+  OnboardingPreviewRoute: typeof OnboardingPreviewRoute
   RulesRoute: typeof RulesRoute
   SettingsRoute: typeof SettingsRoute
   SetupRoute: typeof SetupRoute
@@ -1521,11 +1595,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChatRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/event-form-preview': {
+      id: '/event-form-preview'
+      path: '/event-form-preview'
+      fullPath: '/event-form-preview'
+      preLoaderRoute: typeof EventFormPreviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explore': {
       id: '/explore'
       path: '/explore'
       fullPath: '/explore'
       preLoaderRoute: typeof ExploreRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explore-preview': {
+      id: '/explore-preview'
+      path: '/explore-preview'
+      fullPath: '/explore-preview'
+      preLoaderRoute: typeof ExplorePreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gigs': {
@@ -1547,6 +1635,13 @@ declare module '@tanstack/react-router' {
       path: '/home'
       fullPath: '/home'
       preLoaderRoute: typeof HomeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home-preview': {
+      id: '/home-preview'
+      path: '/home-preview'
+      fullPath: '/home-preview'
+      preLoaderRoute: typeof HomePreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/legal': {
@@ -1582,6 +1677,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding-preview': {
+      id: '/onboarding-preview'
+      path: '/onboarding-preview'
+      fullPath: '/onboarding-preview'
+      preLoaderRoute: typeof OnboardingPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rules': {
@@ -1758,6 +1860,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/gigs/new'
       preLoaderRoute: typeof GigsNewRouteImport
       parentRoute: typeof GigsRouteRoute
+    }
+    '/guide/': {
+      id: '/guide/'
+      path: '/'
+      fullPath: '/guide/'
+      preLoaderRoute: typeof GuideIndexRouteImport
+      parentRoute: typeof GuideRoute
+    }
+    '/guide/intro-preview': {
+      id: '/guide/intro-preview'
+      path: '/intro-preview'
+      fullPath: '/guide/intro-preview'
+      preLoaderRoute: typeof GuideIntroPreviewRouteImport
+      parentRoute: typeof GuideRoute
     }
     '/login/': {
       id: '/login/'
@@ -2475,6 +2591,18 @@ const TimetableRouteRouteWithChildren = TimetableRouteRoute._addFileChildren(
   TimetableRouteRouteChildren,
 )
 
+interface GuideRouteChildren {
+  GuideIntroPreviewRoute: typeof GuideIntroPreviewRoute
+  GuideIndexRoute: typeof GuideIndexRoute
+}
+
+const GuideRouteChildren: GuideRouteChildren = {
+  GuideIntroPreviewRoute: GuideIntroPreviewRoute,
+  GuideIndexRoute: GuideIndexRoute,
+}
+
+const GuideRouteWithChildren = GuideRoute._addFileChildren(GuideRouteChildren)
+
 interface CampusEventsIdRouteChildren {
   CampusEventsIdCheckInRoute: typeof CampusEventsIdCheckInRoute
   CampusEventsIdDashboardRoute: typeof CampusEventsIdDashboardRoute
@@ -2635,13 +2763,17 @@ const rootRouteChildren: RootRouteChildren = {
   TimetableRouteRoute: TimetableRouteRouteWithChildren,
   AccountStatusRoute: AccountStatusRoute,
   AdminRoute: AdminRoute,
-  GuideRoute: GuideRoute,
+  EventFormPreviewRoute: EventFormPreviewRoute,
+  ExplorePreviewRoute: ExplorePreviewRoute,
+  GuideRoute: GuideRouteWithChildren,
   HomeRoute: HomeRoute,
+  HomePreviewRoute: HomePreviewRoute,
   LegalRoute: LegalRoute,
   MapRoute: MapRoute,
   ModeratorRoute: ModeratorRoute,
   NotificationsRoute: NotificationsRoute,
   OnboardingRoute: OnboardingRoute,
+  OnboardingPreviewRoute: OnboardingPreviewRoute,
   RulesRoute: RulesRoute,
   SettingsRoute: SettingsRoute,
   SetupRoute: SetupRoute,
