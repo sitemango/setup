@@ -1,26 +1,30 @@
 import { createStart, createMiddleware } from '@tanstack/react-start';
+import { dispatchServerRoute } from '@/src/server-api/dispatch';
 
 /**
  * Campus+ — global Start instance.
  *
- * The request middleware below replaces `proxy.js` (Next 16's renamed
- * middleware). It does the same two jobs, in the same order:
+ * The single request middleware serves the ported Next.js *server* surface
+ * that has no page route: the ~52 `app/api/**` handlers, the OAuth
+ * `/auth/callback`, the per-batch timetable manifest, and the metadata files
+ * (robots.txt, sitemap.xml, the PWA manifest, the /wrapped OpenGraph image).
  *
- *   1. refresh the Supabase session cookie (never expires mid-visit),
- *   2. gate signed-out visitors to /login and signed-in visitors away from it.
+ * `dispatchServerRoute` inspects the pathname and, for a known server route,
+ * invokes the matching ported handler and returns its `Response` (which the
+ * Start pipeline then reconciles — staging any session cookie the handler
+ * wrote). For everything else it returns null and the middleware calls
+ * `next()`, letting the app router render the page or server function.
  *
- * It is deliberately *not* the authorization layer: every page loader,
- * server function and RLS policy checks permissions again (spec §106, §107).
- * A path the matcher misses is still safe — it just skips the cookie refresh
- * or sends a guest to sign-in when a public page should have been reachable.
+ * Authorization still lives in the handlers themselves (`getCurrentUser` /
+ * `requireUser` + RLS) and in each page loader — this is routing, not the
+ * security boundary (spec §106, §107).
  */
-
-// Phase-2 probe: the real session logic is implemented in
-// src/server/auth-gate.ts and wired in when the Supabase bridge lands.
-const probe = createMiddleware({ type: 'request' }).server(async ({ request, next }) => {
+const serverRoutes = createMiddleware({ type: 'request' }).server(async ({ request, pathname, next, handlerType }) => {
+  const response = await dispatchServerRoute(request, pathname, handlerType);
+  if (response) return response;
   return next();
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [probe],
+  requestMiddleware: [serverRoutes],
 }));
