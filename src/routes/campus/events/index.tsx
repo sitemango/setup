@@ -108,16 +108,18 @@ export const Route = createFileRoute('/campus/events/')({
       }),
     );
   },
-  component: () => {
-    const data = Route.useLoaderData();
-    const frame = data.frame;
-    return (
-      <Shell frame={frame} public>
-        <EventsPage data={data} />
-      </Shell>
-    );
-  },
+  component: EventsPageRoute,
 });
+
+function EventsPageRoute() {
+  const data = Route.useLoaderData();
+  const frame = data.frame;
+  return (
+    <Shell frame={frame} public>
+      <EventsPage data={data} />
+    </Shell>
+  );
+}
 
 function agendaQuery(current, overrides) {
   const query = new URLSearchParams({

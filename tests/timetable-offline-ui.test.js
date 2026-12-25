@@ -23,7 +23,9 @@ const files = (dir, filter = () => true) => {
     for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
       const full = path.join(current, entry.name);
       if (entry.isDirectory()) {
-        if (entry.name === 'node_modules' || entry.name.startsWith('.')) continue;
+        // `dist` is the (gitignored) TanStack Start build output — bundled
+        // copies of the app, not source the guards should police.
+        if (entry.name === 'node_modules' || entry.name === 'dist' || entry.name.startsWith('.')) continue;
         walk(full);
       } else if (/\.(js|mjs)$/.test(entry.name) && filter(full)) {
         out.push(full);

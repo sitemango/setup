@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import Link from 'next/link';
 import { requireUser } from '@/lib/auth/session';
 import { getServerClient } from '@/lib/supabase/server';
 import { can, toActor } from '@/lib/permissions/authorization';
@@ -112,12 +113,12 @@ function CampusPage() {
         <section aria-label="Latest notices" className="flex flex-col gap-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             Latest official notices
-            <a href="/campus/noticeboard" className="text-2xs text-muted underline hover:text-ink">
+            <Link href="/campus/noticeboard" className="text-2xs text-muted underline hover:text-ink">
               All notices
-            </a>
-            <a href={ROUTES.noticeArchive()} className="text-2xs text-muted underline hover:text-ink">
+            </Link>
+            <Link href={ROUTES.noticeArchive()} className="text-2xs text-muted underline hover:text-ink">
               Archive
-            </a>
+            </Link>
           </h2>
           {notices.length ? (
             notices.map((notice) => (
@@ -140,9 +141,9 @@ function CampusPage() {
         <section aria-label="Upcoming events" className="flex flex-col gap-3">
           <h2 className="flex items-center gap-2 text-sm font-semibold">
             Upcoming events
-            <a href="/campus/events" className="text-2xs text-muted underline hover:text-ink">
+            <Link href="/campus/events" className="text-2xs text-muted underline hover:text-ink">
               All events
-            </a>
+            </Link>
           </h2>
           {events.length ? (
             events.map((event) => (

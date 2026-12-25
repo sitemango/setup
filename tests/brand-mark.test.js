@@ -19,7 +19,10 @@ describe('Campus+ display mark delivery', () => {
     const width = 1 + mark[24] + (mark[25] << 8) + (mark[26] << 16);
     const height = 1 + mark[27] + (mark[28] << 8) + (mark[29] << 16);
     expect({ width, height }).toEqual({ width: 256, height: 256 });
-    expect(read('components/brand/Brand.js').toString()).toContain("@/public/brand/campus-mark.webp");
+    // The port references the mark as a public-asset URL (`/brand/campus-mark.webp`,
+    // served verbatim at the site root) instead of a Next-style static import —
+    // Vite public assets are not importable modules.
+    expect(read('components/brand/Brand.js').toString()).toContain("brand/campus-mark.webp");
   });
 
   it('keeps ordinary marks lazy but lets the measured Login LCP mark opt in', () => {

@@ -89,6 +89,14 @@ export class ImageResponse {
     if (!layoutOk) headers['x-og-render'] = 'placeholder';
     return new Response(new Uint8Array(png), { status: 200, headers });
   }
+
+  /**
+   * Next.js compatibility: Next's `ImageResponse` extends `Response`, so
+   * call sites (and the test suite) may read the bytes directly.
+   */
+  async arrayBuffer() {
+    return (await this.toResponse()).arrayBuffer();
+  }
 }
 
 export default ImageResponse;

@@ -363,8 +363,10 @@ describe('readability architecture guards', () => {
 
   it('keeps auth/data/RLS decisions out of presentation changes', () => {
     const brand = fs.readFileSync('components/brand/Brand.js', 'utf8');
-    expect(brand).toContain("import pccoeCrest from '@/public/brand/pccoe-crest.webp'");
-    expect(brand).toContain('export const CREST_SRC = pccoeCrest.src');
+    // Port: the crest is a public-asset URL (Vite cannot import public assets
+    // the way Next could), surfaced through the same `CREST_SRC` contract.
+    expect(brand).toContain("brand/pccoe-crest.webp");
+    expect(brand).toContain('export const CREST_SRC');
     // The asset is compiled to a public static build URL, not an auth exception.
     expect(fs.readFileSync('proxy.js', 'utf8')).not.toContain('/brand/');
   });

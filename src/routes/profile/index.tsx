@@ -9,7 +9,7 @@ import { ROUTES } from '@/lib/constants';
 import { PageHeader, LinkButton, EmptyState, Badge, IdentityMark, StaffDot, Notice } from '@/components/ui';
 import { PostCard } from '@/components/posts/PostCard';
 import { LinkifiedText } from '@/components/content/LinkifiedText';
-import { ProfileAchievements } from '@/components/profile/ProfileAchievements';
+import { ProfileAchievements, getProfileAchievements } from '@/components/profile/ProfileAchievements';
 import { CampusProfileCard } from '@/components/profile/profile-card/CampusProfileCard';
 import { shellLoader, Shell } from '@/src/shell';
 import { publicHead } from '@/src/compat/head';
@@ -24,9 +24,10 @@ export const Route = createFileRoute('/profile/')({
       const supabase = await getServerClient();
       const actor = toActor(user);
       const profile = user.profile;
-      const [posts, counts] = await Promise.all([
+      const [posts, counts, achievements] = await Promise.all([
         getPostsByAuthor(supabase, profile.id, { limit: 20, currentProfileId: user.profile.id }),
         getProfileCounts(supabase, profile.id),
+        getProfileAchievements(supabase, profile.id),
       ]);
       return {
         meId: user.profile.id,
@@ -43,6 +44,7 @@ export const Route = createFileRoute('/profile/')({
         allow_dms_from_everyone: profile.allow_dms_from_everyone,
         posts,
         counts,
+        achievements,
         showsRoleBadge: showsRoleBadge(actor),
         canModerate: can(actor, 'remove_posts'),
         canModerateAll: can(actor, 'moderate_all'),
@@ -53,14 +55,13 @@ export const Route = createFileRoute('/profile/')({
   component: ProfilePage,
 });
 
-async function ProfilePage() {
+function ProfilePage() {
   const data = Route.useLoaderData();
   const frame = data.frame;
   const {
     meId, name, username, bio, branch, year, created_at, visitor, visitor_college_name, visitor_year,
-    show_branch_year, allow_dms_from_everyone, posts, counts, showsRoleBadge, canModerate, canModerateAll,
+    show_branch_year, allow_dms_from_everyone, posts, counts, achievements, showsRoleBadge, canModerate, canModerateAll,
   } = data;
-  const db = await getServerClient();
   return (
     <Shell frame={frame}>
       <div className="flex flex-col gap-4">
@@ -108,7 +109,7 @@ async function ProfilePage() {
           Your institutional email and account details are private. Other students only ever see your
           username, display name and what you post.
         </Notice>
-        <ProfileAchievements db={db} profileId={meId} owner moderator={canModerateAll} />
+        <ProfileAchievements data={achievements} owner moderator={canModerateAll} />
         <section aria-label="Your posts" className="flex flex-col gap-3">
           <h2 className="text-sm font-semibold">Your posts</h2>
           {posts.length === 0 ? (

@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import Link from 'next/link';
 import { getCurrentUser } from '@/lib/auth/session';
 import { getServerClient } from '@/lib/supabase/server';
 import { can, toActor } from '@/lib/permissions/authorization';
@@ -167,23 +168,25 @@ export const Route = createFileRoute('/campus/events/$id/')({
     const { item: club } = item.club_id ? await getPublicClubIdentityById(item.club_id) : { item: null };
     return publicHead(eventMetadata(item, club?.kind === 'club' && club?.visibility === 'public' && club?.status === 'published' ? club : null));
   },
-  component: () => {
-    const data = Route.useLoaderData();
-    const body = data.unavailableForGuest ? (
-      <div className="flex flex-col gap-3">
-        <PageHeader title="Event temporarily unavailable" back={{ href: '/campus/events', label: 'Events' }} />
-        <Notice tone="warning" icon="flag">This event could not be read right now. Please try again in a moment.</Notice>
-      </div>
-    ) : (
-      <EventPage data={data} />
-    );
-    return (
-      <Shell frame={data.frame} public>
-        {body}
-      </Shell>
-    );
-  },
+  component: EventPageRoute,
 });
+
+function EventPageRoute() {
+  const data = Route.useLoaderData();
+  const body = data.unavailableForGuest ? (
+    <div className="flex flex-col gap-3">
+      <PageHeader title="Event temporarily unavailable" back={{ href: '/campus/events', label: 'Events' }} />
+      <Notice tone="warning" icon="flag">This event could not be read right now. Please try again in a moment.</Notice>
+    </div>
+  ) : (
+    <EventPage data={data} />
+  );
+  return (
+    <Shell frame={data.frame} public>
+      {body}
+    </Shell>
+  );
+}
 
 function EventPage({ data }) {
   const {
@@ -205,7 +208,7 @@ function EventPage({ data }) {
       {intent && isViewer && intent !== 'rsvp' ? <IntentNotice intent={intent} /> : null}
 
       <nav aria-label="Breadcrumb" className="text-2xs text-muted">
-        <a href="/" className="underline">Campus+</a> / <a href="/campus/events" className="underline">Events</a> / <span aria-current="page">{event.title}</span>
+        <Link href="/" className="underline">Campus+</Link> / <Link href="/campus/events" className="underline">Events</Link> / <span aria-current="page">{event.title}</span>
       </nav>
       <PageHeader
         title={event.title}
@@ -336,7 +339,7 @@ function EventPage({ data }) {
         </section>
       ) : null}
       <div className="flex items-center justify-between">
-        <a href="/campus/events" className="text-2xs text-muted underline hover:text-ink">All events</a>
+        <Link href="/campus/events" className="text-2xs text-muted underline hover:text-ink">All events</Link>
         {isViewer && canReport ? <ReportDialog targetType="event" targetRef={event.id} label="this event" /> : null}
       </div>
 

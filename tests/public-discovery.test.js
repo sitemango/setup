@@ -142,9 +142,12 @@ describe('public pages live outside the authenticated route group', () => {
     const optional = read('components/layout/OptionalAppFrame.js');
     expect(read('app/(shell)/layout.js')).toContain('OptionalAppFrame');
     expect(layout).toContain('PublicFrame');
-    expect(optional).toContain('getCurrentUser()');
+    // (Port: the optional session is resolved once in the shared route loader,
+    // not inside the frame component.)
+    expect(read('src/shell.tsx')).toContain('getCurrentUser()');
+    expect(read('src/shell.tsx')).toContain('buildShellFrame(user)');
     expect(optional).toContain('<AppShell>');
-    expect(optional).toContain('<AppLayout>');
+    expect(optional).toMatch(/<AppLayout frame=\{frame\}>/);
     expect(frame).toContain('CollegeCrest');
     for (const sheet of ['sections.css', 'calendar.css', 'lumen.css']) expect(layout).toContain(sheet);
     expect(exists('app/(shell)/(app)/clubs/layout.js')).toBe(true);

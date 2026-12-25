@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import Link from 'next/link';
 import { requireUser } from '@/lib/auth/session';
 import { getServerClient } from '@/lib/supabase/server';
 import { listMyClubCreationRequests } from '@/lib/data/clubs';
@@ -48,7 +49,7 @@ function ClubRequestPage() {
 
         <Notice tone="neutral" icon="info">
           Submitting this form does not create a club or make you its owner. For an informal student space, you can still{' '}
-          <a href="/communities/new" className="font-medium text-ink underline">create an ordinary community or study group</a>.
+          <Link href="/communities/new" className="font-medium text-ink underline">create an ordinary community or study group</Link>.
         </Notice>
 
         <ActionForm

@@ -12,7 +12,7 @@ import { PostCard } from '@/components/posts/PostCard';
 import { LinkifiedText } from '@/components/content/LinkifiedText';
 import { ProfileActions } from '@/components/profile/ProfileActions';
 import { FollowButton } from '@/components/profile/FollowButton';
-import { ProfileAchievements } from '@/components/profile/ProfileAchievements';
+import { ProfileAchievements, getProfileAchievements } from '@/components/profile/ProfileAchievements';
 import { CampusProfileCard } from '@/components/profile/profile-card/CampusProfileCard';
 import { shellLoader, Shell } from '@/src/shell';
 import { publicHead } from '@/src/compat/head';
@@ -33,11 +33,12 @@ export const Route = createFileRoute('/user/$username')({
       const profile = await getPublicProfile(supabase, handle);
       if (!profile || profile.is_active === false) throw notFound();
       const isSelf = profile.id === user.profile.id;
-      const [posts, counts, blockedByMe, followResult] = await Promise.all([
+      const [posts, counts, blockedByMe, followResult, achievements] = await Promise.all([
         getPostsByAuthor(supabase, profile.id, { limit: 20, currentProfileId: user.profile.id }),
         getProfileCounts(supabase, profile.id),
         isBlockingProfile(supabase, user.profile.id, profile.id),
         isSelf ? Promise.resolve({ data: null, error: null }) : supabase.from('user_follows').select('followed_id').eq('follower_id', user.profile.id).eq('followed_id', profile.id).maybeSingle(),
+        getProfileAchievements(supabase, profile.id),
       ]);
       return {
         isSelf,
@@ -46,6 +47,7 @@ export const Route = createFileRoute('/user/$username')({
         profile,
         posts,
         counts,
+        achievements,
         blockedByMe,
         initialFollowing: Boolean(followResult.data),
         followUnavailable: Boolean(followResult.error),
@@ -65,14 +67,13 @@ export const Route = createFileRoute('/user/$username')({
   component: UserProfilePage,
 });
 
-async function UserProfilePage() {
+function UserProfilePage() {
   const data = Route.useLoaderData();
   const frame = data.frame;
   const {
-    isSelf, meId, name, profile, posts, counts, blockedByMe, initialFollowing, followUnavailable,
+    isSelf, meId, name, profile, posts, counts, achievements, blockedByMe, initialFollowing, followUnavailable,
     canModerate, canModerateAll, canMessage, canBlock, canReport,
   } = data;
-  const db = await getServerClient();
   return (
     <Shell frame={frame}>
       <div className="flex flex-col gap-4">
@@ -163,7 +164,7 @@ async function UserProfilePage() {
             </div>
           </div>
         </CampusProfileCard>
-        <ProfileAchievements db={db} profileId={profile.id} owner={isSelf} moderator={canModerateAll} />
+        <ProfileAchievements data={achievements} owner={isSelf} moderator={canModerateAll} />
         <section aria-label="Posts" className="flex flex-col gap-3">
           <h2 className="text-sm font-semibold">Posts</h2>
           {posts.length === 0 ? (

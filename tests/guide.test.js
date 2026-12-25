@@ -318,8 +318,16 @@ describe('the guide renders for every state it serves', () => {
     for (const svg of svgs) {
       expect(svg).toMatch(/aria-hidden="true"|aria-hidden=""|focusable="false"/);
     }
-    // Every drawn mark is inline SVG: the page ships no <img> (spec §71).
-    expect(html).not.toContain('<img');
+    // Every drawn mark is inline SVG (spec §71): the only raster elements on
+    // the page are the two brand-chrome assets — the Campus+ mark (decorative,
+    // aria-hidden wrapper) and the PCCOE crest — both served from /brand/.
+    // (Under Next's static imports `LOGO_SRC` resolved in tests; the port
+    // references the public-asset URLs directly, so the real <img> renders.)
+    const imgs = [...html.matchAll(/<img[^>]*>/g)].map((match) => match[0]);
+    expect(imgs).toHaveLength(2);
+    for (const img of imgs) {
+      expect(img).toMatch(/src="\/brand\/(campus-mark|pccoe-crest)\.webp"/);
+    }
   });
 });
 

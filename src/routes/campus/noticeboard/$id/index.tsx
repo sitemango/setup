@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import Link from 'next/link';
 import { requireUser } from '@/lib/auth/session';
 import { getServerClient } from '@/lib/supabase/server';
 import { can, toActor } from '@/lib/permissions/authorization';
@@ -119,9 +120,9 @@ function NoticePage() {
 
         <NoticeGallery postId={notice.id} />
         <div className="flex items-center justify-between">
-          <a href="/campus/noticeboard" className="text-2xs text-muted underline hover:text-ink">
+          <Link href="/campus/noticeboard" className="text-2xs text-muted underline hover:text-ink">
             All notices
-          </a>
+          </Link>
           {canReport ? <ReportDialog targetType="post" targetRef={notice.id} label="this notice" /> : null}
         </div>
       </div>

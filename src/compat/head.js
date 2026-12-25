@@ -9,7 +9,7 @@
  * import a `server-only` module. The metadata object itself is produced
  * server-side in the route loader and travels as plain, serialisable data.
  */
-import { absoluteUrl, SITE_URL } from '@/lib/canonical';
+import { absoluteUrl } from '@/lib/canonical';
 import { PLATFORM } from '@/lib/constants';
 
 function robotsContent(robots) {

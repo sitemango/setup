@@ -112,16 +112,18 @@ export const Route = createFileRoute('/clubs/')({
       }),
     );
   },
-  component: () => {
-    const data = Route.useLoaderData();
-    const frame = data.frame;
-    return (
-      <Shell frame={frame} public>
-        <ClubsDirectory data={data} />
-      </Shell>
-    );
-  },
+  component: ClubsPageRoute,
 });
+
+function ClubsPageRoute() {
+  const data = Route.useLoaderData();
+  const frame = data.frame;
+  return (
+    <Shell frame={frame} public>
+      <ClubsDirectory data={data} />
+    </Shell>
+  );
+}
 
 function hrefWith(overrides) {
   const search = new URLSearchParams();

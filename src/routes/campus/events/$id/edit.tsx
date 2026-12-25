@@ -7,7 +7,7 @@ import { ActionForm } from '@/components/forms/ActionForm';
 import { saveEvent, saveEventDetails } from '@/lib/actions/campus';
 import { saveTicketSettings, saveExternalTicketEligibility, saveEventFormLayout } from '@/lib/actions/event-tickets';
 import { EventGallery } from '@/components/campus/EventGallery';
-import { EventAccess } from '@/components/events/EventAccess';
+import { EventAccess, getEventAccess } from '@/components/events/EventAccess';
 import { EventQuestionsEditor } from '@/components/events/EventQuestionsEditor';
 import { shellLoader, Shell } from '@/src/shell';
 import { publicHead } from '@/src/compat/head';
@@ -36,6 +36,9 @@ export const Route = createFileRoute('/campus/events/$id/edit')({
         ? await db.from('event_ticket_settings').select('registration_open,deadline,capacity,price_paise,external_price_paise,allow_external,custom_questions,form_layout').eq('event_id', id).maybeSingle()
         : { data: null, error: null };
       const questionLock = isOwner && ticketSettings ? await db.rpc('event_questions_locked', { p_event: id }) : { data: null, error: null };
+      // EventAccess panel data is fetched here (server-side) so the route
+      // component stays synchronous — it also hydrates in the browser.
+      const access = isOwner ? await getEventAccess(db, id) : null;
       return {
         id,
         event,
@@ -45,6 +48,7 @@ export const Route = createFileRoute('/campus/events/$id/edit')({
         ticketSettingsError: Boolean(ticketSettingsError),
         questionLocked: Boolean(questionLock?.data),
         questionUnavailable: Boolean(ticketSettingsError || questionLock?.error || !ticketSettings),
+        access,
       };
     },
   }),
@@ -52,11 +56,10 @@ export const Route = createFileRoute('/campus/events/$id/edit')({
   component: EditEventPage,
 });
 
-async function EditEventPage() {
+function EditEventPage() {
   const data = Route.useLoaderData();
   const frame = data.frame;
-  const { id, event, isOwner, username, ticketSettings, ticketSettingsError, questionLocked, questionUnavailable } = data;
-  const db = isOwner ? await getServerClient() : null;
+  const { id, event, isOwner, username, ticketSettings, ticketSettingsError, questionLocked, questionUnavailable, access } = data;
   return (
     <Shell frame={frame}>
       <div className="flex flex-col gap-4">
@@ -134,7 +137,7 @@ async function EditEventPage() {
           </Card>
         ) : null}
         {isOwner ? <EventQuestionsEditor eventId={id} initialQuestions={ticketSettings?.custom_questions || []} locked={questionLocked} unavailable={questionUnavailable} /> : null}
-        {isOwner && db ? <EventAccess db={db} eventId={id} /> : null}
+        {isOwner && access ? <EventAccess data={access} eventId={id} /> : null}
       </div>
     </Shell>
   );

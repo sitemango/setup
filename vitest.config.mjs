@@ -1,18 +1,50 @@
 import { defineConfig } from 'vitest/config';
+import { transformWithOxc } from 'vite';
 import path from 'node:path';
 
+// The app writes JSX in .js files (the Next.js convention used throughout
+// app/ and components/). Vite 8's oxc transform derives the parser language
+// from the file extension, so it cannot parse JSX inside .js. This plugin —
+// the same one vite.config.ts uses for the app build — runs before vite:oxc
+// and performs the identical JSX transform (automatic React runtime,
+// sourcemaps) with the jsx parser language selected explicitly. Files without
+// JSX are left untouched; .ts/.tsx files (including the next/* compat shims)
+// keep Vite's default oxc handling, which infers the TypeScript language
+// from the extension.
+function jsxInJsPlugin() {
+  const jsxish = /<[A-Za-z_$][\w$.-]*(?:\s[^<>]*>|\/>|>)/;
+  return {
+    name: 'campusplus:jsx-in-js',
+    enforce: 'pre',
+    async transform(code, id) {
+      if (!/\.js(\?|$)/.test(id)) return;
+      if (id.includes('node_modules')) return;
+      if (!jsxish.test(code)) return;
+      const opts = {
+        jsx: { runtime: 'automatic' },
+        sourceType: 'module',
+        sourcemap: true,
+        lang: 'jsx',
+      };
+      try {
+        const result = await transformWithOxc(code, id, opts);
+        return { code: result.code, map: result.map };
+      } catch (jsxError) {
+        // Not JSX after all (e.g. a `<` comparison that matched the heuristic):
+        // verify it parses as plain JS and let the pipeline continue as-is.
+        try {
+          await transformWithOxc(code, id, { sourceType: 'module', sourcemap: false, lang: 'js' });
+          return;
+        } catch {
+          throw jsxError;
+        }
+      }
+    },
+  };
+}
+
 export default defineConfig({
-  // The app writes JSX in .js files (the Next.js convention used throughout
-  // app/ and components/). Teach the test transform the same thing, scoped to
-  // components and the pages that carry guards worth rendering — the
-  // onboarding page, public first-visit guide and timetable selector — so rendering/redirect
-  // tests can import them; pure lib modules keep the plain JS loader.
-  oxc: {
-    lang: 'jsx',
-    jsx: { runtime: 'automatic' },
-    include: /(?:components\/.*|app\/(?:page|(?:onboarding|guide|timetable(?:\/\[division\])?|\(shell\)\/\(public\)\/.*|\(shell\)\/\(app\)\/explore)\/page)|app\/api\/public\/.*\/route)\.jsx?$/,
-    exclude: [],
-  },
+  plugins: [jsxInJsPlugin()],
   test: {
     environment: 'node',
     include: ['tests/**/*.test.{js,mjs}'],

@@ -155,7 +155,10 @@ describe('layout forwards the adapter, not the session', () => {
     const source = await import('node:fs/promises').then((fs) => fs.readFile('components/layout/AuthenticatedAppFrame.js', 'utf8'));
     expect(source).toContain("import { toShellUser } from '@/lib/identity/shell-user'");
     expect(source).toMatch(/const shellUser = toShellUser\(user\);/);
-    expect(source).toContain('user={shellUser}');
+    // (Port: the identity travels through the route-loader frame object and
+    // the presentational layout — `user: shellUser` → `user={frame.user}`.)
+    expect(source).toMatch(/user:\s*shellUser/);
+    expect(source).toContain('user={frame.user}');
     expect(source).not.toContain('display_name: user.profile');
     expect(source).not.toMatch(/user=\{\{[^}]*permissions/);
     expect(source).not.toMatch(/user=\{\{[^}]*email/);

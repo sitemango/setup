@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
+import Link from 'next/link';
 import '@/app/styles/timetable.css';
 import '@/app/styles/lumen.css';
 import '@/app/styles/aurora.css';
@@ -38,8 +39,8 @@ function TimetableLayout() {
       </div>
 
       <nav aria-label="Timetable navigation" className="mt-8 flex flex-wrap gap-3 text-sm font-semibold">
-        <a href={ROUTES.timetable} className="rounded-[var(--radius-md)] border border-line px-4 py-2 text-ink hover:border-line-strong">Timetable</a>
-        <a href="/timetable/sa" className="rounded-[var(--radius-md)] border border-line px-4 py-2 text-ink hover:border-line-strong">SA Timetable</a>
+        <Link href={ROUTES.timetable} className="rounded-[var(--radius-md)] border border-line px-4 py-2 text-ink hover:border-line-strong">Timetable</Link>
+        <Link href="/timetable/sa" className="rounded-[var(--radius-md)] border border-line px-4 py-2 text-ink hover:border-line-strong">SA Timetable</Link>
       </nav>
 
       <Outlet />

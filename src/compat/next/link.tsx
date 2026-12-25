@@ -10,7 +10,7 @@
  * `shallow`, `legacyBehavior`, `prefetch` (TanStack preloads on intent via the
  * router's `defaultPreload`).
  */
-import { Link as RouterLink } from '@tanstack/react-router';
+import { Link as RouterLink, useRouter } from '@tanstack/react-router';
 
 const EXTERNAL_RE = /^[a-z][a-z0-9+.-]*:/i; // http:, https:, mailto:, tel: ...
 
@@ -41,10 +41,16 @@ export default function Link({
   children,
   ...rest
 }) {
+  // Hook first, unconditionally: when no router is mounted (unit-test SSR,
+  // islands rendered outside a <RouterProvider>) degrade to a real
+  // `<a href>` — exactly what next/link does without a Next router.
+  const router = useRouter({ warn: false });
   const parsed = parseHref(href);
-  if (parsed.external) {
+  if (parsed.external || !router) {
+    const target = parsed.external ? parsed.href : (href ?? '/');
+    // Attribute order matches next/link (user props first, href last).
     return (
-      <a href={parsed.href} {...rest}>
+      <a {...rest} href={target}>
         {children}
       </a>
     );

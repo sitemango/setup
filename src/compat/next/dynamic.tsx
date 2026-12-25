@@ -22,6 +22,10 @@ export default function dynamic(factory, options: Options = {}) {
     options.loading ?? options.options?.loading ?? null;
 
   function DynamicWrapper(props) {
+    // Hooks must run unconditionally on every render, so the mount state is
+    // tracked even for `ssr: true` (where it is simply never consulted).
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
     if (ssr) {
       return (
         <Suspense fallback={fallback}>
@@ -31,8 +35,6 @@ export default function dynamic(factory, options: Options = {}) {
     }
     // ssr: false — server renders the fallback; the real component mounts
     // once the browser has taken over.
-    const [mounted, setMounted] = useState(false);
-    useEffect(() => setMounted(true), []);
     if (!mounted) {
       return typeof fallback === 'function' ? <fallback {...props} /> : <>{fallback}</>;
     }

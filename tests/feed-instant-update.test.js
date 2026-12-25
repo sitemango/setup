@@ -263,7 +263,9 @@ describe('every other surface that lists posts is told to re-read', () => {
 
     // The profile id, from the session the layout already resolves — never a uid,
     // because the channel topic is authorized against `current_profile_id()`.
-    expect(layout).toMatch(/feedUserId=\{user\.profile\.id\}/);
+    // (Port: the id now flows through the route-loader frame object, so the
+    // assignment is a property, not a JSX prop.)
+    expect(layout).toMatch(/feedUserId:\s*user\.profile\.id/);
     // `key` is what makes it impossible for a channel to follow a student from one
     // account to the next on a shared device.
     expect(shell).toMatch(/<LiveFeedProvider key=\{feedUserId \|\| 'signed-out'\}/);

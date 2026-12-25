@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
+import Link from 'next/link';
 import { requireUser } from '@/lib/auth/session';
 import { can, isInstitutional, toActor } from '@/lib/permissions/authorization';
 import { listPublishedNotices } from '@/lib/data/public-cache';
@@ -69,13 +70,13 @@ function NoticeboardPage() {
           <Card className="flex flex-wrap items-center gap-1.5 p-3">
             <NoticeboardViews active="current" />
             <span className="rule mx-1 h-5 w-px" aria-hidden="true" />
-            <a href="/campus/noticeboard" className="chip" data-active={!category ? 'true' : 'false'}>
+            <Link href="/campus/noticeboard" className="chip" data-active={!category ? 'true' : 'false'}>
               Everything
-            </a>
+            </Link>
             {['important', 'academic', 'event', 'opportunity', 'general'].map((value) => (
-              <a key={value} href={`/campus/noticeboard?category=${value}`} className="chip" data-active={category === value ? 'true' : 'false'}>
+              <Link key={value} href={`/campus/noticeboard?category=${value}`} className="chip" data-active={category === value ? 'true' : 'false'}>
                 {value}
-              </a>
+              </Link>
             ))}
           </Card>
         ) : null}

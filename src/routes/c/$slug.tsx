@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from '@tanstack/react-router';
+import Link from 'next/link';
 import { getCurrentUser } from '@/lib/auth/session';
 import { getServerClient } from '@/lib/supabase/server';
 import { can, toActor } from '@/lib/permissions/authorization';
@@ -191,23 +192,25 @@ export const Route = createFileRoute('/c/$slug')({
     if (!isPubliclyListedClub(item)) return publicHead(noindexMetadata('Club'));
     return publicHead(clubMetadata(item));
   },
-  component: () => {
-    const data = Route.useLoaderData();
-    const body = data.unavailableForGuest ? (
-      <div className="flex flex-col gap-3">
-        <PageHeader title="Club temporarily unavailable" back={{ href: ROUTES.clubs, label: 'Clubs' }} />
-        <Notice tone="warning" icon="flag">This club could not be read right now. Please try again in a moment.</Notice>
-      </div>
-    ) : (
-      <ClubPage data={data} />
-    );
-    return (
-      <Shell frame={data.frame} public>
-        {body}
-      </Shell>
-    );
-  },
+  component: ClubPageRoute,
 });
+
+function ClubPageRoute() {
+  const data = Route.useLoaderData();
+  const body = data.unavailableForGuest ? (
+    <div className="flex flex-col gap-3">
+      <PageHeader title="Club temporarily unavailable" back={{ href: ROUTES.clubs, label: 'Clubs' }} />
+      <Notice tone="warning" icon="flag">This club could not be read right now. Please try again in a moment.</Notice>
+    </div>
+  ) : (
+    <ClubPage data={data} />
+  );
+  return (
+    <Shell frame={data.frame} public>
+      {body}
+    </Shell>
+  );
+}
 
 function ClubPage({ data }) {
   const {
@@ -250,7 +253,7 @@ function ClubPage({ data }) {
       {intent && isViewer ? <IntentNotice intent={intent} /> : null}
 
       <nav aria-label="Breadcrumb" className="text-2xs text-muted">
-        <a href="/" className="underline">Campus+</a> / <a href={ROUTES.clubs} className="underline">Clubs</a> / <span aria-current="page">{club.name}</span>
+        <Link href="/" className="underline">Campus+</Link> / <Link href={ROUTES.clubs} className="underline">Clubs</Link> / <span aria-current="page">{club.name}</span>
       </nav>
       <PageHeader
         title={club.name}
@@ -398,7 +401,7 @@ function ClubPage({ data }) {
 
           <Card className="flex flex-col gap-3 p-4">
             <SectionHeader title="Upcoming events" icon="calendar" action={
-              <a href="/campus/events" className="text-2xs text-muted underline hover:text-ink">All events</a>
+              <Link href="/campus/events" className="text-2xs text-muted underline hover:text-ink">All events</Link>
             } />
             {(events as any[]).length ? (
               (events as any[]).map((event) => (
@@ -421,7 +424,7 @@ function ClubPage({ data }) {
           {isViewer ? (
             <Card className="flex flex-col gap-3 p-4">
               <SectionHeader title="Opportunities" icon="briefcase" action={
-                <a href="/explore/opportunities" className="text-2xs text-muted underline hover:text-ink">All opportunities</a>
+                <Link href="/explore/opportunities" className="text-2xs text-muted underline hover:text-ink">All opportunities</Link>
               } />
               {(opportunities as any).items.length ? (opportunities as any).items.map((opportunity: any) => (
                 <ContentCard
