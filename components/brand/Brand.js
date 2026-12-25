@@ -1,9 +1,14 @@
 import Link from 'next/link';
-import campusLogo from '@/public/brand/campus-mark.webp';
-import pccoeCrest from '@/public/brand/pccoe-crest.webp';
 import { Icon } from '@/components/ui/icons';
 import { ROUTES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
+
+// Brand assets live in `public/brand/` and are served verbatim at the site
+// root. In Vite a public asset is referenced by its URL — it cannot be
+// imported as a module, and (unlike Next's static imports) a public asset has
+// no `.src` property.
+const LOGO_URL = '/brand/campus-mark.webp';
+const CREST_URL = '/brand/pccoe-crest.webp';
 
 /**
  * The single brand surface.
@@ -18,14 +23,14 @@ import { cn } from '@/lib/utils';
  * The college crest is a separate slot with its own rules (see `CollegeCrest`):
  * it says who the product is *for*, never what it is.
  *
- * Swapping the mark: statically import the asset and point `LOGO_SRC` at its
- * `src`. Every placement follows, at three responsive sizes, with the original
- * proportions preserved (`object-fit: contain`). Static imports are served
- * from /_next/static/media so the logo also works before sign-in.
- * `LOGO_PLATE` optionally renders the artwork on a soft white plate.
+ * Swapping the mark: drop the file into `public/brand/` and point `LOGO_URL`
+ * at its root-relative path. Every placement follows, at three responsive
+ * sizes, with the original proportions preserved (`object-fit: contain`).
+ * Public assets are served at the site root, so the logo also works before
+ * sign-in. `LOGO_PLATE` optionally renders the artwork on a soft white plate.
  */
 
-export const LOGO_SRC = campusLogo.src;
+export const LOGO_SRC = LOGO_URL;
 export const LOGO_PLATE = false;
 
 /**
@@ -49,9 +54,9 @@ export const LOGO_PLATE = false;
  * roughly 44px the crest stops being an identity cue and becomes noise, so it
  * is only placed where it can be shown at or above that size.
  */
-// Static imports are served from /_next/static/media, including on the public
+// Served from the public directory at the site root, including on the public
 // sign-in page. Do not relax the auth proxy just to expose a brand asset.
-export const CREST_SRC = pccoeCrest.src;
+export const CREST_SRC = CREST_URL;
 export const MIN_SIZE = 44;
 
 export function CollegeCrest({ size = MIN_SIZE, className = '', label = 'PCCOE crest' }) {

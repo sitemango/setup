@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, transformWithOxc } from 'vite';
 import { tanstackStart } from '@tanstack/react-start/plugin/vite';
 import viteReact from '@vitejs/plugin-react';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 
 // The application writes JSX in .js files (the Next.js convention used
 // throughout components/ and app/). Vite 8's oxc transform enables the JSX
@@ -75,6 +76,81 @@ function jsxInJsScanPlugin() {
         });
         return { code: result.code, map: null };
       },
+    },
+  };
+}
+
+/**
+ * Rewrite `@/lib/actions/<module>` imports to fetch-based proxies IN THE
+ * CLIENT BUNDLE ONLY.
+ *
+ * The files under `lib/actions/` are the ported Next.js Server Actions
+ * (`'use server'`): they need the server Supabase client, `node:crypto` and
+ * real env vars, so they must never run in the browser. Next.js serialised
+ * those calls automatically; TanStack Start does not. This plugin generates,
+ * for each action module, a thin client module that re-exports every action
+ * function as `createClientAction(module, name)` (see
+ * `lib/actions/client-proxy.js`): a `fetch` POST of the `FormData` to
+ * `/api/actions/<module>/<name>`, where the server bundle executes the real
+ * function and returns the same `{ ok, error, ... }` JSON.
+ *
+ * The SSR environment is untouched, so server-side callers (route loaders,
+ * the action endpoint itself) keep using the real functions directly.
+ */
+function actionsClientProxyPlugin() {
+  const VIRTUAL_PREFIX = '\0campusplus:actions-client:';
+  const moduleNameFromSpecifier = (source: string, importer?: string): string | null => {
+    let spec = source;
+    if (spec.startsWith('@/')) {
+      spec = spec.slice(2);
+    } else if ((spec.startsWith('./') || spec.startsWith('../')) && importer) {
+      const base = importer.split('?')[0];
+      spec = path.posix.normalize(path.posix.join(path.posix.dirname(base), spec));
+    }
+    // Strip any query, extension, and drive the match off the trailing
+    // `lib/actions/<name>` segment — this also covers the case where the `@`
+    // alias has already resolved the specifier to an absolute repo path.
+    const clean = spec
+      .split('?')[0]
+      .replace(/^[a-zA-Z]:[\\/]/, '/')
+      .replace(/\\/g, '/')
+      .replace(/\.(c|m)?jsx?$/, '');
+    if (clean.includes('/node_modules/')) return null;
+    const m = clean.match(/(^|\/)lib\/actions\/([a-zA-Z0-9-]+)$/);
+    if (!m) return null;
+    if (m[2] === 'client-proxy') return null; // the proxy itself is real
+    return m[2];
+  };
+
+  const isClient = (that: { environment?: { name?: string } }) =>
+    that.environment?.name === 'client';
+
+  return {
+    name: 'campusplus:actions-client-proxy',
+    enforce: 'pre',
+    resolveId(source: string, importer?: string) {
+      if (!isClient(this)) return null;
+      const module = moduleNameFromSpecifier(source, importer);
+      if (!module) return null;
+      return VIRTUAL_PREFIX + module;
+    },
+    load(id: string) {
+      if (!id.startsWith(VIRTUAL_PREFIX)) return null;
+      const module = id.slice(VIRTUAL_PREFIX.length);
+      const file = path.resolve(process.cwd(), 'lib', 'actions', `${module}.js`);
+      this.addWatchFile(file);
+      const code = readFileSync(file, 'utf8');
+      const names = new Set<string>();
+      for (const m of code.matchAll(/export\s+(?:async\s+)?function\s+([A-Za-z_$][\w$]*)/g)) {
+        names.add(m[1]);
+      }
+      for (const m of code.matchAll(/export\s+const\s+([A-Za-z_$][\w$]*)\s*=/g)) {
+        names.add(m[1]);
+      }
+      const body = [...names]
+        .map((n) => `export const ${n} = createClientAction(${JSON.stringify(module)}, ${JSON.stringify(n)});`)
+        .join('\n');
+      return `import { createClientAction } from '@/lib/actions/client-proxy';\n${body}\n`;
     },
   };
 }
@@ -155,6 +231,11 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       jsxInJsPlugin(),
+      // Client bundle only: swap the ported Server Action modules for
+      // fetch-based proxies so `node:crypto` / the server Supabase client /
+      // real env vars never reach the browser (see lib/actions/client-proxy.js
+      // and the /api/actions endpoint).
+      actionsClientProxyPlugin(),
       tanstackStart({
         // Paths are relative to srcDirectory (src/).
         router: {
