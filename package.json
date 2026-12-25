@@ -89,7 +89,7 @@
     "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.3",
     "typescript": "5.9.3",
-    "vite": "^8.4.6",
+    "vite": "8.4.6",
     "vitest": "^5.0.3"
   },
   "allowScripts": {
