@@ -37,7 +37,18 @@ jobs:
                 echo "--- last 80 lines of /tmp/verify.log ---"
                 tail -80 /tmp/verify.log
               } >> "$GITHUB_STEP_SUMMARY"
-              echo "::error file=verify::step 'npm run $step' failed with exit code $code (details in step summary)"
+              {
+                echo "_(temporary CI diagnostic from the verify workflow — will be removed)_"
+                echo
+                echo "Step \`npm run $step\` failed with exit code $code. Last 150 log lines:"
+                echo
+                echo '```'
+                tail -150 /tmp/verify.log
+                echo '```'
+              } > /tmp/verify-failure.txt
+              gh pr comment "${{ github.event.number }}" --repo "${{ github.repository }}" --body-file /tmp/verify-failure.txt \
+                || echo "::error file=verify::could not post the failure comment"
+              echo "::error file=verify::step 'npm run $step' failed with exit code $code (tail posted to the PR)"
               overall=$code
               break
             fi
