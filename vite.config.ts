@@ -106,6 +106,13 @@ export default defineConfig(({ mode }) => {
 
   return {
     root: process.cwd(),
+    // The live preview proxies the dev server under a `*.e2b.app` host, and
+    // Vite 8's host check (server.allowedHosts) 403s any host it doesn't
+    // recognise. Allow any e2b preview subdomain (robust across sandbox IDs)
+    // so the browser preview and its HMR socket connect through the proxy.
+    server: {
+      allowedHosts: ['.e2b.app'],
+    },
     resolve: {
       alias: [
         // The application was written against Next.js. These aliases map every
