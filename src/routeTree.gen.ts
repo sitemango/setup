@@ -17,6 +17,7 @@ import { Route as GigsRouteRouteImport } from './routes/gigs/route'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as ModeratorRouteImport } from './routes/moderator'
 import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as SettingsRouteImport } from './routes/settings'
@@ -144,6 +145,11 @@ const HomeRoute = HomeRouteImport.update({
 const LegalRoute = LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModeratorRoute = ModeratorRouteImport.update({
+  id: '/moderator',
+  path: '/moderator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotificationsRoute = NotificationsRouteImport.update({
@@ -605,6 +611,7 @@ export interface FileRoutesByFullPath {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
@@ -700,6 +707,7 @@ export interface FileRoutesByTo {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
@@ -787,6 +795,7 @@ export interface FileRoutesById {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
@@ -887,6 +896,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/moderator'
     | '/notifications'
     | '/rules'
     | '/settings'
@@ -982,6 +992,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/moderator'
     | '/notifications'
     | '/rules'
     | '/settings'
@@ -1068,6 +1079,7 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/moderator'
     | '/notifications'
     | '/rules'
     | '/settings'
@@ -1167,6 +1179,7 @@ export interface RootRouteChildren {
   GuideRoute: typeof GuideRoute
   HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
+  ModeratorRoute: typeof ModeratorRoute
   NotificationsRoute: typeof NotificationsRoute
   RulesRoute: typeof RulesRoute
   SettingsRoute: typeof SettingsRoute
@@ -1265,6 +1278,13 @@ declare module '@tanstack/react-router' {
       path: '/legal'
       fullPath: '/legal'
       preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/moderator': {
+      id: '/moderator'
+      path: '/moderator'
+      fullPath: '/moderator'
+      preLoaderRoute: typeof ModeratorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notifications': {
@@ -2137,6 +2157,7 @@ const rootRouteChildren: RootRouteChildren = {
   GuideRoute: GuideRoute,
   HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,
+  ModeratorRoute: ModeratorRoute,
   NotificationsRoute: NotificationsRoute,
   RulesRoute: RulesRoute,
   SettingsRoute: SettingsRoute,
