@@ -20,6 +20,7 @@ import {
 } from '@/lib/theme';
 import { LANDING_THEME_SCRIPT } from '@/lib/landing-theme';
 import { HOME_INSTALL_CAPTURE_SCRIPT } from '@/lib/install/home-install';
+import RetroErrorPage from '@/components/feedback/RetroErrorPage';
 
 /**
  * Campus+ — root route (replaces `app/layout.js`).
@@ -52,9 +53,16 @@ const rootHead = {
   ],
 };
 
+// Global 404 (replaces `app/not-found.js` and the per-route `not-found.js`
+// files, which all render the same `RetroErrorPage`). In the router's default
+// "fuzzy" not-found mode the deepest matched route that defines a
+// `notFoundComponent` wins, so defining it once on the root covers every
+// page — a bad `/post/<id>`, an unknown `/timetable/<division>`, or any
+// unmatched path — with the same "This page went off the air." screen.
 export const Route = createRootRoute({
   head: () => rootHead,
   component: RootComponent,
+  notFoundComponent: () => <RetroErrorPage />,
 });
 
 function RootComponent() {
