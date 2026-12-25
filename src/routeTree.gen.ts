@@ -18,8 +18,10 @@ import { Route as GigsRouteRouteImport } from './routes/gigs/route'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as HomeRouteImport } from './routes/home'
 import { Route as LegalRouteImport } from './routes/legal'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as ModeratorRouteImport } from './routes/moderator'
 import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SetupRouteImport } from './routes/setup'
@@ -37,6 +39,7 @@ import { Route as ClubsRequestRouteImport } from './routes/clubs/request'
 import { Route as CommunitiesIndexRouteImport } from './routes/communities/index'
 import { Route as CommunitiesSlugRouteImport } from './routes/communities/$slug'
 import { Route as CommunitiesNewRouteImport } from './routes/communities/new'
+import { Route as CommunitySlugRouteImport } from './routes/community/$slug'
 import { Route as ExploreIndexRouteImport } from './routes/explore/index'
 import { Route as ExploreOpportunitiesRouteRouteImport } from './routes/explore/opportunities/route'
 import { Route as ExploreProjectsRouteRouteImport } from './routes/explore/projects/route'
@@ -171,6 +174,11 @@ const LegalRoute = LegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ModeratorRoute = ModeratorRouteImport.update({
   id: '/moderator',
   path: '/moderator',
@@ -179,6 +187,11 @@ const ModeratorRoute = ModeratorRouteImport.update({
 const NotificationsRoute = NotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingRoute = OnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RulesRoute = RulesRouteImport.update({
@@ -264,6 +277,11 @@ const CommunitiesSlugRoute = CommunitiesSlugRouteImport.update({
 const CommunitiesNewRoute = CommunitiesNewRouteImport.update({
   id: '/communities/new',
   path: '/communities/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunitySlugRoute = CommunitySlugRouteImport.update({
+  id: '/community/$slug',
+  path: '/community/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreIndexRoute = ExploreIndexRouteImport.update({
@@ -726,8 +744,10 @@ export interface FileRoutesByFullPath {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/map': typeof MapRoute
   '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
+  '/onboarding': typeof OnboardingRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
@@ -743,6 +763,7 @@ export interface FileRoutesByFullPath {
   '/clubs/request': typeof ClubsRequestRoute
   '/communities/$slug': typeof CommunitiesSlugRouteWithChildren
   '/communities/new': typeof CommunitiesNewRoute
+  '/community/$slug': typeof CommunitySlugRoute
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
@@ -840,8 +861,10 @@ export interface FileRoutesByTo {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/map': typeof MapRoute
   '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
+  '/onboarding': typeof OnboardingRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
@@ -851,6 +874,7 @@ export interface FileRoutesByTo {
   '/clubs/new': typeof ClubsNewRoute
   '/clubs/request': typeof ClubsRequestRoute
   '/communities/new': typeof CommunitiesNewRoute
+  '/community/$slug': typeof CommunitySlugRoute
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
   '/market/new': typeof MarketNewRoute
@@ -944,8 +968,10 @@ export interface FileRoutesById {
   '/guide': typeof GuideRoute
   '/home': typeof HomeRoute
   '/legal': typeof LegalRoute
+  '/map': typeof MapRoute
   '/moderator': typeof ModeratorRoute
   '/notifications': typeof NotificationsRoute
+  '/onboarding': typeof OnboardingRoute
   '/rules': typeof RulesRoute
   '/settings': typeof SettingsRoute
   '/setup': typeof SetupRoute
@@ -961,6 +987,7 @@ export interface FileRoutesById {
   '/clubs/request': typeof ClubsRequestRoute
   '/communities/$slug': typeof CommunitiesSlugRouteWithChildren
   '/communities/new': typeof CommunitiesNewRoute
+  '/community/$slug': typeof CommunitySlugRoute
   '/gigs/$id': typeof GigsIdRouteWithChildren
   '/gigs/new': typeof GigsNewRoute
   '/login/verify': typeof LoginVerifyRoute
@@ -1064,8 +1091,10 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/map'
     | '/moderator'
     | '/notifications'
+    | '/onboarding'
     | '/rules'
     | '/settings'
     | '/setup'
@@ -1081,6 +1110,7 @@ export interface FileRouteTypes {
     | '/clubs/request'
     | '/communities/$slug'
     | '/communities/new'
+    | '/community/$slug'
     | '/gigs/$id'
     | '/gigs/new'
     | '/login/verify'
@@ -1178,8 +1208,10 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/map'
     | '/moderator'
     | '/notifications'
+    | '/onboarding'
     | '/rules'
     | '/settings'
     | '/setup'
@@ -1189,6 +1221,7 @@ export interface FileRouteTypes {
     | '/clubs/new'
     | '/clubs/request'
     | '/communities/new'
+    | '/community/$slug'
     | '/gigs/new'
     | '/login/verify'
     | '/market/new'
@@ -1281,8 +1314,10 @@ export interface FileRouteTypes {
     | '/guide'
     | '/home'
     | '/legal'
+    | '/map'
     | '/moderator'
     | '/notifications'
+    | '/onboarding'
     | '/rules'
     | '/settings'
     | '/setup'
@@ -1298,6 +1333,7 @@ export interface FileRouteTypes {
     | '/clubs/request'
     | '/communities/$slug'
     | '/communities/new'
+    | '/community/$slug'
     | '/gigs/$id'
     | '/gigs/new'
     | '/login/verify'
@@ -1400,8 +1436,10 @@ export interface RootRouteChildren {
   GuideRoute: typeof GuideRoute
   HomeRoute: typeof HomeRoute
   LegalRoute: typeof LegalRoute
+  MapRoute: typeof MapRoute
   ModeratorRoute: typeof ModeratorRoute
   NotificationsRoute: typeof NotificationsRoute
+  OnboardingRoute: typeof OnboardingRoute
   RulesRoute: typeof RulesRoute
   SettingsRoute: typeof SettingsRoute
   SetupRoute: typeof SetupRoute
@@ -1413,6 +1451,7 @@ export interface RootRouteChildren {
   ClubsRequestRoute: typeof ClubsRequestRoute
   CommunitiesSlugRoute: typeof CommunitiesSlugRouteWithChildren
   CommunitiesNewRoute: typeof CommunitiesNewRoute
+  CommunitySlugRoute: typeof CommunitySlugRoute
   LoginVerifyRoute: typeof LoginVerifyRoute
   MarketNewRoute: typeof MarketNewRoute
   PostIdRoute: typeof PostIdRoute
@@ -1517,6 +1556,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LegalRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/moderator': {
       id: '/moderator'
       path: '/moderator'
@@ -1529,6 +1575,13 @@ declare module '@tanstack/react-router' {
       path: '/notifications'
       fullPath: '/notifications'
       preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding': {
+      id: '/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rules': {
@@ -1648,6 +1701,13 @@ declare module '@tanstack/react-router' {
       path: '/communities/new'
       fullPath: '/communities/new'
       preLoaderRoute: typeof CommunitiesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community/$slug': {
+      id: '/community/$slug'
+      path: '/community/$slug'
+      fullPath: '/community/$slug'
+      preLoaderRoute: typeof CommunitySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore/': {
@@ -2578,8 +2638,10 @@ const rootRouteChildren: RootRouteChildren = {
   GuideRoute: GuideRoute,
   HomeRoute: HomeRoute,
   LegalRoute: LegalRoute,
+  MapRoute: MapRoute,
   ModeratorRoute: ModeratorRoute,
   NotificationsRoute: NotificationsRoute,
+  OnboardingRoute: OnboardingRoute,
   RulesRoute: RulesRoute,
   SettingsRoute: SettingsRoute,
   SetupRoute: SetupRoute,
@@ -2591,6 +2653,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClubsRequestRoute: ClubsRequestRoute,
   CommunitiesSlugRoute: CommunitiesSlugRouteWithChildren,
   CommunitiesNewRoute: CommunitiesNewRoute,
+  CommunitySlugRoute: CommunitySlugRoute,
   LoginVerifyRoute: LoginVerifyRoute,
   MarketNewRoute: MarketNewRoute,
   PostIdRoute: PostIdRoute,
