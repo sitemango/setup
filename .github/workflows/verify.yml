@@ -62,11 +62,11 @@ jobs:
             # feeds the script itself on stdin).
             if [ "$failed_step" = "test" ]; then
               total=$(wc -l < /tmp/test.log)
-              tail -12 /tmp/test.log | sed 's/::/ /g' > /tmp/tend.txt
+              grep -a "FAIL \|Test Files\|Tests  " /tmp/test.log | sed 's/::/ /g' > /tmp/terr.txt
+              head -6 /tmp/terr.txt | while IFS= read -r l; do echo "::error file=verify::ERR: $l"; done
+              tail -18 /tmp/test.log | sed 's/::/ /g' > /tmp/tend.txt
               while IFS= read -r l; do echo "::error file=verify::T-END: $l"; done < /tmp/tend.txt
-              head -8 /tmp/test.log | sed 's/::/ /g' > /tmp/tstart.txt
-              while IFS= read -r l; do echo "::error file=verify::T-START: $l"; done < /tmp/tstart.txt
-              echo "::error file=verify::test.log has $total lines (tail above)"
+              echo "::error file=verify::test.log has $total lines"
             else
               tail -12 /tmp/verify.log | sed 's/::/ /g' > /tmp/tend.txt
               while IFS= read -r l; do echo "::error file=verify::LOG-END: $l"; done < /tmp/tend.txt
